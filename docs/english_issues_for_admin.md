@@ -76,3 +76,6 @@ B3-3. **M6 S05 body[3] and quiz M6_Q13 (fourth javana strongest)**: Chandrikava 
 B3-4. **M6 S03 body[2] and card M6_R07 (obstructive kamma absent in form and formless realms)**: Chandrikava 6-6 không có nội dung này. Đề xuất: ghi nguồn. Bản si để English.
 
 B3-5. **M16 S02 body[0] (mention of "lifespan")**: câu nêu "lifespan" có vẻ không liên quan đến chủ đề puggala (cảnh giới tái sinh). Đề xuất: admin kiểm tra.
+
+B3-6. **M3 TERM_BA_NHAN_THIEN_M3 (`pali` field)**: English có `"pali": "Vô tham – Vô sân – Vô si"`, là tiếng Việt, không phải Pāḷi. Trường `pali` không được dịch, nên si giữ nguyên giá trị này. Đề xuất: sửa thành Pāḷi tương ứng (`Alobha – Adosa – Amoha`), theo quy trình sửa English.
+
