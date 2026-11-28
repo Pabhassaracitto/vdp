@@ -214,3 +214,4 @@ Các mục khác:
 - M13/M14: nirodha-samāpatti chưa đối chiếu nguồn Sinhala. Jhāna factors, kasiṇa, abhiññā đã có Margaya.
 - M6: các câu chưa đối chiếu được (§3 M6). Sau khi bỏ phần English, body S03 B2, S04 B1, S05 B3 chỉ còn câu đã đối chiếu được; Card R07, R10 và Quiz Q06, Q08, Q13 vẫn để English.
 - Chạy lại `check_content_locale.py` sau khi builder (coordinator) đọc các file này.
+- Đã xóa marker nội bộ `[ENGLISH FALLBACK — …]` khỏi M15 (3) và M17 (1); phần English giữ nguyên. Báo cáo độ phủ: `docs/si_field_coverage_report.md`.
