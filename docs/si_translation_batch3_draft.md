@@ -23,7 +23,7 @@ Thuật ngữ: `l10n_work/glossary.csv` trước, sau đó `content_si.json` đa
 | M10 | LO_TRINH | 8 / 20 / 17 | draft, đã sinh | `data_priority_si_study_m10.py` | f08c774 | Không fallback. Tên giai đoạn bhavaṅga, kammanimitta/gatinimitta chưa có glossary |
 | M11 | BIET_CANH | 5 / 12 / 12 | draft, đã sinh | `data_priority_si_study_m11.py` | 8dab796 | |
 | M12 | VO_NHAN | 4 / 10 / 10 | draft, đã sinh | `data_priority_si_study_m12.py` | 845937b | |
-| M13 | SAC_GIOI | 3 / 10 / 10 | draft, đã sinh | `data_priority_si_study_m13.py` | ac9515b | Đã sửa `ඉද්ධි` (ac9515b). Jhāna factors, kasiṇa, abhiññā, nirodha-samāpatti chưa có nguồn Sinhala riêng |
+| M13 | SAC_GIOI | 3 / 10 / 10 | draft, đã sinh | `data_priority_si_study_m13.py` | ac9515b | Đã sửa `ඉද්ධි` (ac9515b). Bộ yếu tố jhāna, kasiṇa, abhiññā đã đối chiếu Margaya (§2). Nirodha-samāpatti chưa kiểm nguồn |
 | M14 | VO_SAC_GIOI | 3 / 10 / 10 | draft, đã sinh | `data_priority_si_study_m14.py` | 8b63a1b | Tên arūpa jhāna dùng dạng glossary `-ය` (ca lỗi `-ය` đã sửa ở thẻ hỏi) |
 | M15 | TAM_SO_PHOI_HOP | 6 / 12 / 12 | draft, đã sinh | `data_priority_si_study_m15.py` | 3f6abfd | 2 đoạn đếm + 1 card để English (xem §3) |
 | M16 | NGUOI_VA_COI | 8 / 16 / 16 | draft, đã sinh | `data_priority_si_study_m16.py` | cc54c69 | Fallback: TERM_TUOI_THO_TROI_M16 |
@@ -69,11 +69,11 @@ nhưng chưa đối chiếu nguồn Sinhala; **C** = tạm, cần hội đồng 
 | Rūpāvacara / Arūpāvacara | රූපාවචර / අරූපාවචර | glossary | M13, M14 | A | |
 | Arūpāvacara-kiriyā | අරූපාවචර ක්‍රියා | glossary (dạng `ක්‍රියා`) | M14 | A | |
 | Jhāna | ධ්‍යාන | glossary | M13 | A | |
-| Vitakka / Vicāra / Pīti / Ekaggatā | විතක්ක / විචාර / පීති / ඒකග්ගතා | glossary | M11, M13, M15 | A | M13 dùng `ඒකග්ගතා` (không `ඒකග්ගතාව`) |
+| Vitakka / Vicāra / Pīti / Ekaggatā | විතක්ක / විචාර / පීති / ඒකග්ගතා | glossary; Margaya 2-14 và 10-4 dùng `විතර්ක`, `ප්‍රීති`, `ඒකාග්‍රතා` (biến thể) | M11, M13, M14, M15 | A | Bộ 5 yếu tố jhāna khớp Margaya 2-14: විතර්ක, විචාර, ප්‍රීති, සුඛ, ඒකාග්‍රතා (§4.12) |
 | Upekkhā | උපෙක්ඛා | content_si (32 lần) | M13, M14, M12, M17 | A | |
-| Abhiññā | අභිඥා | glossary | M13 | A | |
-| Nirodha-samāpatti | නිරෝධ සමාපත්තිය | glossary | M13 | A | |
-| Kasiṇa | කසිණ | **không có** trong glossary/content_si | M14 | B | Dạng phổ biến; cần xác nhận |
+| Abhiññā | අභිඥා | glossary; Margaya 10-5 dùng `අභිඥා` | M13 | A | |
+| Nirodha-samāpatti | නිරෝධ සමාපත්තිය | glossary | M13 | A | Chưa đối chiếu Margaya |
+| Kasiṇa | කසිණ | Margaya 10-4 dùng `කසිණ` (không có trong glossary/content_si) | M14 | A/B | Đã có nguồn Sinhala, chưa có glossary |
 | Āyatana | ආයතන | glossary | M14 | A | |
 | Ākāsānañcāyatana / Viññāṇañcāyatana / Ākiñcaññāyatana / Nevasaññānāsaññāyatana | ආකාසානඤ්චායතනය / විඤ්ඤාණඤ්චායතනය / ආකිඤ්චඤ්ඤායතනය / නෙවසඤ්ඤානාසඤ්ඤායතනය | glossary | M14 | A | |
 | Ahetuka | අහේතුක | glossary | M12 | A | |
@@ -183,7 +183,7 @@ Các mục khác:
 9. **Ahosi**: content_si `අහෝසි` vs Chandrikava 6-7 `අහොසි`. Module dùng `අහෝසි`.
 10. **Paṭisandhi**: glossary `පටිසන්ධි` vs Chandrikava 6-6/6-7 `ප්‍රතිසන්ධි`. Module dùng `පටිසන්ධි` (theo glossary).
 11. **Tadālambana**: glossary `තදාලම්බන` vs `තදාරම්මණ` (đang dùng ở M8/M10). Module M10 dùng `තදාරම්මණ`; cần thống nhất.
-12. **Ñāṇasampayutta / asaṅkhārika (biến thể chính tả)**: Margaya 2-12 viết `ඥාන සම්ප්‍රයුක්ත`, `අසංස්කාරික`/`සසංස්කාරික` và `අසඞ්ඛාරික` trong các đoạn khác nhau. Module dùng dạng glossary (`ඥාන සම්පයුත්ත`, `අසංඛාරික`, `සසංඛාරික`). Native review quyết định.
+12. **Ñāṇasampayutta / asaṅkhārika / jhāna factors (biến thể chính tả)**: Margaya 2-14 dùng `විතර්ක`, `ප්‍රීති`, `ඒකාග්‍රතා`, `උපේක්ෂා`; module dùng `විතක්ක`, `පීති`, `ඒකග්ගතා` (glossary). Cùng nghĩa, khác chính tả. Native review chọn một dạng. Ngoài ra, Margaya 2-12 viết `ඥාන සම්ප්‍රයුක්ත`, `අසංස්කාරික`/`සසංස්කාරික` và `අසඞ්ඛාරික` trong các đoạn khác nhau. Module dùng dạng glossary (`ඥාන සම්පයුත්ත`, `අසංඛාරික`, `සසංඛාරික`). Native review quyết định.
 13. **Lokuttara (đã xử lý)**: M7 và M15 đổi từ `ලෝකොත්තර` (glossary) sang `ලෝකෝත්තර`, dạng thống nhất với các module khác và content_si, cũng là dạng trong Margaya 2-12. Glossary cần sửa cho khớp.
 
 ## 5. Câu hỏi cho người review bản ngữ
@@ -209,6 +209,6 @@ Các mục khác:
 - Xử lý các mục §3 (English) và xung đột §4 khi hội đồng chốt.
 - M3: `TERM_BA_NHAN_THIEN_M3` có `pali` tiếng Việt từ English; đã đưa admin (B3-6), không sửa Pāḷi ở si.
 - M5: đã đối chiếu Margaya 2-12 (cittas) cho Ñāṇasampayutta, Mahākusala, Mahākiriya, Kāmāvacara, Puññakiriyavatthu. Chưa đối chiếu Saṅgaha Sinhala. Biến thể chính tả ghi ở §4.12.
-- M13/M14: jhāna factors, kasiṇa, abhiññā, nirodha-samāpatti cần nguồn Sinhala.
+- M13/M14: nirodha-samāpatti chưa đối chiếu nguồn Sinhala. Jhāna factors, kasiṇa, abhiññā đã có Margaya.
 - M6: các câu chưa đối chiếu được (§3 M6).
 - Chạy lại `check_content_locale.py` sau khi builder (coordinator) đọc các file này.
