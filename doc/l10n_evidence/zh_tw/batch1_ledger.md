@@ -1,5 +1,20 @@
 # zh_TW batch 1 — translation proposal, coverage and terminology evidence ledger
 
+> **Main-branch audit update:** This is a historical handoff; figures and
+> claims below describe the original base, not current main. On main at
+> `824066e`, the shared kamma ID fix (`c526dc1`), traditional-script hygiene
+> (`ce97b61`), and Chanda correction (`a7962aa`) have landed. Do not apply the
+> historical kamma name replacements or the old patch. The current module
+> only fills missing fields, and the kamma correction helper was removed.
+> Against main, applying it to a temporary zh_TW catalog adds 604 fields and
+> projects 1765/4312 slots (40.9%); the committed catalog remains 1120/4312.
+> The evidence CSV has been relabelled conservatively using the current
+> glossary: `glossary` for exact matches previously rated high/medium, `low`
+> otherwise; original ratings are retained in notes. Section references are
+> not proof of individual page verification. Bibliographic publication date
+> needs confirmation. This ledger's proposed integration snippet is historical;
+> follow `tool/content/priority_translation_agents/INTEGRATION_CONTRACT.md`.
+
 Agent: Traditional Chinese / Taiwan (zh_TW) translation agent
 Date: 2026-10-08 · Branch: `arena/8fd29c08-vdp`
 Status of the locale: **draft**, catalog **partial**, English fallback **on**.
@@ -34,7 +49,7 @@ form of 「攝」; the glossary has inherited the Japanese column's spelling (th
 
 > 阿耨樓陀（Ācariya Anuruddha）造，葉均 譯，《**攝**阿毘達磨義論》
 > (Abhidhammatthasaṅgaha)
-> 繁體版：台北，大千出版社，2002 年 2 月初版，ISBN 9789578231849，262 頁。
+> 繁體版：台北，大千出版社，ISBN 9789578231849，262 頁。
 > （簡體版：中國佛教協會，1986 年 11 月。）
 
 Verification: 博客來 (books.com.tw) catalogue entry for ISBN 9789578231849 —
@@ -48,7 +63,7 @@ dhammarain web edition 編輯說明 confirms 「葉均譯《攝阿毘達摩義�
 [1](https://dhammarain.github.io/canonical/abhidhamma/Yeh_Abhidhammattha-sangaha.html).
 
 **Action for the integrator / glossary owner:** change the `zh_TW:` header line
-to 《攝阿毘達摩義論》（葉均 譯；台灣繁體版：台北，大千出版社，2002，
+to 《攝阿毘達摩義論》（葉均 譯；台灣繁體版：台北，大千出版社，
 ISBN 9789578231849）. I did not edit `glossary.csv` because it is a shared
 table owned by the coordinator.
 

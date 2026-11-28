@@ -16,9 +16,7 @@ carry ``name`` / ``shortName`` / ``description`` (or ``definition``):
                         examples / doctrinal note (24 conditions)
 * ``VITHIS_ZH_TW``    — arisingCondition / significance / doctrinal note /
                         steps (4 processes)
-* ``KAMMAS_ZH_TW``    — doctrinal note + examples (16 kammas), plus the
-                        name/shortName corrections listed in
-                        ``KAMMA_NAME_CORRECTIONS_ZH_TW``
+* ``KAMMAS_ZH_TW``    — doctrinal note + examples (16 kammas)
 
 Editing rules honoured
 ----------------------
@@ -29,8 +27,7 @@ Editing rules honoured
 * Existing zh_TW work is preserved: the vithi steps already shipped for
   ``VT_NGU_MON_RATLON`` are NOT repeated here (``STEPS`` only lists what is
   missing), and no name/shortName/description already in the catalog is
-  overwritten except where ``KAMMA_NAME_CORRECTIONS_ZH_TW`` proves the shipped
-  value is attached to the wrong ID.
+  overwritten. The shared kamma ID corrections were applied on main in c526dc1.
 * Absent fields stay absent. Nothing here is invented: where the source is
   ambiguous the field is simply left out of the dict.
 
@@ -40,7 +37,7 @@ Native Theravāda Chinese source used throughout (verified in context, not from
 a word list):
 
     阿耨樓陀 (Ācariya Anuruddha) 造，葉均 譯，《攝阿毘達磨義論》
-    (Abhidhammatthasaṅgaha). 台灣繁體版：台北，大千出版社，2002 年 2 月，
+    (Abhidhammatthasaṅgaha). 台灣繁體版：台北，大千出版社，
     ISBN 9789578231849，262 頁。（簡體版：中國佛教協會，1986 年。）
 
 Sections cited: 第三〈攝雜分別品〉（vithi 作用名相）、第四〈攝路分別品〉
@@ -909,73 +906,10 @@ VITHIS_ZH_TW = {
 }
 
 # ---------------------------------------------------------------------------
-# 4. KAMMAS — 16 kinds of kamma
-#
-#    4a. NAME CORRECTIONS. The shipped zh_TW names for the KM_P_* / KM_U_*
-#    groups are attached to the WRONG ids. `tool/content/data_priority_conditions.py`
-#    itself records KM_U_01 -> "Janaka-kamma", while `assets/data/kammas.json`
-#    (the canonical structural record) has KM_U_01 -> "Garuka-kamma" and
-#    KM_P_01 -> "Janaka-kamma". The two Pāḷi groups are transposed in the
-#    shared source table, so every locale shipped the wrong label; zh_TW is no
-#    exception. KM_R_04 is separately wrong (shipped as 無色界善業, but
-#    `kammas.json` has Lokuttara-kamma / Magga-kamma, 出世間業／道業).
-#
-#    These are corrections, NOT new translations: propose replacing the
-#    name/shortName/description currently shipped for these ids.
-#    Rationale per row is in the ledger.
-#
-#    4b. doctrinalNote + examples for all 16 kammas.
+# 4. KAMMAS — doctrinal notes and examples for 16 kinds of kamma.
+# The shared KM_P/KM_U and KM_R_04 ID corrections were fixed on main in
+# c526dc1. Do not overwrite the corrected names with earlier proposals.
 # ---------------------------------------------------------------------------
-
-KAMMA_NAME_CORRECTIONS_ZH_TW = {
-    # id: (name, shortName, why)
-    "KM_P_01": (
-        "令生業",
-        "令生業",
-        "kammas.json KM_P_01 = Janaka-kamma；現行 zh_TW 誤植為 KM_U_01 的「重業」。",
-    ),
-    "KM_P_02": (
-        "支助業",
-        "支助業",
-        "kammas.json KM_P_02 = Upatthambhaka-kamma；現行 zh_TW 誤植為「臨死業」。",
-    ),
-    "KM_P_03": (
-        "妨害業",
-        "妨害業",
-        "kammas.json KM_P_03 = Upapīḷaka-kamma；現行 zh_TW 誤植為「慣行業」。",
-    ),
-    "KM_P_04": (
-        "毀壞業",
-        "毀壞業",
-        "kammas.json KM_P_04 = Upaghātaka-kamma；現行 zh_TW 誤植為「已作業」。",
-    ),
-    "KM_U_01": (
-        "重業",
-        "重業",
-        "kammas.json KM_U_01 = Garuka-kamma；現行 zh_TW 誤植為「生產業」。",
-    ),
-    "KM_U_02": (
-        "臨死業",
-        "臨死業",
-        "kammas.json KM_U_02 = Āsanna-kamma；現行 zh_TW 誤植為「支持業」。",
-    ),
-    "KM_U_03": (
-        "慣行業",
-        "慣行業",
-        "kammas.json KM_U_03 = Āciṇṇa-kamma；現行 zh_TW 誤植為「阻礙業」。",
-    ),
-    "KM_U_04": (
-        "累積業",
-        "累積業",
-        "kammas.json KM_U_04 = Kaṭattā-kamma；現行 zh_TW 誤植為「毀壞業」。",
-    ),
-    "KM_R_04": (
-        "出世間業（道業）",
-        "出世間業",
-        "kammas.json KM_R_04 = Lokuttara-kamma / Magga-kamma；"
-        "現行 zh_TW 誤植為「無色界善業」（那應是 Arūpāvacara-kusala-kamma）。",
-    ),
-}
 
 KAMMAS_ZH_TW = {
     "KM_T_01": {
@@ -1885,17 +1819,4 @@ def apply(catalog):
                     count += 1
     written["vithis"] = count
 
-    # Kamma name corrections are deliberate replacements, not fills: they fix
-    # labels attached to the wrong id. Applied only when KAMMA_NAME_CORRECTIONS
-    # is switched on by the integrator after the id/Pāḷi mismatch is confirmed.
     return written
-
-
-def apply_kamma_name_corrections(catalog):
-    """Replace the mis-keyed kamma name/shortName with the correct ones."""
-    kammas = catalog.setdefault("kammas", {})
-    for kamma_id, (name, short_name, _why) in KAMMA_NAME_CORRECTIONS_ZH_TW.items():
-        node = kammas.setdefault(kamma_id, {})
-        node["name"] = name
-        node["shortName"] = short_name
-    return len(KAMMA_NAME_CORRECTIONS_ZH_TW)
