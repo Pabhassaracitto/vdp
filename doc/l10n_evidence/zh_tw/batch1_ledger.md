@@ -7,7 +7,9 @@
 > historical kamma name replacements or the old patch. The current module
 > only fills missing fields, and the kamma correction helper was removed.
 > Against main, applying it to a temporary zh_TW catalog adds 604 fields and
-> projects 1765/4312 slots (40.9%); the committed catalog remains 1120/4312.
+> originally projected 1765/4312 slots (40.9%); the committed catalog remains
+> 1120/4312. One contradictory kamma example has since been removed; see
+> `batch3_m13_ledger.md` for the updated combined projection.
 > The evidence CSV has been relabelled conservatively using the current
 > glossary: `glossary` for exact matches previously rated high/medium, `low`
 > otherwise; original ratings are retained in notes. Section references are
