@@ -1,0 +1,244 @@
+{
+  "zh_TW": {
+    "title": "二十四欲界美心",
+    "description": "八大善心、八大異熟心與八大唯作心。",
+    "translationStatus": "draft",
+    "lessonSections": [
+      {
+        "id": "M5_S01",
+        "title": "二十四欲界美心的三組",
+        "summary": "二十四欲界美心分為三組，各有八種：大善心、大異熟心與大唯作心。",
+        "body": [
+          "Kāmāvacara 指常活動於欲界；這些美心常於欲界生起。Sobhana 有美好、光明的意思。",
+          "欲界美心共有二十四種，分為八大善心（Mahākusala）、八大異熟心（Mahāvipāka）和八大唯作心（Mahākiriya）。",
+          "大善心造作善業，能帶來善果，包括投生為人或欲界天人。以大善心可以實踐十福業事。",
+          "大異熟心是這些善業成熟的果報。",
+          "大唯作心屬於阿羅漢；阿羅漢不再造作新業，以大唯作心代替大善心執行相應的活動。"
+        ],
+        "keyTerms": [
+          {
+            "id": "TERM_MAHAKUSALA",
+            "term": "大善心",
+            "meaning": "大善心（Mahākusala citta）是八種欲界善心之一，能造作帶來善趣結生或其他善果的業。"
+          },
+          {
+            "id": "TERM_MAHAVIPAKA",
+            "term": "大異熟心",
+            "meaning": "大異熟心（Mahāvipāka citta）是由大善業產生的八種欲界異熟心之一，可執行結生、有分、死亡或彼所緣的作用。"
+          },
+          {
+            "id": "TERM_MAHAKIRIYA",
+            "term": "大唯作心",
+            "meaning": "大唯作心（Mahākiriya citta）是阿羅漢所生的八種欲界唯作心之一，執行活動而不造新業。"
+          }
+        ]
+      },
+      {
+        "id": "M5_S02",
+        "title": "八大善心",
+        "summary": "八大善心由受、智相應與否、有行無行三組區別交叉而成：二乘二乘二等於八。",
+        "body": [
+          "八大善心以三組相對的特徵區分：喜受（somanassa）或捨受（upekkhā）；智相應（ñāṇasampayutta）或智不相應（ñāṇavippayutta）；無行（asaṅkhārika）或有行（sasaṅkhārika）。",
+          "第一心全稱為「Somanassa-sahagataṃ ñāṇasampayuttaṃ asaṅkhārikaṃ ekaṃ」：喜俱、智相應、無行的一種大善心。",
+          "第二心為喜俱、智相應、有行；第三心為喜俱、智不相應、無行；第四心為喜俱、智不相應、有行。",
+          "第五心為捨俱、智相應、無行；第六心為捨俱、智相應、有行；第七心為捨俱、智不相應、無行；第八心為捨俱、智不相應、有行。",
+          "八貪根心依邪見相應或不相應區分；八大善心則依智相應或不相應區分。"
+        ],
+        "keyTerms": [
+          {
+            "id": "TERM_NANASAMPAYUTTA",
+            "term": "智相應",
+            "meaning": "智相應（Ñāṇasampayutta）指心與智慧相應。"
+          },
+          {
+            "id": "TERM_NANAVIPPAYUTTA",
+            "term": "智不相應",
+            "meaning": "智不相應（Ñāṇavippayutta）指心沒有與智慧相應，但仍可能是善心。"
+          }
+        ]
+      },
+      {
+        "id": "M5_S03",
+        "title": "欲界美心生起於何處",
+        "summary": "欲界美心也可生起於其他界；阿羅漢以大唯作心代替大善心。",
+        "body": [
+          "大善心可造作十福業事：布施、持戒、修習、恭敬、服務、迴向功德、隨喜功德、聞法、說法和正直其見。",
+          "大善心可生起於多類眾生，包括餓鬼、畜生、地獄眾生、人、天人、梵天眾生及有學聖者。",
+          "阿羅漢則不生大善心，而以大唯作心執行相應的活動。",
+          "雖名為欲界心，這些心也可生起於色界和無色界，但不像在欲界那樣經常生起。"
+        ],
+        "keyTerms": [
+          {
+            "id": "TERM_KAMAVACARA_M5",
+            "term": "欲界",
+            "meaning": "欲界（Kāmāvacara）指常活動於欲界的心，與色界、無色界禪心有別。"
+          }
+        ]
+      }
+    ],
+    "reviewCards": [
+      {
+        "id": "M5_R01",
+        "front": "欲界美心有多少種？如何分類？",
+        "back": "共二十四種，分為八大善心、八大異熟心與八大唯作心。"
+      },
+      {
+        "id": "M5_R02",
+        "front": "為何稱為「大善心」？",
+        "back": "因為以這些心可造作廣大的善業，包括十福業事。"
+      },
+      {
+        "id": "M5_R03",
+        "front": "什麼是大異熟心（Mahāvipāka）？",
+        "back": "由過去大善業成熟所產生的異熟心。"
+      },
+      {
+        "id": "M5_R04",
+        "front": "阿羅漢以什麼心代替大善心？",
+        "back": "大唯作心（Mahākiriya）；阿羅漢不再造作新業。"
+      },
+      {
+        "id": "M5_R05",
+        "front": "八大善心依哪三組特徵區分？",
+        "back": "喜俱或捨俱；智相應或智不相應；無行或有行。"
+      },
+      {
+        "id": "M5_R06",
+        "front": "八貪根心與八大善心的分類有何重要差別？",
+        "back": "貪根心依邪見相應與否區分；大善心依智相應與否區分。"
+      },
+      {
+        "id": "M5_R07",
+        "front": "Ñāṇasampayutta 是什麼意思？",
+        "back": "智相應，即心與智慧相應。"
+      },
+      {
+        "id": "M5_R08",
+        "front": "Sobhana 和 Kāmāvacara 是什麼意思？",
+        "back": "Sobhana 指美好、光明；Kāmāvacara 指常活動於欲界。"
+      },
+      {
+        "id": "M5_R09",
+        "front": "哪些眾生能生起大善心？",
+        "back": "餓鬼、畜生、地獄眾生、人、天人及有學聖者都可能生起；阿羅漢則不生大善心。"
+      },
+      {
+        "id": "M5_R10",
+        "front": "第一大善心的巴利全稱是什麼？",
+        "back": "Somanassa-sahagataṃ ñāṇasampayuttaṃ asaṅkhārikaṃ ekaṃ：喜俱、智相應、無行。"
+      }
+    ],
+    "quizSeeds": [
+      {
+        "id": "M5_Q01",
+        "question": "欲界美心共有多少種？",
+        "correctAnswer": "24",
+        "distractors": [
+          "8",
+          "12",
+          "54"
+        ],
+        "explanation": "二十四欲界美心包括八大善心、八大異熟心及八大唯作心。"
+      },
+      {
+        "id": "M5_Q02",
+        "question": "大唯作心（Mahākiriya）屬於哪一類人？",
+        "correctAnswer": "阿羅漢",
+        "distractors": [
+          "三因凡夫",
+          "須陀洹",
+          "欲界天人"
+        ],
+        "explanation": "大唯作心生起於阿羅漢；其活動不造新業。"
+      },
+      {
+        "id": "M5_Q03",
+        "question": "八大善心與貪根心不同，依哪個因素區分？",
+        "correctAnswer": "智相應或智不相應",
+        "distractors": [
+          "邪見相應或不相應",
+          "瞋相應或不相應",
+          "疑與掉舉"
+        ],
+        "explanation": "貪根心依邪見區分，大善心依智相應或不相應區分。"
+      },
+      {
+        "id": "M5_Q04",
+        "question": "什麼是大異熟心（Mahāvipāka）？",
+        "correctAnswer": "大善業成熟的果報",
+        "distractors": [
+          "造作功德的善業",
+          "阿羅漢的唯作活動",
+          "以涅槃為所緣的心"
+        ],
+        "explanation": "大異熟心是欲界善業的果報。"
+      },
+      {
+        "id": "M5_Q05",
+        "question": "「大善」中的「大」有什麼意思？",
+        "correctAnswer": "能以十福業事廣泛造作善業",
+        "distractors": [
+          "含有最多心所",
+          "只在色界成熟",
+          "屬於出世間心"
+        ],
+        "explanation": "此處的「大」指布施、持戒、修習等善業的廣大範圍。"
+      },
+      {
+        "id": "M5_Q06",
+        "question": "第一大善心具備哪些特徵？",
+        "correctAnswer": "喜俱、智相應、無行",
+        "distractors": [
+          "捨俱、智不相應、有行",
+          "喜俱、邪見相應、無行",
+          "憂俱、瞋相應、無行"
+        ],
+        "explanation": "第一大善心是喜俱、智相應、無行。"
+      },
+      {
+        "id": "M5_Q07",
+        "question": "欲界美心的每一組各有多少種心？",
+        "correctAnswer": "每組八種",
+        "distractors": [
+          "每組十二種",
+          "每組四種",
+          "每組六種"
+        ],
+        "explanation": "善、異熟、唯作三組各有八種。"
+      },
+      {
+        "id": "M5_Q08",
+        "question": "Sobhana 是什麼意思？",
+        "correctAnswer": "美好、光明",
+        "distractors": [
+          "屬於欲貪",
+          "超越世間",
+          "沒有根因"
+        ],
+        "explanation": "Sobhana 有美好、光明之意。"
+      },
+      {
+        "id": "M5_Q09",
+        "question": "大善心不生起於哪一類人？",
+        "correctAnswer": "阿羅漢",
+        "distractors": [
+          "天人",
+          "梵天眾生",
+          "有學聖者"
+        ],
+        "explanation": "阿羅漢以大唯作心代替大善心。"
+      },
+      {
+        "id": "M5_Q10",
+        "question": "Ñāṇavippayutta 是什麼意思？",
+        "correctAnswer": "智不相應，即沒有與智慧相應",
+        "distractors": [
+          "智相應",
+          "無行",
+          "有行"
+        ],
+        "explanation": "智不相應的心可以是善心，但不與智慧相應。"
+      }
+    ]
+  }
+}
