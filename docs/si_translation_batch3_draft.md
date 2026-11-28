@@ -158,7 +158,7 @@ trừ các mục dưới đây (giữ English, đánh dấu trong file):
 | M6 | S04 body[1] — thứ tự nặng của nghiệp nghịch (tà kiến cố định > phá Tăng > làm chảy máu Phật > giết cha mẹ) | Chandrikava 6-7 không xếp hạng; để English trong đoạn |
 | M6 | S05 body[3] — "javana thứ tư mạnh nhất" | Chandrikava 6-7 không chỉ đích; để English trong đoạn |
 | M6 | Card R07, R10; Quiz Q06, Q08, Q13 — để English | Cùng lý do với các mục M6 phía trên (cõi, thứ tự nghiệp nghịch, javana thứ tư) |
-| M9 | S05 body[1]/TERM_GOCARA — "ස්පර්ශ (පඨවි, තේජෝ, වායෝ ධාතු)" | English liệt kê tangibility trong gocara; tiêu chuẩn thường chỉ 4. Dịch theo English, đã báo admin (B3-1) |
+| M9 | S05 body[1]/TERM_GOCARA — "රසය සහ ස්පර්ශ (පඨවි, තේජෝ, වායෝ ධාතු)" | Quyết định: giữ `ස්පර්ශ` kèm chú thích ba đại chủng (phoṭṭhabba = đối tượng xúc của pathavī/tejo/vāyo, nên chú thích làm rõ nghĩa). English liệt kê tangibility, báo admin (B3-1). Native review xác nhận hoặc đổi thành `පහස` |
 | M15 | S04 body[3] — hatred-rooted citta 20/22 factors | English nội bộ mâu thuẫn: ghi "one of envy, avarice or worry" nhưng đếm 4 dosa-catukka; không khớp tổng 20/22 |
 | M15 | S05 body[2] — receiving citta 10 factors | Nghi English sai (quy tắc chung: sampaṭicchana có 7 sabbacitta); cần Saṅgaha xác nhận |
 | M15 | R08 — prompted hatred 22 | Cùng lý do với S04 body[3] |
