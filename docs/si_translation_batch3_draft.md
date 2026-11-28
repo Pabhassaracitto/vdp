@@ -15,8 +15,8 @@ Thuật ngữ: `l10n_work/glossary.csv` trước, sau đó `content_si.json` đa
 | M2 | SI_PHAN | 3 / 10 / 10 | draft, đã sinh | `data_priority_si_study_m2.py` | 1009001 | Phassa `ඵස්ස` tạm (§4.5) |
 | M3 | TINH_HAO_BIEN_HANH | 7 / 20 / 20 | draft, đã sinh | `data_priority_si_study_m3.py` | 027de49 | `TERM_PANNINDRIYA` và `TERM_TU_QUYEN_M3` giữ hai id riêng, nghĩa và cách gọi giống nhau (`පඤ්ඤින්ද්‍රිය`). `TERM_BA_NHAN_THIEN_M3`: `pali` là tiếng Việt từ English (B3-6, không sửa Pāḷi). Xung đột Sammā-… (§4.4) |
 | M4 | AKUSALA | 8 / 20 / 20 | draft, đã sinh | `data_priority_si_study_m4.py` | 4449d2a | Không fallback. Các câu về ranking/định nghĩa chưa đối chiếu Saṅgaha Sinhala (§2) |
-| M5 | SOBHANA | 3 / 10 / 10 | draft, đã sinh | `data_priority_si_study_m5.py` | a0d78da | Chưa kiểm Ñāṇasampayutta, Mahākiriya, Kāmāvacara. Glossary sai (xem §4.7) |
-| M6 | NGHIEP | 8 / 20 / 18 | draft, đã sinh | `data_priority_si_study_m6.py` | 4153686 | 5 mục để English (§3). Đối chiếu Chandrikava 6-6, 6-7 |
+| M5 | SOBHANA | 3 / 10 / 10 | draft, đã sinh | `data_priority_si_study_m5.py` | a0d78da | Đã đối chiếu Margaya 2-12 cho Ñāṇasampayutta, Mahākusala, Kāmāvacara; chưa đối chiếu Saṅgaha Sinhala (§4.7, §4.12) |
+| M6 | NGHIEP | 8 / 20 / 18 | draft, đã sinh | `data_priority_si_study_m6.py` | 4153686 | 5 mục để English (§3). Đã bỏ phần English và câu chưa kiểm khỏi 3 body item (S03 B2, S04 B1, S05 B3); không dịch để tránh chuyển lỗi English sang si (B3-2/3/4). Đối chiếu Chandrikava 6-6, 6-7 |
 | M7 | SIEU_THE | 3 / 12 / 12 | draft, đã sinh | `data_priority_si_study_m7.py` | c87c1dc | Lokuttara đã đổi thành `ලෝකෝත්තර` (§4.1) |
 | M8 | NHAN_DUYEN | 7 / 18 / 16 | draft, đã sinh | `data_priority_si_study_m8.py` | 25b8ec9 | Không fallback. Paṭṭhāna, Paṭicca chưa đối chiếu Sinhala |
 | M9 | SAC_PHAP | 7 / 20 / 16 | draft, đã sinh | `data_priority_si_study_m9.py` | 428f03a | Gocara: "tangible" = ba đại chủng (§3). `ඕජා` thống nhất |
@@ -63,7 +63,7 @@ nhưng chưa đối chiếu nguồn Sinhala; **C** = tạm, cần hội đồng 
 | Satipaṭṭhāna | සතිපට්ඨාන | chưa có trong glossary | M7 | B | |
 | Mahaggata / Mahaggatacitta | මහග්ගත / මහග්ගත සිත | glossary | M13, M15 | A | |
 | Ñāṇasampayutta / Ñāṇavippayutta | ඥාන සම්පයුත්ත / ඥාන විප්පයුත්ත | glossary; Abhidharma Margaya 2-12 dùng `ඥාන සම්ප්‍රයුක්ත` / `ඥාන විප්‍රයුක්ත` (biến thể chính tả) | M5 | A | §4.12 |
-| Mahākusala / Mahākiriya | මහා කුසල් සිත / මහා ක්‍රියා සිත | Margaya 2-12 (`මහා කුශල`), Margaya 9-5 (`මහා ක්‍රියා`); glossary dòng Mahākusala ghi sai `මහා ක්‍රියා` | M5 | A | Glossary cần sửa, §4.7 |
+| Mahākusala / Mahākiriya | මහා කුසල් සිත / මහා ක්‍රියා සිත | Margaya 2-12 (`මහා කුශල`), Margaya 9-5 (`මහා ක්‍රියා`); glossary `Mahākusala` = `මහා කුසල්`, `Mahākiriya citta` = `මහා ක්‍රියා සිත` (đúng, đã kiểm bằng csv.reader) | M5 | A | Không có lỗi glossary (§4.7) |
 | Kāmāvacara kusala / Puññakiriyavatthu (10) | කාමාවචර කුසල් / පුණ්‍ය ක්‍රියා වස්තු දහය | Margaya 2-12: `කාමාවචර කුශල`, `දශ පුණ්‍ය ක්‍රියා` (10 loại) | M5 | A/B | Danh sách 10 loại khớp Margaya 2-12 |
 | Asaṅkhārika / Sasaṅkhārika | අසංඛාරික / සසංඛාරික | glossary; Margaya 2-12 có thêm `අසංස්කාරික`, `සසංස්කාරික`, `අසඞ්ඛාරික` | M4, M5 | A | §4.12 |
 | Rūpāvacara / Arūpāvacara | රූපාවචර / අරූපාවචර | glossary | M13, M14 | A | |
@@ -178,7 +178,7 @@ Các mục khác:
 4. **Sammā-…**: glossary CS `සම්මාකම්මන්ත`, `සම්මාවාචා`, `සම්මාආජීව`; M3 dùng `සම්මා කම්මන්තය`, `සම්මා වාචා`, `සම්මා ආජීවය`. Batch 3 (M15) dùng dạng glossary CS. Cần thống nhất giữa M3 và CS.
 5. **Phassa**: `ඵස්ස` tạm (đã được người dùng đồng ý). `ස්පර්ශය` vẫn trong PD_06 shortName và một số câu content_si khác.
 6. **Mocatuka/Uddhacca**: `මෝහ` / `උද්ධච්ච` — chưa đối chiếu Chandrikava hay Saṅgaha.
-7. **Glossary sai (M5)**: dòng glossary cho Mahākusala ghi `මහා ක්‍රියා සිත` (cột si); M5 đã dùng `මහා කුසල් සිත`. Glossary cần sửa, không sửa trong batch này.
+7. **Glossary (M5) — đã kiểm, không lỗi**: glossary `Mahākusala` = `මහා කුසල්`, `Mahākiriya citta` = `මහා ක්‍රියා සිත`, khớp M5. Nhận định trước đó về glossary sai là do đọc nhầm dòng; đã bỏ.
 8. **Āciṇṇa**: glossary/content_si `ආචිණ්ණ` vs Chandrikava 6-7 `ආචීර්ණ`. Module dùng `ආචිණ්ණ`.
 9. **Ahosi**: content_si `අහෝසි` vs Chandrikava 6-7 `අහොසි`. Module dùng `අහෝසි`.
 10. **Paṭisandhi**: glossary `පටිසන්ධි` vs Chandrikava 6-6/6-7 `ප්‍රතිසන්ධි`. Module dùng `පටිසන්ධි` (theo glossary).
@@ -201,7 +201,7 @@ Các mục khác:
 11. Āciṇṇa (`ආචිණ්ණ` hay `ආචීර්ණ`), Ahosi (`අහෝසි` hay `අහොසි`), Paṭisandhi (`පටිසන්ධි` hay `ප්‍රතිසන්ධි`)?
 12. Javana (`ජවන`) và Tadālambana (`තදාලම්බන` hay `තදාරම්මණ`)?
 13. M6: các cách gọi phiên âm Pāḷi cho akusala ngoài glossary (pisuṇavācā, pharusavācā, samphappalāpa, byāpāda, micchādiṭṭhi, anabhijjhā, abyāpāda)?
-14. M6: thứ tự nặng của nghiệp nghịch và "javana thứ tư mạnh nhất" có trong nguồn Sinhala nào không?
+14. M6: thứ tự nặng của nghiệp nghịch và "javana thứ tư mạnh nhất" có trong nguồn Sinhala nào không? (Đã bỏ khỏi si, vẫn để admin B3-2/B3-3.)
 
 ## 6. Việc còn mở
 
@@ -210,5 +210,5 @@ Các mục khác:
 - M3: `TERM_BA_NHAN_THIEN_M3` có `pali` tiếng Việt từ English; đã đưa admin (B3-6), không sửa Pāḷi ở si.
 - M5: đã đối chiếu Margaya 2-12 (cittas) cho Ñāṇasampayutta, Mahākusala, Mahākiriya, Kāmāvacara, Puññakiriyavatthu. Chưa đối chiếu Saṅgaha Sinhala. Biến thể chính tả ghi ở §4.12.
 - M13/M14: nirodha-samāpatti chưa đối chiếu nguồn Sinhala. Jhāna factors, kasiṇa, abhiññā đã có Margaya.
-- M6: các câu chưa đối chiếu được (§3 M6).
+- M6: các câu chưa đối chiếu được (§3 M6). Sau khi bỏ phần English, body S03 B2, S04 B1, S05 B3 chỉ còn câu đã đối chiếu được; Card R07, R10 và Quiz Q06, Q08, Q13 vẫn để English.
 - Chạy lại `check_content_locale.py` sau khi builder (coordinator) đọc các file này.
