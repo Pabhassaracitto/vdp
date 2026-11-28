@@ -72,7 +72,7 @@ nhưng chưa đối chiếu nguồn Sinhala; **C** = tạm, cần hội đồng 
 | Vitakka / Vicāra / Pīti / Ekaggatā | විතක්ක / විචාර / පීති / ඒකග්ගතා | glossary; Margaya 2-14 và 10-4 dùng `විතර්ක`, `ප්‍රීති`, `ඒකාග්‍රතා` (biến thể) | M11, M13, M14, M15 | A | Bộ 5 yếu tố jhāna khớp Margaya 2-14: විතර්ක, විචාර, ප්‍රීති, සුඛ, ඒකාග්‍රතා (§4.12) |
 | Upekkhā | උපෙක්ඛා | content_si (32 lần) | M13, M14, M12, M17 | A | |
 | Abhiññā | අභිඥා | glossary; Margaya 10-5 dùng `අභිඥා` | M13 | A | |
-| Nirodha-samāpatti | නිරෝධ සමාපත්තිය | glossary | M13 | A | Chưa đối chiếu Margaya |
+| Nirodha-samāpatti | නිරෝධ සමාපත්තිය | glossary; Margaya 2-14 và 10-14 dùng `නිරෝධ සමාපත්තිය`, định nghĩa khớp (dừng mọi cittas) | M13 | A | Đã đối chiếu Margaya |
 | Kasiṇa | කසිණ | Margaya 10-4 dùng `කසිණ` (không có trong glossary/content_si) | M14 | A/B | Đã có nguồn Sinhala, chưa có glossary |
 | Āyatana | ආයතන | glossary | M14 | A | |
 | Ākāsānañcāyatana / Viññāṇañcāyatana / Ākiñcaññāyatana / Nevasaññānāsaññāyatana | ආකාසානඤ්චායතනය / විඤ්ඤාණඤ්චායතනය / ආකිඤ්චඤ්ඤායතනය / නෙවසඤ්ඤානාසඤ්ඤායතනය | glossary | M14 | A | |
@@ -113,9 +113,9 @@ nhưng chưa đối chiếu nguồn Sinhala; **C** = tạm, cần hội đồng 
 | Aṇḍaja / Jalābuja / Saṃsedaja / Opapātika (jāti) | අණ්ඩජ / ජලාබුජ / සංසේදජ / ඕපපාතික | **chưa có** trong glossary | M17 | B | Cần xác nhận |
 | Cakkhāyatana / Sotāyatana / Ghānāyatana / Jivhāyatana / Kāyāyatana | (dạng theo mẫu `-ායතන`) | chưa có trong glossary | M17 | B | |
 | Sammā-vācā / Sammā-kammanta / Sammā-ājīva | sửa theo CS: `සම්මාවාචා` / `සම්මාකම්මන්ත` / `සම්මාආජීව` | glossary (CS) — xung đột M3 | M15 | C | Xem §4 |
-| Lobha / Dosa / Moha | ලෝභ / දෝස / මෝහ | glossary | M4, M15 | A | |
+| Lobha / Dosa / Moha | ලෝභ / දෝස / මෝහ | glossary; Margaya 2-4 (14 akusala cetasika) dùng `ලෝභය`, `දෝසය`, `මෝහය` (dạng `-ය`) | M4, M15 | A | Dạng gốc vs `-ය`: native review chọn (§4.14) |
 | Diṭṭhi / Sakkāyadiṭṭhi / Māna | දිට්ඨි / සක්කායදිට්ඨිය / මාන | glossary | M4 | A | |
-| Issā / Macchariya / Kukkucca / Paṭigha / Domanassa | ඉස්සා / මච්ඡරිය / කුක්කුච්ච / පටිඝය / දෝමනස්සය | glossary | M4 | A | |
+| Issā / Macchariya / Kukkucca / Paṭigha / Domanassa | ඉස්සා / මච්ඡරිය / කුක්කුච්ච / පටිඝය / දෝමනස්සය | glossary; Margaya 2-4 dùng `ඉස්සාවය` (không `ඉස්සා`), `මච්ඡරිය`, `කුක්කුච්ච`. Chưa thấy `පටිඝය` trong nguồn đã đọc | M4 | A/B | §4.14 |
 | Thīna / Middha / Vicikicchā / Uddhacca | ථීන / මිද්ධ / විචිකිච්ඡා / උද්ධච්ච | glossary | M4 | A | |
 | Ayoniso manasikāra | අයෝනිසෝ මනසිකාරය | glossary | M4 | A | |
 | Asaṅkhārika / Sasaṅkhārika / Diṭṭhigatasampayutta | අසංඛාරික / සසංඛාරික / දිට්ඨිගත සම්පයුත්ත | glossary | M4, M5 | A | |
@@ -185,6 +185,7 @@ Các mục khác:
 11. **Tadālambana**: glossary `තදාලම්බන` vs `තදාරම්මණ` (đang dùng ở M8/M10). Module M10 dùng `තදාරම්මණ`; cần thống nhất.
 12. **Ñāṇasampayutta / asaṅkhārika / jhāna factors (biến thể chính tả)**: Margaya 2-14 dùng `විතර්ක`, `ප්‍රීති`, `ඒකාග්‍රතා`, `උපේක්ෂා`; module dùng `විතක්ක`, `පීති`, `ඒකග්ගතා` (glossary). Cùng nghĩa, khác chính tả. Native review chọn một dạng. Ngoài ra, Margaya 2-12 viết `ඥාන සම්ප්‍රයුක්ත`, `අසංස්කාරික`/`සසංස්කාරික` và `අසඞ්ඛාරික` trong các đoạn khác nhau. Module dùng dạng glossary (`ඥාන සම්පයුත්ත`, `අසංඛාරික`, `සසංඛාරික`). Native review quyết định.
 13. **Lokuttara (đã xử lý)**: M7 và M15 đổi từ `ලෝකොත්තර` (glossary) sang `ලෝකෝත්තර`, dạng thống nhất với các module khác và content_si, cũng là dạng trong Margaya 2-12. Glossary cần sửa cho khớp.
+14. **Akusala cetasika (M4) — dạng gốc vs `-ය`**: Margaya 2-4 liệt kê 14 cetasika dưới dạng `මෝහය`, `අහිරිකය`, `අනොත්තප්පය`, `උද්ධච්චය`, `ලෝභය`, `දිට්ඨිය`, `මානය`, `දෝසය`, `ඉස්සාවය`, `මච්ඡරිය`, … M4 dùng dạng gốc `මෝහ`, `අහිරික`, `අනොත්තප්ප`, `උද්ධච්ච`, `ලෝභ`, `දිට්ඨි`, `මාන`, `දෝස`, `ඉස්සා`, `මච්ඡරිය`, … theo glossary. Khác biệt chính tả và một mục: `ඉස්සාවය` vs `ඉස්සා`. Native review chọn một dạng cho toàn bộ. Không đổi trong batch này.
 
 ## 5. Câu hỏi cho người review bản ngữ
 
@@ -202,6 +203,7 @@ Các mục khác:
 12. Javana (`ජවන`) và Tadālambana (`තදාලම්බන` hay `තදාරම්මණ`)?
 13. M6: các cách gọi phiên âm Pāḷi cho akusala ngoài glossary (pisuṇavācā, pharusavācā, samphappalāpa, byāpāda, micchādiṭṭhi, anabhijjhā, abyāpāda)?
 14. M6: thứ tự nặng của nghiệp nghịch và "javana thứ tư mạnh nhất" có trong nguồn Sinhala nào không? (Đã bỏ khỏi si, vẫn để admin B3-2/B3-3.)
+15. M4/M15: 14 akusala cetasika dùng dạng gốc (`ලෝභ`, `දෝස`, `ඉස්සා`) hay dạng Margaya 2-4 (`ලෝභය`, `දෝසය`, `ඉස්සාවය`)? Dạng nào áp dụng cho toàn bộ bản si?
 
 ## 6. Việc còn mở
 
