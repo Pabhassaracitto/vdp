@@ -24,12 +24,12 @@ SI_STUDY_M17 = {'translationStatus': 'draft',
                               'විඥානය නාමය සාධනය කරන ආකාරය භූමිය අනුව රඳා පවතී: අරූප භූමිවල විඥානය නාමය '
                               'පමණක් සාධනය කරයි; අසඤ්ඤසත්ත්වයන් අතර එය රූපය පමණක් සාධනය කරයි; රූප සහ කාම '
                               'භූමිවල එය නාමය සහ රූපය දෙකම සාධනය කරයි.',
-                              '[ENGLISH FALLBACK — අවශ්\u200dය review: As to consciousness conditioning '
+                              'As to consciousness conditioning '
                               'materiality: the rebirth-linking consciousness conditions three decads of '
                               'matter. Every mind-moment divides into three sub-moments (arising, presence, '
                               'dissolution); 17 mind-moments × 3 = 51 sub-moments; 51 × 3 groups = 153 '
                               'groups, namely the body-sensitivity decad, the sex decad and the heart-base '
-                              'decad.]',
+                              'decad.',
                               'මේ කණ්ඩායම් තුන පටිසන්ධි විඥානය උපදින මොහොතේම උපදින කර්මජ රූප වන අතර, එබැවින් '
                               'ඒවා පටිසන්ධියේ කර්මජ රූප ලෙස හැඳින්වේ — එකට උපදින රූප 30 ක්. කාය-ප්\u200dරසාද '
                               'දශකය අවිච්ඡේද්\u200dය රූප 8 ක් (පඨවි, ආපෝ, තේජෝ, වායෝ මහා ධාතු හතර, සහ වර්ණ, '
