@@ -151,16 +151,8 @@ SI_STUDY_M15 = {'translationStatus': 'draft',
                               'උපේක්ෂාවෙන් සහගත ලෝභමූල සිත්වලට ප්\u200dරීති සාධකය නොමැත: දෘෂ්ටියට සම්බන්ධ '
                               'අනාහ්වානික නම් 18; දෘෂ්ටියට සම්බන්ධ සසංඛාරික නම් 20; දෘෂ්ටියෙන් වෙන් '
                               'අනාහ්වානික නම් 18; දෘෂ්ටියෙන් වෙන් සසංඛාරික නම් 20.',
-                              'The 2 hatred-rooted cittas, '
-                              'accompanied by displeasure and so without rapture: the unprompted one has 20 '
-                              'factors = 12 ethically variable (13 less rapture) + 4 of the delusion group + '
-                              'hatred + one of envy, avarice or worry as the occasion demands; the prompted '
-                              'one adds sloth and torpor, making 22.',
-                              'The 2 delusion-rooted cittas, accompanied by equanimity and so without '
-                              'rapture, have 15 factors each = the 7 universals + initial application, '
-                              'sustained application and decision + the 4 factors of the delusion group + '
-                              'doubt (in the first) or, in the second, restlessness itself serving as the '
-                              'governing factor.'],
+                              "දෝසමූල චිත්ත 2, දෝමනස්සය සහගත වන නිසා ප්‍රීතිය රහිතව: අසංඛාරික එකට චෛතසික 20 ඇත = නෛතික විචල (ethically variable) 12 (ප්‍රීතිය අඩු කළ 13 න්) + මෝහ-චතුෂ්කයේ 4 + දෝසය + අවස්ථාවට අනුව ඉස්සා, මච්ඡරිය හෝ කුක්කුච්ච එකක්; සසංඛාරික එකට ථීන සහ මිද්ධය එකතු වී 22 වේ.",
+                              "මෝහමූල චිත්ත 2, උපෙක්ඛා සහගත වන නිසා ප්‍රීතිය රහිතව, එක් එකකට චෛතසික 15 බැගින් ඇත = සර්වචිත්ත සාධාරණ 7 + විතක්ක, විචාර සහ අධිමොක්ඛ + මෝහ-චතුෂ්කයේ 4 + (පළමු එකෙහි) විචිකිච්ඡාව; (දෙවන එකෙහි) උද්ධච්චය ම පාලක සාධකය ලෙස ක්‍රියා කරයි."],
                      'keyTerms': [{'id': 'TERM_THAM_19_21_M15',
                                    'term': 'ලෝභමූල සිත',
                                    'pali': 'Lobhamūla',
@@ -189,9 +181,7 @@ SI_STUDY_M15 = {'translationStatus': 'draft',
                               'මානසික සංරචක අට — රූපයට ද එහි අවිච්ඡේද්\u200dය අට ඇති ආකාරයට. පකිණ්ණක එම '
                               'සිත්වලට කිසිවක් සහගත නොවේ, මන්ද ඉන්ද්\u200dරිය විඥානයන් සරල කාර්ය පදනම මත '
                               'අරමුණේ සරල ආඝාතයෙන් ඉටු කරන අතර වෙනත් සහාය අවශ්\u200dය නොවේ.',
-                              'The 2 receiving cittas have 10 '
-                              'factors: the 7 universals + initial application, sustained application and '
-                              'decision.',
+                              "සම්පටිච්ඡන සිත් 2 ට චෛතසික 10 ඇත: සර්වචිත්ත සාධාරණ 7 + විතක්ක, විචාර සහ අධිමොක්ඛ.",
                               'උපේක්ෂාවෙන් සහගත විමර්ශන සිත් 2 (කුසල් සහ අකුසල් විපාක) හි ධර්ම 10 ක් ඇත: '
                               'සබ්බචිත්තසාධාරණ 7 + ආරම්භක අභිනිවේශය, අනුයෝජිත අභිනිවේශය සහ නිශ්චය (වීර්යය, '
                               'ප්\u200dරීතිය හෝ ඡන්දය නොමැතිව), මන්ද ඒවා අරමුණ පමණක් පරීක්ෂා කරයි. '
@@ -332,8 +322,7 @@ SI_STUDY_M15 = {'translationStatus': 'draft',
                   'sourceRefs': [{'file': 'VDP-TamSoPhoiHop.pdf', 'page': 12}]},
                  {'id': 'M15_R08',
                   'front': 'සසංඛාරික ද්වේෂමූල සිතක කොපමණ මානසික ධර්ම උපදීද?',
-                  'back': '22 = 12 Ethically Variable (excluding Joy) + 4 '
-                          'Delusion-tetrad + Hatred + Envy/Avarice/Remorse (alternating) + 2 Sloth-Torpor.',
+                  'back': "22 = නෛතික විචල 12 (ප්‍රීතිය හැර) + මෝහ-චතුෂ්ක 4 + දෝසය + ඉස්සා / මච්ඡරිය / කුක්කුච්ච (මාරුවෙන්) + ථීන-මිද්ධ 2.",
                   'sourceRefs': [{'file': 'VDP-TamSoPhoiHop.pdf', 'page': 12}]},
                  {'id': 'M15_R09',
                   'front': 'ද්විපඤ්චවිඤ්ඤාණයේ කොපමණ මානසික ධර්ම උපදීද, ඇයි?',
