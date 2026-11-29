@@ -2,7 +2,7 @@
 
 ## Deliverable
 
-`l10n_work/gen/M12_VO_NHAN.json` proposes four lesson sections, ten review
+`l10n_work/zh_tw/M12_VO_NHAN.json` proposes four lesson sections, ten review
 cards and ten complete quiz items. It is an unintegrated draft; retain
 `translationStatus: draft` and `needsReview` and have it reviewed before use.
 The existing target title and description are unchanged.

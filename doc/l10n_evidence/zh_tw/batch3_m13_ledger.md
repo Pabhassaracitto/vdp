@@ -2,7 +2,7 @@
 
 ## Scope
 
-`l10n_work/gen/M13_SAC_GIOI.json` contains only the `zh_TW` draft for the
+`l10n_work/zh_tw/M13_SAC_GIOI.json` contains only the `zh_TW` draft for the
 15 fine-material-sphere cittas: 3 complete lesson sections, 10 review cards,
 and 10 complete quiz items. Module title and description reproduce the
 existing zh_TW values. The translation is not integrated into a shipping

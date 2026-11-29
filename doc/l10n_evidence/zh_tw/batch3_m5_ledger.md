@@ -2,7 +2,7 @@
 
 ## Deliverable
 
-`l10n_work/gen/M5_SOBHANA.json` proposes 3 lesson sections, 10 review cards,
+`l10n_work/zh_tw/M5_SOBHANA.json` proposes 3 lesson sections, 10 review cards,
 and 10 complete quiz items. Its title and description match the catalog on
 main `824066e`. It is not integrated or independently reviewed; keep the
 translation as draft and preserve `needsReview`.

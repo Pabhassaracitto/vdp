@@ -2,7 +2,7 @@
 
 ## Deliverable
 
-`l10n_work/gen/M14_VO_SAC_GIOI.json` proposes 3 lesson sections, 10 review
+`l10n_work/zh_tw/M14_VO_SAC_GIOI.json` proposes 3 lesson sections, 10 review
 cards, and 10 complete quiz items. The title and description match the
 existing zh_TW catalog. This is a draft, not yet integrated or independently
 reviewed. Keep `translationStatus: draft` and retain `needsReview` at
