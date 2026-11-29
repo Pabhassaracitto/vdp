@@ -290,8 +290,7 @@ SI_STUDY_M16 = {'translationStatus': 'draft',
                                   {'id': 'TERM_TUOI_THO_TROI_M16',
                                    'term': '—',
                                    'pali': '—',
-                                   'meaning': 'A numeric lifespan value within the realms table, marking a figure '
-                                              'rather than a named technical term.'}],
+                                   'meaning': "භූමි වගුවේ ඇති ආයු කාලය දක්වන සංඛ්‍යාත්මක අගයක්; නම් කළ තාක්ෂණික පාරිභාෂික පදයක් නොව, අංකයක් පමණි."}],
                      'sourceRefs': [{'file': 'VDP-NguoiVaCoi.pdf',
                                      'page': 24,
                                      'note': '6 cõi trời dục giới; Tứ thiên vương: 500 năm, 1 ngày = 50 năm; cách '
