@@ -67,7 +67,7 @@ Chi tiết: `glossary_si_hybrid_scan.csv` (160 dòng gắn cờ). Tóm tắt:
 - `ශ්‍ර` / `ෂ` (śa/ṣa): 8 dòng.
 - `ලෝකොත්තර`: 3 dòng.
 - `ධ්‍ය` (dhya): 57 dòng.
-- **Lỗi kiểm chứng (8 dòng):** `cittas` Đại Thiện (kusala) mang `මහා ක්‍රියා සිත` (kriyā). Nguyên nhân: khóa Pāḷi giống nhau cho kusala/vipāka/kiriya nên glossary chỉ giữ một dạng. Dòng liên quan: `Somanassa-sahagataṃ ñāṇasampayuttaṃ asaṅkhārikaṃ`, `...sasaṅkhārikaṃ`, `...ñāṇavippayuttaṃ ...` (4 dòng Thọ Hỷ) và `Upekkhā-sahagataṃ ...` (4 dòng Thọ Xả). Không sửa glossary trong đợt này; ghi vào Linear.
+- **Lỗi kiểm chứng (8 dòng) — ĐÃ SỬA cột si (batch 4, cùng commit):** `cittas` Đại Thiện (kusala) ghi `මහා ක්‍රියා සිත`. Đã đổi thành `මහා කුසල් සිත` trong `l10n_work/glossary.csv` và `glossary.json` (chỉ ô `si`), đối chiếu CI_055–058 trong `content_si.json`. **Chưa sửa:** hi, zh, zh_TW, my, ja, th cùng 8 dòng vẫn ghi kriyā. Chuyển điều phối viên từng locale. Ngoài ra glossary có một khóa Pāḷi cho cả kusala, vipāka và kiriya, nên một dòng không thể biểu diễn đủ ba dạng: cần quyết thiết kế khóa.
 
 ## 4. Không xác minh được
 
