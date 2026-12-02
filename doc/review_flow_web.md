@@ -25,6 +25,16 @@ Agent locale cập nhật data_priority_<locale>.py::apply() hoặc glossary.csv
 check_content_locale.py --all + check_glossary_hant.py pass → PR → reviewed
 ```
 
+## Cập nhật 2026-10-08: phiếu ghi ngay trên ReviewScreen (thay cho Linear issue)
+
+- Linear đã đạt giới hạn tạo issue, nên phương án "file suggestions + Linear comment" không dùng được. Chuyển sang ghi phiếu trong app.
+- `lib/features/review/review_screen.dart`: người duyệt nhập tên, chọn Duyệt / Cần sửa thêm / Bác, ghi chú không bắt buộc. Phiếu hiển thị lại khi mở lại cùng mục.
+- `review_vote.dart`: model phiếu (schema `vdp.review_vote.v1`, `decision` = `approve` | `request_changes` | `reject`, thời điểm UTC).
+- `review_vote_store.dart`: lưu trên thiết bị bằng `SharedPreferences`. Mỗi người duyệt có một phiếu cho mỗi mục (và đề xuất).
+- Nút "Xuất phiếu (JSON)" sao chép mọi phiếu của locale. PM lưu JSON vào `doc/l10n_evidence/<locale>/votes/` để tổng hợp.
+- Giới hạn: phiếu chỉ nằm trên thiết bị đã ghi, chưa tổng hợp tự động giữa các người duyệt. Cần backend (giai đoạn 2) để gom phiếu.
+- Route `/review` chưa được gắn vào router. Cần thêm khi triển khai.
+
 ## Giai đoạn 2 (khi có backend)
 
 - Thay file md bằng POST tới Linear API trực tiếp từ app (cần token server-side).
