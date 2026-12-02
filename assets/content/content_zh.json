@@ -7,51 +7,93 @@
   "cittas": {
     "CI_001": {
       "name": "悦俱邪见相应无行贪根心",
-      "doctrinalNote": "阿毗达摩法数之心识分类：Somanassa-sahagataṃ Diṭṭhigatasampayuttaṃ Asaṅkhārikaṃ。"
+      "doctrinalNote": "阿毗达摩法数之心识分类：Somanassa-sahagataṃ Diṭṭhigatasampayuttaṃ Asaṅkhārikaṃ。",
+      "examples": [
+        "欢喜擅取他人财物，心想“这没什么关系”",
+        "伴随“财物恒常不变”之邪见而生起的贪"
+      ]
     },
     "CI_002": {
       "name": "悦俱邪见相应有行贪根心",
-      "doctrinalNote": "阿毗达摩法数之心识分类：Somanassa-sahagataṃ Diṭṭhigatasampayuttaṃ Sasaṅkhārikaṃ。"
+      "doctrinalNote": "阿毗达摩法数之心识分类：Somanassa-sahagataṃ Diṭṭhigatasampayuttaṃ Sasaṅkhārikaṃ。",
+      "examples": [
+        "经他人唆使后才取用他人财物",
+        "经劝说、一番思量决定后才生起的贪"
+      ]
     },
     "CI_003": {
       "name": "悦俱邪见不相应无行贪根心",
-      "doctrinalNote": "阿毗达摩法数之心识分类：Somanassa-sahagataṃ Diṭṭhigatavippayuttaṃ Asaṅkhārikaṃ。"
+      "doctrinalNote": "阿毗达摩法数之心识分类：Somanassa-sahagataṃ Diṭṭhigatavippayuttaṃ Asaṅkhārikaṃ。",
+      "examples": [
+        "因自己获得某物而骄傲欣喜",
+        "出于慢心、将己与他人比较胜过别人而生的贪求"
+      ]
     },
     "CI_004": {
       "name": "悦俱邪见不相应有行贪根心",
-      "doctrinalNote": "阿毗达摩法数之心识分类：Somanassa-sahagataṃ Diṭṭhigatavippayuttaṃ Sasaṅkhārikaṃ。"
+      "doctrinalNote": "阿毗达摩法数之心识分类：Somanassa-sahagataṃ Diṭṭhigatavippayuttaṃ Sasaṅkhārikaṃ。",
+      "examples": [
+        "经他人鼓动后才生起的夹杂慢心之贪"
+      ]
     },
     "CI_005": {
       "name": "舍俱邪见相应无行贪根心",
-      "doctrinalNote": "阿毗达摩法数之心识分类：Upekkhā-sahagataṃ Diṭṭhigatasampayuttaṃ Asaṅkhārikaṃ。"
+      "doctrinalNote": "阿毗达摩法数之心识分类：Upekkhā-sahagataṃ Diṭṭhigatasampayuttaṃ Asaṅkhārikaṃ。",
+      "examples": [
+        "由邪见生起的淡漠、漫不经心之贪"
+      ]
     },
     "CI_006": {
       "name": "舍俱邪见相应有行贪根心",
-      "doctrinalNote": "阿毗达摩法数之心识分类：Upekkhā-sahagataṃ Diṭṭhigatasampayuttaṃ Sasaṅkhārikaṃ。"
+      "doctrinalNote": "阿毗达摩法数之心识分类：Upekkhā-sahagataṃ Diṭṭhigatasampayuttaṃ Sasaṅkhārikaṃ。",
+      "examples": [
+        "经唆使后与邪见俱起的淡漠欲贪"
+      ]
     },
     "CI_007": {
       "name": "舍俱邪见不相应无行贪根心",
-      "doctrinalNote": "阿毗达摩法数之心识分类：Upekkhā-sahagataṃ Diṭṭhigatavippayuttaṃ Asaṅkhārikaṃ。"
+      "doctrinalNote": "阿毗达摩法数之心识分类：Upekkhā-sahagataṃ Diṭṭhigatavippayuttaṃ Asaṅkhārikaṃ。",
+      "examples": [
+        "获得某物时自鸣得意、淡漠之满足"
+      ]
     },
     "CI_008": {
       "name": "舍俱邪见不相应有行贪根心",
-      "doctrinalNote": "阿毗达摩法数之心识分类：Upekkhā-sahagataṃ Diṭṭhigatavippayuttaṃ Sasaṅkhārikaṃ。"
+      "doctrinalNote": "阿毗达摩法数之心识分类：Upekkhā-sahagataṃ Diṭṭhigatavippayuttaṃ Sasaṅkhārikaṃ。",
+      "examples": [
+        "经鼓动后生起、不伴随邪见的淡漠之贪"
+      ]
     },
     "CI_009": {
       "name": "忧俱瞋恚相应无行瞋根心",
-      "doctrinalNote": "阿毗达摩法数之心识分类：Domanassa-sahagataṃ Paṭighasampayuttaṃ Asaṅkhārikaṃ。"
+      "doctrinalNote": "阿毗达摩法数之心识分类：Domanassa-sahagataṃ Paṭighasampayuttaṃ Asaṅkhārikaṃ。",
+      "examples": [
+        "受辱时立即怒火中烧",
+        "无需任何人挑动而自发对他人心生厌恶"
+      ]
     },
     "CI_010": {
       "name": "忧俱瞋恚相应有行瞋根心",
-      "doctrinalNote": "阿毗达摩法数之心识分类：Domanassa-sahagataṃ Paṭighasampayuttaṃ Sasaṅkhārikaṃ。"
+      "doctrinalNote": "阿毗达摩法数之心识分类：Domanassa-sahagataṃ Paṭighasampayuttaṃ Sasaṅkhārikaṃ。",
+      "examples": [
+        "受他人挑衅后，或忆起旧怨后才生起的愤怒"
+      ]
     },
     "CI_011": {
       "name": "舍俱疑相应痴根心",
-      "doctrinalNote": "阿毗达摩法数之心识分类：Upekkhā-sahagataṃ Vicikicchāsampayuttaṃ。"
+      "doctrinalNote": "阿毗达摩法数之心识分类：Upekkhā-sahagataṃ Vicikicchāsampayuttaṃ。",
+      "examples": [
+        "怀疑佛、法、僧三宝",
+        "无法抉择何者为善、何者为不善"
+      ]
     },
     "CI_012": {
       "name": "舍俱掉举相应痴根心",
-      "doctrinalNote": "阿毗达摩法数之心识分类：Upekkhā-sahagataṃ Uddhaccasampayuttaṃ。"
+      "doctrinalNote": "阿毗达摩法数之心识分类：Upekkhā-sahagataṃ Uddhaccasampayuttaṃ。",
+      "examples": [
+        "散乱、飘浮、漫无目的地游荡之心",
+        "杂乱无章、无法专注的胡思乱想"
+      ]
     },
     "CI_013": {
       "name": "舍俱眼识（不善异熟）",
@@ -1738,62 +1780,169 @@
     "PD_01": {
       "name": "无明",
       "shortName": "无明",
-      "description": "不了知四圣谛、三世因果与十二缘起之愚痴蒙昧。"
+      "description": "不了知四圣谛、三世因果与十二缘起之愚痴蒙昧。",
+      "pali": "Avijjā",
+      "characteristic": "不了知——对诸法真实相（四圣谛、三相）盲昧不见。",
+      "function": "障蔽正见，并作为诸行生起的缘。",
+      "manifestation": "现为迷惑与黑暗——于无觉中相续造业（诸行）。",
+      "proximateCause": "非如理作意（ayoniso-manasikāra）；未亲近善知识、未听闻正法。",
+      "doctrinalNote": "无明无可推求之始（anamatagga）。无明之灭即四道心的证得。",
+      "examples": [
+        "不了知此身无常，却执为我而造业以卫此我。"
+      ]
     },
     "PD_02": {
       "name": "行",
       "shortName": "行",
-      "description": "以无明为缘而造作身、口、意善恶诸业。"
+      "description": "以无明为缘而造作身、口、意善恶诸业。",
+      "pali": "Saṅkhārā",
+      "characteristic": "造作与筹划——经由身、语、意的有意造作。",
+      "function": "造业——积聚将于来生感果的业力。",
+      "manifestation": "现为积聚之业，将牵引识入胎结生。",
+      "proximateCause": "以无明为缘；若无无明，诸行即成出世间而不造新业。",
+      "doctrinalNote": "缘起中之“行”指造业的思心所（cetanā）。",
+      "examples": [
+        "以善心布施为福行，其识结生入善趣。",
+        "证得禅那为不动行，其识结生为梵天。"
+      ]
     },
     "PD_03": {
       "name": "识",
       "shortName": "识",
-      "description": "由业力牵引于母胎初起之结生识及六识身。"
+      "description": "由业力牵引于母胎初起之结生识及六识身。",
+      "pali": "Viññāṇa",
+      "characteristic": "识知所缘——依止于新起名色的结生识。",
+      "function": "结生——开启新一期生命。",
+      "manifestation": "现为新一期生存的显现——名色现起。",
+      "proximateCause": "以业（行）为缘；须有名色为所依方得安住。",
+      "doctrinalNote": "识与名色相互依存——如两束芦苇相依而立。",
+      "examples": [
+        "结生刹那，有结生识现起，名色渐次生长，新生命即此开始。"
+      ]
     },
     "PD_04": {
       "name": "名色",
       "shortName": "名色",
-      "description": "精神诸蕴（受想行）与物质诸蕴于结生时俱起生展。"
+      "description": "精神诸蕴（受想行）与物质诸蕴于结生时俱起生展。",
+      "pali": "Nāmarūpa",
+      "characteristic": "存在——名与色具足并辗转生长。",
+      "function": "为识的运作提供所依，并为六处之成熟提供缘。",
+      "manifestation": "现为六处具足成形。",
+      "proximateCause": "以识为缘；并依四类色生起之源（业·心·时节·食）。",
+      "examples": [
+        "于母胎中：结生识既现，名色逐渐从胚胎生长至具足。"
+      ]
     },
     "PD_05": {
       "name": "六处",
       "shortName": "六处",
-      "description": "眼耳鼻舌身意六入处，领受境界之门户。"
+      "description": "眼耳鼻舌身意六入处，领受境界之门户。",
+      "pali": "Saḷāyatana",
+      "characteristic": "堪能领受——六门为所缘入处。",
+      "function": "作门（dvāra），令心与外境相遇。",
+      "manifestation": "现为触的建立——心得触及所缘。",
+      "proximateCause": "以圆满的名色为缘。",
+      "examples": [
+        "新生儿六处既成，与外界之触即此开始。"
+      ]
     },
     "PD_06": {
       "name": "触",
       "shortName": "触",
-      "description": "根、境、识三者和合碰触，引发受领。"
+      "description": "根、境、识三者和合碰触，引发受领。",
+      "pali": "Phassa",
+      "characteristic": "触击——根、境、识三者之和合相遇。",
+      "function": "摄合根、境、识——为受生起之缘。",
+      "manifestation": "现为心、心所、根、境之和合现前。",
+      "proximateCause": "三事具足：根＋所缘＋识。",
+      "doctrinalNote": "缘起中之“触”即触心所（CS_PHASSA）。",
+      "examples": [
+        "眼见可爱色：眼根＋色境＋眼识成眼触，随后生起悦受。"
+      ]
     },
     "PD_07": {
       "name": "受",
       "shortName": "受",
-      "description": "触所缘后所感受之苦、乐、舍之味。"
+      "description": "触所缘后所感受之苦、乐、舍之味。",
+      "pali": "Vedanā",
+      "characteristic": "领纳——于触后尝所缘之味，分苦、乐、舍。",
+      "function": "享用所缘——于非如理作意时为爱生起之缘。",
+      "manifestation": "现为苦、乐或舍受于心中之形成。",
+      "proximateCause": "以触为缘。",
+      "doctrinalNote": "此为四念处的枢机：于受处截断，不令受转成爱。",
+      "examples": [
+        "闻赞誉（触）生悦受；若无正念，随后即起求更多之爱。"
+      ]
     },
     "PD_08": {
       "name": "爱",
       "shortName": "爱",
-      "description": "对可爱境界之贪爱渴求与执念。"
+      "description": "对可爱境界之贪爱渴求与执念。",
+      "pali": "Taṇhā",
+      "characteristic": "渴求——由受而生的黏着希求。",
+      "function": "执取所缘——为取生起之缘。",
+      "manifestation": "现为取之执持；轮回得以相续。",
+      "proximateCause": "以受（尤指悦受、乐受）为缘。",
+      "doctrinalNote": "爱即四圣谛中之集谛。爱灭则苦灭——即涅槃。",
+      "examples": [
+        "见美食而起爱：欲更食。",
+        "遇苦而起对无有的渴爱：欲不复存在。"
+      ]
     },
     "PD_09": {
       "name": "取",
       "shortName": "取",
-      "description": "执著所爱不舍，顽强固执如火捉薪。"
+      "description": "执著所爱不舍，顽强固执如火捉薪。",
+      "pali": "Upādāna",
+      "characteristic": "执持不舍——牢不可释之抓取。",
+      "function": "坚固执取所缘——为有生起之缘。",
+      "manifestation": "现为有之成形——感生之业积聚。",
+      "proximateCause": "以爱为缘——取即爱之强化与巩固。",
+      "examples": [
+        "不仅欲得财物（爱），且执财不舍（取）。"
+      ]
     },
     "PD_10": {
       "name": "有",
       "shortName": "有",
-      "description": "引发后世生存之业有与受生所依之生有。"
+      "description": "引发后世生存之业有与受生所依之生有。",
+      "pali": "Bhava",
+      "characteristic": "存在——已积聚、堪能感生来世的业力。",
+      "function": "令来世之生得以现起。",
+      "manifestation": "现为与业相应之趣地的结生现前。",
+      "proximateCause": "以取为缘——取为有之资粮。",
+      "examples": [
+        "一生广行布施者，积欲界善有，来世生于富裕家。"
+      ]
     },
     "PD_11": {
       "name": "生",
       "shortName": "生",
-      "description": "诸蕴于各生存界之最初显现受生。"
+      "description": "诸蕴于各生存界之最初显现受生。",
+      "pali": "Jāti",
+      "characteristic": "结生——识于新趣之再结生。",
+      "function": "开启新一期生命——并牵来整堆苦蕴。",
+      "manifestation": "现为苦（老死）之显现。",
+      "proximateCause": "以有（业力）为缘。",
+      "doctrinalNote": "三世轮转于此对接：生（PD_11）对应来世果分之识（PD_03）。",
+      "examples": [
+        "结生刹那即是生；众苦随生而至。"
+      ]
     },
     "PD_12": {
       "name": "老死",
       "shortName": "老死",
-      "description": "诸蕴衰迈成熟而衰老，命根断绝破损而命终。"
+      "description": "诸蕴衰迈成熟而衰老，命根断绝破损而命终。",
+      "pali": "Jarāmaraṇa",
+      "characteristic": "衰老与死亡——一切有为名色之必然衰朽与坏灭。",
+      "function": "结束一期生命——若未得解脱，则令新一轮有转复续。",
+      "manifestation": "现为一期生命之终结；未解脱则轮回不息。",
+      "proximateCause": "以生为缘——有生必有老死。",
+      "doctrinalNote": "解脱即断无明（PD_01）与爱（PD_08）——现证涅槃。",
+      "examples": [
+        "有生必有老死。",
+        "无明与爱既断，老死不再相续。"
+      ]
     }
   },
   "kammas": {
