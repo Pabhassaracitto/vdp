@@ -9,12 +9,23 @@ Pāḷi keys (paccaya IDs, subdivision keys) are unchanged.
 
 Fields deliberately LEFT IN ENGLISH (doubtful or unsourced; see
 docs/si_translation_batch1.md §8):
-  - PC_11 (whole entry: count of cittas, wording)
-  - PC_15 doctrinalNote (cites SN 12.63 — source not verified)
-  - PD_11 doctrinalNote (correspondence claim)
-  - RP_002, RP_022 doctrinalNote
-  - KM_R_01, KM_R_04 doctrinalNote
-  - VT_Y_MON doctrinalNote (CI_029 reference)
+  - PC_11 paccayaDhamma, paccayuppanna, examples: KEPT ENGLISH (batch 6).
+    English gloss "except the rebirth-linking cittas" does not match the
+    count (85 = 89 - 4 arupa-vipaka, not all rebirth-linking); paccayuppanna
+    "kamma-born" restriction unverified; examples have no source.
+    Translating would copy the error. Admin/native must fix English first.
+  - PD_11 doctrinalNote and examples: MOVED to SI_HELD_NOT_APPLIED (the
+    jāti <-> viññāṇa correspondence claim is not verified). Held text is not
+    read by any consumer.
+  - KM_R_01, KM_R_04 doctrinalNote: KEPT ENGLISH (batch 6). Both English
+    texts are flagged in docs/english_issues_for_admin.md (#1 KM_R_04 result
+    should be fruition, not Nibbana; #3 KM_R_01 sentence incomplete).
+
+Batch 6 decisions (see doc/l10n_evidence/si/batch6_ledger.md):
+  - PC_11 doctrinalNote: KEPT (one-way direction verified against Paṭṭhāna)
+  - PC_15 doctrinalNote: KEPT (SN 12.63 four nutriments verified)
+  - VT_Y_MON doctrinalNote: KEPT (Chandrikava 5-6 + Nārada 11 cetasika)
+  - RP_002, RP_022: KEPT (checked in batch1 §8)
 """
 
 # ---------------------------------------------------------------------------
@@ -299,9 +310,6 @@ SI_PATICCA_EXAMPLES = {
     "PD_10": [
         "ජීවිතය පුරා ලබා දෙන පුද්ගලයා කාමාවචර කුසල් භවයක් ගොඩනඟා, ඊළඟ ජීවිතයේ ධනවත්ව උපදී.",
     ],
-    "PD_11": [
-        "ගර්භ ගැනීමේ මොහොත ජාතිය වේ — එයින් සියලු දුක් පසුව ඇති වේ.",
-    ],
     "PD_12": [
         "උපන් සෑම සත්වයෙක්ම වයසට යා යුතුය, මැරිය යුතුය.",
         "අවිද්‍යාව හා තණ්හාව විනාශ වූ විට, ජරා-මරණය තවදුරටත් ඇති නොවේ.",
@@ -309,7 +317,7 @@ SI_PATICCA_EXAMPLES = {
 }
 
 # ---------------------------------------------------------------------------
-# Paticca doctrinalNote (PD_01, 02, 03, 06, 07, 08, 12). PD_11 stays English.
+# Paticca doctrinalNote (PD_01, 02, 03, 06, 07, 08, 12). PD_11 held (see SI_HELD_NOT_APPLIED).
 # ---------------------------------------------------------------------------
 SI_PATICCA_DOCTRINAL = {
     "PD_01": "අවිද්‍යාවට හඳුනාගත හැකි ආරම්භයක් නැත (අනමතග්ග). අවිද්‍යාව නැති වීම යනු මාර්ග චිත්ත හතරම ලබා ගැනීමයි.",
@@ -318,7 +326,6 @@ SI_PATICCA_DOCTRINAL = {
     "PD_06": "පටිච්චසමුප්පාදයේ ඵස්ස යනු ස්පර්ශ චෛතසිකයයි (CS_PHASSA).",
     "PD_07": "මෙය සති-පට්ඨාන හතරේ හරය වේ: වේදනාවේදී නතර වන්න, එය තණ්හාවට පරිණාමය වීමට ඉඩ නොදෙන්න.",
     "PD_08": "තණ්හාව ආර්ය සත්‍ය හතරෙන් දුකේ හේතුව වේ. තණ්හාව නිරුද්ධ වීම දුක නිරුද්ධ වීමයි — නිර්වාණය.",
-    "PD_11": "තුන් ජීවිත චක්‍රය මෙහිදී එක් වේ: ජාති (PD_11) අනාගත ජීවිතයේ විපාක පැත්තේ විඥානයට (PD_03) අනුරූප වේ.",
     "PD_12": "විමුක්තිය යනු අවිද්‍යාව (PD_01) හා තණ්හාව (PD_08) නැති කිරීමයි — නිර්වාණයේ අවබෝධය.",
 }
 
@@ -379,4 +386,20 @@ SI_VITHI_DOCTRINAL = {
     "VT_NGU_MON_LON": "මහන්ත ආරම්මණ පස්-ද්වාර වීථිය අතිමහන්ත වීථියෙන් වෙනස් වන්නේ තදාරම්මණ ක්ෂණ 2 නැති බවින් පමණි.",
     "VT_Y_MON": "මනෝද්වාර වීථිය ආරම්භ වන්නේ මනෝද්වාරාවජ්ජන සිතෙනි (CI_029); පංචද්වාරාවජ්ජනය හරහා නොයයි.",
     "VT_VITHIMUTTA": "වීථිමුක්ත චිත්තය නව කර්මයක් නොසාදයි — එය කර්ම වශයෙන් අව්‍යාකෘත විපාක චිත්තයකි.",
+}
+
+
+# ---------------------------------------------------------------------------
+# HELD: translated but NOT applied. Batch 6 decision: confidence not high
+# enough (correspondence claim not verified). Consumers must ignore this dict.
+# The entity keeps English for these fields until a native reviewer or council
+# verifies the claim; then move the text back into the active dict.
+# ---------------------------------------------------------------------------
+SI_HELD_NOT_APPLIED = {
+    "PD_11": {
+        "doctrinalNote": "තුන් ජීවිත චක්‍රය මෙහිදී එක් වේ: ජාති (PD_11) අනාගත ජීවිතයේ විපාක පැත්තේ විඥානයට (PD_03) අනුරූප වේ.",
+        "examples": [
+            "ගර්භ ගැනීමේ මොහොත ජාතිය වේ — එයින් සියලු දුක් පසුව ඇති වේ.",
+        ],
+    },
 }
