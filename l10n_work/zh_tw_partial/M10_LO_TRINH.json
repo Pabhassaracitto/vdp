@@ -1,0 +1,281 @@
+{
+  "zh_TW": {
+    "lessonSections": [],
+    "reviewCards": [
+      {
+        "id": "M10_R01",
+        "front": "心路過程中的“六組六法”是什麼？",
+        "back": "6 依處、6 門、6 所緣、6 識、6 心路過程與所緣的 6 種顯現方式。"
+      },
+      {
+        "id": "M10_R02",
+        "front": "進入五根門的所緣如何分級？",
+        "back": "四級：極大（atimahanta）、大（mahanta）、微細（paritta）與極微細（atiparitta）。"
+      },
+      {
+        "id": "M10_R03",
+        "front": "極大所緣的五門心路有多少個心剎那？",
+        "back": "17 個心剎那（止於彼所緣 / tadālambana）。"
+      },
+      {
+        "id": "M10_R04",
+        "front": "五門心路的前三個有分剎那是什麼？",
+        "back": "過去有分（Atīta-bhavaṅga）、有分波動（Bhavaṅga-calana）與有分斷（Bhavaṅgupaccheda）。"
+      },
+      {
+        "id": "M10_R05",
+        "front": "請列舉極大所緣五門心路的七個階段。",
+        "back": "五門轉向 → 五識 → 領受 → 推度 → 確定 → 速行 → 彼所緣。"
+      },
+      {
+        "id": "M10_R06",
+        "front": "在 17 剎那心路中有多少個客來（活躍）心剎那？",
+        "back": "14 個活躍心剎那（扣除前 3 個有分剎那）。"
+      },
+      {
+        "id": "M10_R07",
+        "front": "五門轉向（Pañcadvārāvajjana）的作用是什麼？",
+        "back": "令心流轉向感官所緣，並覺察其於根門之現前。"
+      },
+      {
+        "id": "M10_R08",
+        "front": "速行（Javana）的作用是什麼？",
+        "back": "主動認知、處理並充分體驗所緣之滋味——造作善業或不善業。"
+      },
+      {
+        "id": "M10_R09",
+        "front": "有多少個心能在根門心路中作爲速行？",
+        "back": "29 個欲界心：12 不善心 + 8 大善心 + 8 大唯作心 + 1 生笑心。"
+      },
+      {
+        "id": "M10_R10",
+        "front": "在芒果譬喻中，“咬七口芒果”代表什麼？",
+        "back": "7 個速行（Javana）心剎那。"
+      },
+      {
+        "id": "M10_R13",
+        "front": "哪一個速行剎那最強？爲什麼？",
+        "back": "第四剎那，因它處於動勢巔峯，獲前驅諸剎那充分扶持。"
+      },
+      {
+        "id": "M10_R14",
+        "front": "“Tadālambana”的字面意思是什麼？",
+        "back": "Tadā（彼）+ ārammaṇa（所緣）→ “緣取同一所緣”；即彼所緣（登記/拾遺）。"
+      },
+      {
+        "id": "M10_R16",
+        "front": "有多少個心能執行彼所緣（Tadālambana）作用？",
+        "back": "11 個欲界異熟心：8 大異熟心 + 3 無因推度心。"
+      },
+      {
+        "id": "M10_R17",
+        "front": "彼所緣（Tadālambana）造業嗎？",
+        "back": "不造業。彼所緣屬異熟（vipāka）心，僅受用所緣之餘留。"
+      },
+      {
+        "id": "M10_R18",
+        "front": "意門（Manodvāra）究竟是什麼？",
+        "back": "意門即有分心（Bhavaṅga）本身。"
+      },
+      {
+        "id": "M10_R19",
+        "front": "標準清晰意門心路有多少個活躍心剎那？",
+        "back": "10 個活躍剎那：1 意門轉向 + 7 速行 + 2 彼所緣。"
+      },
+      {
+        "id": "M10_R21",
+        "front": "離路心（vīthimutta）顯現哪三種所緣？",
+        "back": "業（Kamma）、業相（Kammanimitta）或趣相（Gatinimitta）。"
+      }
+    ],
+    "quizSeeds": [
+      {
+        "id": "M10_Q01",
+        "question": "極大所緣的五門心路有多少個心剎那？",
+        "correctAnswer": "17 個心剎那",
+        "distractors": [
+          "15 個心剎那",
+          "14 個心剎那",
+          "10 個心剎那"
+        ],
+        "explanation": "極大所緣（atimahanta）的完整五門心路恰好運行 17 個心剎那，等於色法壽限。"
+      },
+      {
+        "id": "M10_Q02",
+        "question": "在 17 剎那心路中，有多少個客來活躍心？",
+        "correctAnswer": "14 個活躍心",
+        "distractors": [
+          "17 個活躍心",
+          "11 個活躍心",
+          "7 個活躍心"
+        ],
+        "explanation": "17 剎那減去 3 個有分剎那（常住心）= 14 個客來（vīthi）心。"
+      },
+      {
+        "id": "M10_Q03",
+        "question": "在五門心路中，哪一個心首先轉向所緣？",
+        "correctAnswer": "五門轉向（Pañcadvārāvajjana）",
+        "distractors": [
+          "眼識（Cakkhuviññāṇa）",
+          "領受（Sampaṭicchana）",
+          "意門轉向（Manodvārāvajjana）"
+        ],
+        "explanation": "五門轉向心令心轉向傳入的感官資料。"
+      },
+      {
+        "id": "M10_Q04",
+        "question": "緊接在領受（Sampaṭicchana）之後的是哪一階段？",
+        "correctAnswer": "推度（Santīraṇa）",
+        "distractors": [
+          "確定（Voṭṭhapana）",
+          "速行（Javana）",
+          "彼所緣（Tadālambana）"
+        ],
+        "explanation": "順序爲：五門轉向 → 五識 → 領受 → 推度 → 確定 → 速行 → 彼所緣。"
+      },
+      {
+        "id": "M10_Q05",
+        "question": "極大所緣五門心路包含多少個活躍階段？",
+        "correctAnswer": "7 個階段",
+        "distractors": [
+          "5 個階段",
+          "3 個階段",
+          "17 個階段"
+        ],
+        "explanation": "從轉向至彼所緣共 7 個獨立運作階段。"
+      },
+      {
+        "id": "M10_Q06",
+        "question": "哪一階段主動體驗所緣之全味並造作行業？",
+        "correctAnswer": "速行（Javana）",
+        "distractors": [
+          "彼所緣（Tadālambana）",
+          "推度（Santīraṇa）",
+          "領受（Sampaṭicchana）"
+        ],
+        "explanation": "速行是善惡思心所運作及造業的主動階段。"
+      },
+      {
+        "id": "M10_Q07",
+        "question": "有多少個心能在根門心路中作爲速行？",
+        "correctAnswer": "29 個欲界心",
+        "distractors": [
+          "41 個心",
+          "11 個心",
+          "12 個心"
+        ],
+        "explanation": "12 不善 + 8 大善 + 8 大唯作 + 1 生笑心 = 29。"
+      },
+      {
+        "id": "M10_Q08",
+        "question": "哪一個速行剎那力量最強？",
+        "correctAnswer": "第 4 速行剎那",
+        "distractors": [
+          "第 1 速行剎那",
+          "第 7 速行剎那",
+          "第 6 速行剎那"
+        ],
+        "explanation": "第 4 速行以全速與最大強度運作。"
+      },
+      {
+        "id": "M10_Q09",
+        "question": "“Javana”源自哪個詞根？是什麼意思？",
+        "correctAnswer": "詞根 ju——疾馳",
+        "distractors": [
+          "詞根 rup——壞滅",
+          "詞根 muh——迷惑",
+          "詞根 puth——擴展"
+        ],
+        "explanation": "Javana 來自詞根 ju，意爲疾馳越過所緣。"
+      },
+      {
+        "id": "M10_Q10",
+        "question": "彼所緣（Tadālambana）的作用是什麼？",
+        "correctAnswer": "登記並受用速行所體驗所緣之餘留",
+        "distractors": [
+          "確定所緣之身份",
+          "將所緣領受入心",
+          "令心轉向所緣"
+        ],
+        "explanation": "彼所緣在心歸於平靜前，登記速行所體驗的同一所緣。"
+      },
+      {
+        "id": "M10_Q11",
+        "question": "有多少個心能執行彼所緣（Tadālambana）作用？",
+        "correctAnswer": "11 個欲界異熟心",
+        "distractors": [
+          "29 個速行心",
+          "19 個結生心",
+          "8 個大異熟心"
+        ],
+        "explanation": "3 推度心 + 8 大異熟心 = 11 個可執行彼所緣之心。"
+      },
+      {
+        "id": "M10_Q12",
+        "question": "彼所緣（Tadālambana）造業嗎？",
+        "correctAnswer": "不造，因爲彼所緣屬異熟（vipāka）心",
+        "distractors": [
+          "造，因爲彼所緣受用所緣",
+          "造，但僅造微細業",
+          "僅在臨終時造業"
+        ],
+        "explanation": "彼所緣是被動的異熟心，不造作新業。"
+      },
+      {
+        "id": "M10_Q13",
+        "question": "彼所緣（Tadālambana）生起於哪一界？",
+        "correctAnswer": "唯生起於欲界",
+        "distractors": [
+          "遍及三界",
+          "唯生起於色界",
+          "生起於無色界"
+        ],
+        "explanation": "彼所緣唯出現於欲界（kāmadhātu）；永不生起於色界或無色界。"
+      },
+      {
+        "id": "M10_Q14",
+        "question": "就究竟法而言，意門（Manodvāra）是什麼？",
+        "correctAnswer": "有分心（Bhavaṅga）",
+        "distractors": [
+          "五門轉向心",
+          "推度心",
+          "結生心"
+        ],
+        "explanation": "意門即作爲意門認知門檻的有分心流。"
+      },
+      {
+        "id": "M10_Q15",
+        "question": "標準清晰意門心路有多少個活躍心剎那？",
+        "correctAnswer": "10 個心剎那",
+        "distractors": [
+          "17 個心剎那",
+          "8 個心剎那",
+          "14 個心剎那"
+        ],
+        "explanation": "1 意門轉向 + 7 速行 + 2 彼所緣 = 10 個活躍心。"
+      },
+      {
+        "id": "M10_Q16",
+        "question": "對於離路心（vīthimutta），臨終時可顯現多少種所緣？",
+        "correctAnswer": "三種：業、業相與趣相",
+        "distractors": [
+          "四種：極大、大、微細、極微細",
+          "二種：清晰與不清晰",
+          "六種：六塵"
+        ],
+        "explanation": "臨終時，業、業相或趣相會作爲所緣顯現。"
+      },
+      {
+        "id": "M10_Q17",
+        "question": "進入意門的所緣依顯現方式分爲幾等？",
+        "correctAnswer": "二級：清晰（vibhūta）與不清晰（avibhūta）",
+        "distractors": [
+          "四級：極大、大、微細、極微細",
+          "三種：業、業相、趣相",
+          "六種感官類型"
+        ],
+        "explanation": "在意門心路中，所緣分爲清晰（vibhūta）或不清晰（avibhūta）。"
+      }
+    ]
+  }
+}
