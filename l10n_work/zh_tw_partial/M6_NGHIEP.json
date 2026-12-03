@@ -2,6 +2,44 @@
   "zh_TW": {
     "lessonSections": [
       {
+        "id": "M6_S01",
+        "title": "什麼是業？",
+        "summary": "業是有意的行為；依阿毗達摩而言，它就是透過身、語、意運作的思心所。",
+        "body": [
+          "業（Kamma）意指行為，也指促成行為的意志。就究竟法而言，業正是思心所（Cetanā），即行為背後有意的思。",
+          "佛陀說：「Cetanāhaṃ, bhikkhave, kammaṃ vadāmi」——「諸比丘，我說思即是業。」",
+          "業透過身、語、意三門生起。三者之中，意業被視為最重，因為身業與語業都由心發動。",
+          "六因是業的根源：不善方面有貪、瞋、癡；善方面有無貪、無瞋、無癡。如文中所說：「Lobho nidānaṃ kammānaṃ samudayāya」——貪是諸業生起的根源。"
+        ],
+        "keyTerms": [
+          {
+            "id": "TERM_KAMMA",
+            "term": "業",
+            "meaning": "業（Kamma）是有意的行為，即透過身、語或意表現並能產生相應果報的思心所（cetanā）。"
+          },
+          {
+            "id": "TERM_CETANA",
+            "term": "思",
+            "meaning": "思（Cetanā）是意志的心所，構成業本身；它使相應諸法朝向行為運作，並決定其善惡性質。"
+          },
+          {
+            "id": "TERM_KAYAKAMMA",
+            "term": "身業",
+            "meaning": "身業（Kāyakamma）是透過身體行為表現的思，例如殺生、偷盜或邪淫。"
+          },
+          {
+            "id": "TERM_VACIKAMMA",
+            "term": "語業",
+            "meaning": "語業（Vacīkamma）是透過言語表現的思，例如妄語、兩舌、惡口或綺語。"
+          },
+          {
+            "id": "TERM_MANOKAMMA",
+            "term": "意業",
+            "meaning": "意業（Manokamma）是在思想層面表現的思，例如貪欲、瞋恚或邪見。"
+          }
+        ]
+      },
+      {
         "id": "M6_S02",
         "title": "業的四組分類——Kammacatukka",
         "summary": "業四法以四種方式分類，每組四種，共十六種：依作用、感果先後、感果時間和感果界地分類。",
@@ -73,6 +111,73 @@
         "back": "身三：殺生、偷盜、邪淫；語四：妄語、兩舌、惡口、綺語；意三：貪欲、瞋恚、邪見。"
       }
     ],
-    "quizSeeds": []
+    "quizSeeds": [
+      {
+        "id": "M6_Q01",
+        "question": "哪一種心所是業的究竟法？",
+        "correctAnswer": "思（Cetanā）",
+        "distractors": [
+          "觸（Phassa）",
+          "受（Vedanā）",
+          "想（Saññā）"
+        ],
+        "explanation": "佛陀說：「Cetanāhaṃ, bhikkhave, kammaṃ vadāmi」——我說思即是業。"
+      },
+      {
+        "id": "M6_Q03",
+        "question": "業四法（Kammacatukka）將業分為多少種？",
+        "correctAnswer": "四組，共十六種",
+        "distractors": [
+          "三組，共十二種",
+          "五組，共二十種",
+          "兩組，共八種"
+        ],
+        "explanation": "業分為四組，每組四種，共十六種。"
+      },
+      {
+        "id": "M6_Q04",
+        "question": "哪一種業在結生時產生名色諸蘊？",
+        "correctAnswer": "生業（Janakakamma）",
+        "distractors": [
+          "支持業",
+          "障礙業",
+          "斷業"
+        ],
+        "explanation": "生業產生結生（paṭisandhi）及一生中的諸蘊。"
+      },
+      {
+        "id": "M6_Q11",
+        "question": "第一速行心剎那所造的是哪一種業？",
+        "correctAnswer": "現報業——在現生感果",
+        "distractors": [
+          "生報業——在下一生感果",
+          "後報業——從第三生起感果",
+          "無效業"
+        ],
+        "explanation": "第一速行心產生現報業（diṭṭhadhammavedanīya kamma）。"
+      },
+      {
+        "id": "M6_Q12",
+        "question": "第七速行心剎那所造的是哪一種業？",
+        "correctAnswer": "生報業（Upapajjavedanīya）",
+        "distractors": [
+          "現報業",
+          "後報業",
+          "無效業"
+        ],
+        "explanation": "第七速行心產生生報業（upapajjavedanīya kamma），在緊接的下一生感果。"
+      },
+      {
+        "id": "M6_Q18",
+        "question": "語門有多少種不善業道？",
+        "correctAnswer": "四種",
+        "distractors": [
+          "三種",
+          "五種",
+          "七種"
+        ],
+        "explanation": "它們是妄語、兩舌、惡口和綺語。"
+      }
+    ]
   }
 }
