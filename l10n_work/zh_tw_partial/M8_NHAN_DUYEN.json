@@ -1,6 +1,35 @@
 {
   "zh_TW": {
-    "lessonSections": [],
+    "lessonSections": [
+      {
+        "id": "M8_S01",
+        "title": "什麼是緣起？",
+        "summary": "緣起說明諸法依條件而生：此有故彼有。",
+        "body": [
+          "Paṭicca 意指「依於、由於」；samuppāda 意指「生起」。Paṭiccasamuppāda 即緣起，說明諸法依緣而生。",
+          "巴利文的定義是：「Paccayaṃ paṭicca samuppajjatīti paṭiccasamuppādo」——依緣而生起，稱為緣起。",
+          "其基本原則是：「Imasmiṃ sati, idaṃ hoti; imasmiṃ asati, idaṃ na hoti」——此有故彼有；此無故彼無。",
+          "緣攝（Paccaya-saṅgaha-vibhāgo）有兩部分：緣起法門（Paṭiccasamuppāda-naya）及發趣法門（Paṭṭhāna-naya）。前者說明一法依另一法而生起；後者分析一法以何種方式成為另一法的緣。"
+        ],
+        "keyTerms": [
+          {
+            "id": "TERM_PATICCA",
+            "term": "緣起",
+            "meaning": "緣起（Paṭiccasamuppāda）以十二支說明從無明到老死的依緣關係，解釋輪迴而不須假設一個恆常的自我。"
+          },
+          {
+            "id": "TERM_PATTHANA",
+            "term": "發趣",
+            "meaning": "《發趣論》（Paṭṭhāna）是阿毗達摩藏第七部，也是最後一部，分析二十四種緣（paccaya）的關係。"
+          },
+          {
+            "id": "TERM_PACCAYA",
+            "term": "緣",
+            "meaning": "緣（Paccaya）是另一法生起、存續或具有某種性質所依賴的條件。"
+          }
+        ]
+      }
+    ],
     "reviewCards": [
       {
         "id": "M8_R01",
