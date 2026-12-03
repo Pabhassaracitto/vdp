@@ -1,0 +1,265 @@
+{
+  "zh_TW": {
+    "lessonSections": [],
+    "reviewCards": [
+      {
+        "id": "M8_R01",
+        "front": "“Paṭicca-samuppāda”（緣起）的字面意思是什麼？",
+        "back": "Paṭicca（依於、因於）+ samuppāda（生起、起源）→ 緣起（“依緣而生”）。"
+      },
+      {
+        "id": "M8_R02",
+        "front": "核心公式“Imasmiṃ sati, idaṃ hoti”是什麼意思？",
+        "back": "“此有故彼有；此生故彼生；此無故彼無；此滅故彼滅。”"
+      },
+      {
+        "id": "M8_R03",
+        "front": "緣攝（Paccaya-saṅgaha）的兩大部分是什麼？",
+        "back": "1）緣起（Paṭiccasamuppāda）；2）發趣緣關係系統（Paṭṭhāna）。"
+      },
+      {
+        "id": "M8_R04",
+        "front": "請列舉十二緣起支。",
+        "back": "無明、行、識、名色、六入、觸、受、愛、取、有、生、老死。"
+      },
+      {
+        "id": "M8_R06",
+        "front": "哪些支屬於過去世？",
+        "back": "無明（Avijjā）與行（Saṅkhārā）。"
+      },
+      {
+        "id": "M8_R07",
+        "front": "哪些支屬於未來世？",
+        "back": "生（Jāti）與老死（Jarāmaraṇa）。"
+      },
+      {
+        "id": "M8_R08",
+        "front": "有多少支屬於現在世？",
+        "back": "八支：識、名色、六入、觸、受、愛、取、有。"
+      },
+      {
+        "id": "M8_R09",
+        "front": "什麼是四略（catusaṅkhepa）？",
+        "back": "過去五因、現在五果、現在五因、未來五果。"
+      },
+      {
+        "id": "M8_R10",
+        "front": "“Vīsatākārā”與“Tisandhi”是什麼意思？",
+        "back": "二十行相（跨越三世的二十種要素）與連接四略的三連結。"
+      },
+      {
+        "id": "M8_R11",
+        "front": "什麼是三輪轉（tīṇi vaṭṭāni）？",
+        "back": "煩惱輪（無明、愛、取）；業輪（行、業有）；異熟輪（識、名色、六入、觸、受、生、老死）。"
+      },
+      {
+        "id": "M8_R12",
+        "front": "生死輪迴的二根本（dve mūlāni）是什麼？",
+        "back": "無明（Avijjā）與愛（Taṇhā）。"
+      },
+      {
+        "id": "M8_R13",
+        "front": "生死輪迴如何終結？",
+        "back": "藉由徹底斷除其根本——“Tesam eva ca mūlānaṃ nirodhena nirujjhati”。"
+      },
+      {
+        "id": "M8_R14",
+        "front": "經典中如何定義無明？",
+        "back": "不知苦、不知苦集、不知苦滅、不知趣苦滅之道（四聖諦）。"
+      },
+      {
+        "id": "M8_R15",
+        "front": "無明的究竟法是哪一個心所？",
+        "back": "癡（Moha）——存在於全部 12 個不善心中。"
+      },
+      {
+        "id": "M8_R16",
+        "front": "行（Saṅkhārā）的究竟法是什麼？",
+        "back": "思（Cetanā），七遍一切心心所之一。"
+      },
+      {
+        "id": "M8_R17",
+        "front": "三種行（Saṅkhārā）是什麼？",
+        "back": "福行（Puññābhisaṅkhāra）、非福行（Apuññābhisaṅkhāra）與不動行（Āneñjābhisaṅkhāra）。"
+      }
+    ],
+    "quizSeeds": [
+      {
+        "id": "M8_Q01",
+        "question": "Paṭiccasamuppāda 的字面意思是什麼？",
+        "correctAnswer": "緣起 / 依緣而生",
+        "distractors": [
+          "緣關係系統",
+          "無盡輪迴之輪",
+          "業報法則"
+        ],
+        "explanation": "Paṭiccasamuppāda 意爲依於條件而生起。"
+      },
+      {
+        "id": "M8_Q02",
+        "question": "緣攝（Compendium of Conditions）的兩大部分是什麼？",
+        "correctAnswer": "緣起（Paṭiccasamuppāda）與發趣（Paṭṭhāna）",
+        "distractors": [
+          "業、緣、果",
+          "四時期",
+          "唯十二支"
+        ],
+        "explanation": "條件性的兩大體系爲緣起（因果相續）與發趣（二十四緣）。"
+      },
+      {
+        "id": "M8_Q03",
+        "question": "哪一支作爲行（Saṅkhārā）的條件？",
+        "correctAnswer": "無明（Avijjā）",
+        "distractors": [
+          "識（Viññāṇa）",
+          "愛（Taṇhā）",
+          "取（Upādāna）"
+        ],
+        "explanation": "Avijjāpaccayā saṅkhārā——緣無明生行。"
+      },
+      {
+        "id": "M8_Q04",
+        "question": "哪一支依受（Vedanā）而生起？",
+        "correctAnswer": "愛（Taṇhā）",
+        "distractors": [
+          "觸（Phassa）",
+          "取（Upādāna）",
+          "有（Bhava）"
+        ],
+        "explanation": "Vedanāpaccayā taṇhā——緣受生愛。"
+      },
+      {
+        "id": "M8_Q05",
+        "question": "緊接在觸（Phassa）之前的是哪一支？",
+        "correctAnswer": "六入（Saḷāyatana，六處）",
+        "distractors": [
+          "名色（Nāmarūpa）",
+          "受（Vedanā）",
+          "識（Viññāṇa）"
+        ],
+        "explanation": "Saḷāyatanapaccayā phasso——緣六入生觸。"
+      },
+      {
+        "id": "M8_Q06",
+        "question": "哪兩支屬於過去世？",
+        "correctAnswer": "無明與行",
+        "distractors": [
+          "生與老死",
+          "愛與取",
+          "識與名色"
+        ],
+        "explanation": "無明（avijjā）與行（saṅkhārā）是過去因。"
+      },
+      {
+        "id": "M8_Q07",
+        "question": "有多少支屬於現在世？",
+        "correctAnswer": "8 支",
+        "distractors": [
+          "2 支",
+          "5 支",
+          "12 支"
+        ],
+        "explanation": "從識到有共 8 支屬於現在世。"
+      },
+      {
+        "id": "M8_Q08",
+        "question": "“Vīsatākārā”在緣起中表示什麼？",
+        "correctAnswer": "因果的二十種行相",
+        "distractors": [
+          "二十支",
+          "二十緣",
+          "二十界地"
+        ],
+        "explanation": "Vīsatākārā 指二十行相：過去五因、現在五果、現在五因、未來五果。"
+      },
+      {
+        "id": "M8_Q09",
+        "question": "哪三支構成煩惱輪（Kilesavaṭṭa）？",
+        "correctAnswer": "無明、愛、取",
+        "distractors": [
+          "行、有、生",
+          "識、名色、六入",
+          "觸、受、愛"
+        ],
+        "explanation": "煩惱輪由無明、愛與取構成。"
+      },
+      {
+        "id": "M8_Q10",
+        "question": "什麼構成業輪（Kammavaṭṭa）？",
+        "correctAnswer": "行與有之中屬於業的部分（業有）",
+        "distractors": [
+          "無明與愛",
+          "生與老死",
+          "識與名色"
+        ],
+        "explanation": "業輪由行（Saṅkhārā）與業有（Kammabhava）構成。"
+      },
+      {
+        "id": "M8_Q11",
+        "question": "生死輪迴的兩個根本原因（dve mūlāni）是什麼？",
+        "correctAnswer": "無明（Avijjā）與愛（Taṇhā）",
+        "distractors": [
+          "貪與瞋",
+          "業與果",
+          "行與取"
+        ],
+        "explanation": "輪迴以無明（過去根本）與愛（現在根本）爲根而轉動。"
+      },
+      {
+        "id": "M8_Q12",
+        "question": "在經典中，無明根本上未能了知什麼？",
+        "correctAnswer": "四聖諦：苦、集、滅、道",
+        "distractors": [
+          "二十八色法",
+          "心路過程序列",
+          "十六種業"
+        ],
+        "explanation": "無明是不了知苦、集、滅、道四聖諦。"
+      },
+      {
+        "id": "M8_Q13",
+        "question": "無明的究竟法是哪一個心所？",
+        "correctAnswer": "癡（Moha）",
+        "distractors": [
+          "貪（Lobha）",
+          "瞋（Dosa）",
+          "邪見（Diṭṭhi）"
+        ],
+        "explanation": "就究竟法而言，無明即癡心所（Moha）。"
+      },
+      {
+        "id": "M8_Q14",
+        "question": "行（Saṅkhārā）的究竟法是哪一個心所？",
+        "correctAnswer": "思（Cetanā）",
+        "distractors": [
+          "癡（Moha）",
+          "觸（Phassa）",
+          "一境性（Ekaggatā）"
+        ],
+        "explanation": "緣起中的行即造作行業之思心所（cetanā）。"
+      },
+      {
+        "id": "M8_Q15",
+        "question": "福行（Puññābhisaṅkhāra）對應哪些心？",
+        "correctAnswer": "8 大善心與 5 色界善心",
+        "distractors": [
+          "12 不善心",
+          "4 無色界善心",
+          "8 出世間心"
+        ],
+        "explanation": "福行包括 8 欲界善心與 5 色界善心。"
+      },
+      {
+        "id": "M8_Q16",
+        "question": "不動行（Āneñjābhisaṅkhāra）屬於哪些心？",
+        "correctAnswer": "4 無色界善心",
+        "distractors": [
+          "5 色界善心",
+          "8 大善心",
+          "12 不善心"
+        ],
+        "explanation": "不動行代表 4 個不動搖的無色界善禪那。"
+      }
+    ]
+  }
+}
