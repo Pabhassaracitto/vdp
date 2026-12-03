@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/localization/content_languages.dart';
+import '../../features/review/local_suggestions_screen.dart';
 
 class SuggestCorrectionButton extends StatelessWidget {
   const SuggestCorrectionButton({
@@ -63,6 +64,17 @@ _Gửi từ nút "Đề xuất hiệu đính" trong app (web). Người duyệt 
   }
 
   Future<void> _openDialog(BuildContext context) async {
+    if (localeTag == 'si') {
+      await Navigator.of(context).push(MaterialPageRoute<void>(
+        builder: (_) => LocalSuggestionsScreen(
+          locale: localeTag,
+          paliKey: paliKey,
+          currentText: currentText,
+          englishFallback: englishFallback,
+        ),
+      ));
+      return;
+    }
     final suggestionCtrl = TextEditingController();
     final reasonCtrl = TextEditingController();
 

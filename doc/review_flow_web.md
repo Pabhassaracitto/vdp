@@ -51,3 +51,11 @@ check_content_locale.py --all + check_glossary_hant.py pass → PR → reviewed
 - `doc/council_verdicts/README.md#review-policy-—-per-language-not-one-elder-for-all-2026-10-21`
 - `tool/content/priority_translation_agents/REVIEW_TEMPLATES.md` (templates IN4-42..48)
 - `lib/features/review/review_screen.dart` (stub — UI duyệt read-only)
+
+### Sinhala: lựa chọn và review trên thiết bị
+
+Trong phần chọn ngôn ngữ nội dung, Sinhala có thể được chọn để học và được gắn nhãn draft. Tại các mục có nút đề xuất hiệu đính, nút này mở danh sách đề xuất Sinhala trên thiết bị: người dùng có thể thêm, chọn một đề xuất để xem và ghi phiếu, hoặc ghi phiếu cho bản hiện tại. Lựa chọn ở đây **chỉ chọn đối tượng review**, không thay bản dịch trong bài học và không tự phê duyệt nội dung.
+
+Đề xuất được lưu trong SharedPreferences, có thể xuất JSON theo locale và nhập JSON đã xuất từ thiết bị khác. Phiếu được xuất riêng từ màn hình review. Không có đồng bộ tự động, xác thực danh tính, tổng hợp phiếu, hay đường dẫn review chia sẻ. JSON có thể chứa nội dung và tên người duyệt; chỉ chia sẻ khi phù hợp. Nhập đề xuất từ nguồn không tin cậy cần thận trọng. Xóa dữ liệu ứng dụng có thể làm mất dữ liệu cục bộ.
+
+Việc chuyển từng mục sang nội dung chính thức là quyết định biên tập thủ công sau khi native/doctrinal reviewer xác nhận; số phiếu hay lựa chọn cục bộ không tự động thúc đẩy hoặc sửa catalog. Chưa có cơ chế theo dõi trạng thái duyệt từng trường hoặc bản chính thức song song trong app.
