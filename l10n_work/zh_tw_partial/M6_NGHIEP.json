@@ -1,0 +1,78 @@
+{
+  "zh_TW": {
+    "lessonSections": [
+      {
+        "id": "M6_S02",
+        "title": "業的四組分類——Kammacatukka",
+        "summary": "業四法以四種方式分類，每組四種，共十六種：依作用、感果先後、感果時間和感果界地分類。",
+        "body": [
+          "業四法（Kammacatukka）將業分為四組，每組四種，共十六種。",
+          "第一組依作用（kiccavasena）分為生業、支持業、障礙業和斷業。",
+          "第二組依感果的先後次第（pākadānapariyāyena）分為重業、近死業、慣行業和已作業。",
+          "第三組依感果時間（pākakālavasena）分為現報業、生報業、後報業和無效業。",
+          "第四組依果報生起的界地（pākaṭṭhānavasena）分為不善業、欲界善業、色界善業和無色界善業。"
+        ],
+        "keyTerms": [
+          {
+            "id": "TERM_KAMMACATUKKA",
+            "term": "業四法",
+            "meaning": "業四法（Kammacatukka）從作用、感果先後、感果時間和感果界地四個互補的角度來分類業。"
+          }
+        ]
+      }
+    ],
+    "reviewCards": [
+      {
+        "id": "M6_R01",
+        "front": "業的究竟法（paramattha）是什麼？",
+        "back": "是思心所（Cetanā），即有意的造作。「Cetanāhaṃ, bhikkhave, kammaṃ vadāmi」。"
+      },
+      {
+        "id": "M6_R03",
+        "front": "業四法（Kammacatukka）將業分為多少種？",
+        "back": "共十六種，分為四組：依作用、感果先後、感果時間和感果界地分類。"
+      },
+      {
+        "id": "M6_R04",
+        "front": "依作用分類的四種業是什麼？",
+        "back": "生業（Janaka）、支持業（Upatthambhaka）、障礙業（Upapīḷaka）和斷業（Upaghātaka）。"
+      },
+      {
+        "id": "M6_R05",
+        "front": "生業（Janakakamma）的作用是什麼？",
+        "back": "在結生（paṭisandhi）時產生名色諸蘊。"
+      },
+      {
+        "id": "M6_R08",
+        "front": "依感果先後次第分類的四種業是什麼？",
+        "back": "重業（Garuka）、近死業（Āsanna）、慣行業（Āciṇṇa）和已作業（Kaṭattā）。"
+      },
+      {
+        "id": "M6_R09",
+        "front": "五無間業（Ānantariyakamma）是什麼？",
+        "back": "殺母、殺父、殺阿羅漢、破和合僧及出佛身血。"
+      },
+      {
+        "id": "M6_R13",
+        "front": "第一速行心剎那所造的是哪一種業？",
+        "back": "現報業（Diṭṭhadhammavedanīya），在現生感果。"
+      },
+      {
+        "id": "M6_R14",
+        "front": "第七速行心剎那所造的是哪一種業？",
+        "back": "生報業（Upapajjavedanīya），在下一生感果。"
+      },
+      {
+        "id": "M6_R16",
+        "front": "什麼是無效業（Ahosikamma）？",
+        "back": "業因在其指定期間內未得機會成熟，因而失去感果的能力。"
+      },
+      {
+        "id": "M6_R18",
+        "front": "十不善業道依門如何分類？",
+        "back": "身三：殺生、偷盜、邪淫；語四：妄語、兩舌、惡口、綺語；意三：貪欲、瞋恚、邪見。"
+      }
+    ],
+    "quizSeeds": []
+  }
+}
