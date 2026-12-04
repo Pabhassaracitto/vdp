@@ -34,6 +34,7 @@ function attach(page) {
   page.on('pageerror', (e) => buffer.push(`[pageerror] ${String(e && e.stack || e)}`.slice(0, 3000)));
   page.on('requestfailed', (r) => buffer.push(`[requestfailed] ${r.url()} ${r.failure()?.errorText}`));
   page.on('response', (r) => { if (r.status() >= 400) buffer.push(`[http ${r.status()}] ${r.url()}`); });
+  page.on('request', (r) => { if (/canvaskit|skwasm/.test(r.url())) buffer.push(`[renderer] ${r.url()}`); });
 }
 
 async function enableSemantics(page) {
@@ -76,7 +77,8 @@ async function step(page, name, { wait = 3000, showLabels = true } = {}) {
   await sleep(wait);
   let colors = -1;
   try { colors = distinctColors(await page.screenshot({ type: 'png' })); } catch (e) { colors = -1; }
-  log(`### ${label} / ${name}: ${colors >= 0 && colors <= 3 ? 'BLANK' : 'rendered'} (distinct=${colors})`);
+  const loader = await page.evaluate(() => { const l = document.getElementById('vdp-loader'); return l ? l.innerText.replace(/\s+/g, ' ') : 'gone'; }).catch(() => '?');
+  log(`### ${label} / ${name}: ${colors >= 0 && colors <= 3 ? 'BLANK' : 'rendered'} (distinct=${colors}) loader=${loader}`);
   if (showLabels) {
     const l = await labels(page).catch((e) => ['labels failed ' + e]);
     log('  labels: ' + JSON.stringify(l.slice(0, 45)));

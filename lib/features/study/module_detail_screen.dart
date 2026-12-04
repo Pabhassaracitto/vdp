@@ -70,16 +70,33 @@ class _ModuleDetailScreenState extends ConsumerState<ModuleDetailScreen>
   /// Dùng Set để đảm bảo idempotent reveal.
   final Set<String> _revealedItems = {};
 
+  /// Giữ sẵn notifier của trình phát để dùng trong [dispose].
+  ///
+  /// flutter_riverpod ≥ 2.6 cấm dùng `ref` bên trong `dispose()` (ném
+  /// `Bad state: Cannot use "ref" after the widget was disposed.`). Lỗi đó
+  /// từng làm `dispose()` dừng giữa chừng: `_tabController` không được huỷ,
+  /// `super.dispose()` không chạy và Flutter bỏ dở việc gỡ cây widget của
+  /// route vừa đóng — trên web, mở lại bài học sau đó có thể ra màn hình
+  /// trắng/xám.
+  late final AudioPlayerNotifier _audioNotifier;
+
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
+    _audioNotifier = ref.read(audioPlayerProvider.notifier);
   }
 
   @override
   void dispose() {
-    // Mini player sống trong module (P1) — thoát là pause + lưu vị trí nghe dở.
-    ref.read(audioPlayerProvider.notifier).onModuleClosed();
+    // VDP | Audio V1.9.2: phiên nghe sống tiếp qua thanh nghe nổi toàn app
+    // (GlobalAudioBubble) nên rời màn hình KHÔNG pause — chỉ lưu vị trí nghe
+    // dở. Trì hoãn ra microtask: đổi state của provider ngay trong lúc
+    // Flutter đang gỡ cây widget (finalizeTree) là không hợp lệ.
+    final audio = _audioNotifier;
+    scheduleMicrotask(() {
+      if (audio.mounted) unawaited(audio.saveListeningPosition());
+    });
     _tabController.dispose();
     super.dispose();
   }

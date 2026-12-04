@@ -23,6 +23,8 @@ jobs:
       - run: flutter pub get || (sleep 20 && flutter pub get)
       - name: Build profile (readable stack traces)
         run: flutter build web --profile --base-href /vdp/ -o build/web_profile
+      - name: Build release (same as deploy)
+        run: flutter build web --release --base-href /vdp/ -o build/web_release
       - name: Probe deps
         run: |
           mkdir -p /tmp/probe && cp tool/diag/*.mjs /tmp/probe/
@@ -32,14 +34,15 @@ jobs:
         run: |
           echo "::notice title=files::$(ls build/web_profile | tr '\n' ' ')"
           node /tmp/probe/serve.mjs build/web_profile 8082 &
+          node /tmp/probe/serve.mjs build/web_release 8081 &
           sleep 2
           cd /tmp/probe
-          for spec in "https://pabhassaracitto.github.io/vdp/ live" "http://127.0.0.1:8082/vdp/ profile"; do
+          for spec in "http://127.0.0.1:8081/vdp/ release" "http://127.0.0.1:8082/vdp/ profile"; do
             set -- $spec
             ( node flow_probe.mjs "$1" "$2" > "run-$2.log" 2>&1 || echo "probe $2 exit $?" >> "run-$2.log" ) &
           done
           wait
-          for l in live profile; do
+          for l in release profile; do
             tail -c 2000 "run-$l.log" | python3 -c "import sys;d=sys.stdin.read().replace('%','%25').replace('\\r','').replace('\\n','%0A');print('::warning title=tail-'+sys.argv[1]+'::'+d)" $l
           done
           ls -la /tmp/probe

@@ -692,6 +692,10 @@ class AudioPlayerNotifier extends StateNotifier<AudioPlayerState> {
     await _savePosition();
   }
 
+  /// Lưu vị trí nghe dở mà KHÔNG dừng phát — dùng khi rời màn hình bài học
+  /// trong lúc phiên nghe vẫn tiếp tục qua thanh nghe nổi toàn app.
+  Future<void> saveListeningPosition() => _savePosition();
+
   @override
   void dispose() {
     if (PaliTtsHelper.onBeforeSpeak == _pauseForFocus) {

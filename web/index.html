@@ -34,6 +34,35 @@
 
   <title>AbhiDhamma</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- VDP | Web: màn hình chờ hiện NGAY khi mở trang (trước khi Flutter tải
+       xong main.dart.js + renderer) để không bao giờ chỉ thấy nền trắng. -->
+  <style>
+    html, body { margin: 0; height: 100%; background: #FBFBF4; }
+    #vdp-loader {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 12px; padding: 24px; box-sizing: border-box; text-align: center;
+      background: #FBFBF4; color: #013153;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+      transition: opacity .3s;
+    }
+    #vdp-loader img { width: 88px; height: 88px; border-radius: 20px; }
+    #vdp-loader .vdp-spin {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 3px solid rgba(1, 49, 83, .15); border-top-color: #013153;
+      animation: vdp-spin 0.9s linear infinite;
+    }
+    #vdp-loader .vdp-msg { font-size: 15px; max-width: 340px; line-height: 1.5; }
+    #vdp-loader .vdp-detail { font-size: 12px; opacity: .75; max-width: 340px; word-break: break-word; }
+    #vdp-loader button {
+      font: inherit; font-size: 14px; padding: 8px 16px; margin: 4px;
+      border-radius: 8px; border: 1px solid #013153; cursor: pointer;
+      background: #013153; color: #fff;
+    }
+    #vdp-loader button.vdp-secondary { background: transparent; color: #013153; }
+    @keyframes vdp-spin { to { transform: rotate(360deg); } }
+  </style>
 </head>
 <body>
   <!--
@@ -44,6 +73,119 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <div id="vdp-loader" role="status" aria-live="polite">
+    <img src="icons/Icon-192.png" alt="">
+    <div class="vdp-spin"></div>
+    <div class="vdp-msg">AbhiDhamma…</div>
+    <div class="vdp-detail"></div>
+    <div class="vdp-actions"></div>
+  </div>
+
+  <script>
+    // VDP | Web — chống "mở lại bị trắng màn hình".
+    //  • Ẩn màn hình chờ khi Flutter vẽ xong frame đầu tiên.
+    //  • Lỗi JS trước frame đầu / quá lâu chưa vẽ được → hiện lý do + nút
+    //    "Tải lại" và "Xoá cache & tải lại" thay vì để trang trắng.
+    //  • Bản build không dùng service worker: gỡ service worker / cache cũ
+    //    (nếu còn từ bản trước) để chúng không phục vụ file lệch phiên bản.
+    //  • Trang được khôi phục từ bfcache (Back/Forward, mở lại tab) thì tải
+    //    lại sạch — Flutter web không tiếp tục chạy đúng sau khi bị đóng băng.
+    (function () {
+      var firstFrame = false;
+      var loader = document.getElementById('vdp-loader');
+      var vi = (navigator.language || '').toLowerCase().indexOf('vi') === 0;
+      var T = vi ? {
+        slow: 'Đang tải chậm… Nếu màn hình này không tự biến mất, hãy tải lại.',
+        failed: 'Không mở được ứng dụng.',
+        reload: 'Tải lại',
+        clear: 'Xoá cache & tải lại'
+      } : {
+        slow: 'Still loading… If this screen does not go away, please reload.',
+        failed: 'The app could not be started.',
+        reload: 'Reload',
+        clear: 'Clear cache & reload'
+      };
+
+      function hideLoader() {
+        firstFrame = true;
+        if (!loader) return;
+        loader.style.opacity = '0';
+        setTimeout(function () {
+          if (loader && loader.parentNode) loader.parentNode.removeChild(loader);
+          loader = null;
+        }, 300);
+      }
+
+      function clearAndReload() {
+        var jobs = [];
+        try {
+          if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+            jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
+              return Promise.all(rs.map(function (r) { return r.unregister(); }));
+            }));
+          }
+          if (window.caches && caches.keys) {
+            jobs.push(caches.keys().then(function (ks) {
+              return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+            }));
+          }
+        } catch (_) {}
+        Promise.all(jobs).catch(function () {}).then(function () {
+          var url = location.href.replace(/[?&]vdp_reload=\d+/, '');
+          location.replace(url + (url.indexOf('?') < 0 ? '?' : '&') + 'vdp_reload=' + Date.now());
+        });
+      }
+
+      function showProblem(message, detail) {
+        if (firstFrame || !loader) return;
+        var spin = loader.querySelector('.vdp-spin');
+        if (spin) spin.style.display = 'none';
+        loader.querySelector('.vdp-msg').textContent = message;
+        if (detail) loader.querySelector('.vdp-detail').textContent = String(detail).slice(0, 300);
+        var actions = loader.querySelector('.vdp-actions');
+        if (actions.childNodes.length) return;
+        var reload = document.createElement('button');
+        reload.textContent = T.reload;
+        reload.onclick = function () { location.reload(); };
+        var clear = document.createElement('button');
+        clear.className = 'vdp-secondary';
+        clear.textContent = T.clear;
+        clear.onclick = clearAndReload;
+        actions.appendChild(reload);
+        actions.appendChild(clear);
+      }
+
+      window.addEventListener('flutter-first-frame', hideLoader);
+      window.addEventListener('error', function (e) {
+        var target = e && e.target;
+        var what = (e && e.message) ||
+          (target && (target.src || target.href) ? 'Failed to load ' + (target.src || target.href) : '');
+        showProblem(T.failed, what);
+      }, true);
+      window.addEventListener('unhandledrejection', function (e) {
+        showProblem(T.failed, e && e.reason && (e.reason.message || e.reason));
+      });
+      setTimeout(function () { showProblem(T.slow); }, 20000);
+
+      window.addEventListener('pageshow', function (e) {
+        if (e.persisted) location.reload();
+      });
+
+      try {
+        if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+          navigator.serviceWorker.getRegistrations().then(function (rs) {
+            rs.forEach(function (r) { r.unregister(); });
+          }).catch(function () {});
+        }
+        if (window.caches && caches.keys) {
+          caches.keys().then(function (ks) {
+            ks.forEach(function (k) { if (/^flutter-/.test(k)) caches.delete(k); });
+          }).catch(function () {});
+        }
+      } catch (_) {}
+    })();
+  </script>
+
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
