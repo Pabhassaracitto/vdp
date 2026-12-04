@@ -18,11 +18,9 @@ jobs:
         with:
           channel: 'stable'
           cache: true
-      - run: flutter --version
+      - run: echo "::notice title=flutter::$(flutter --version | tr '\n' ' ')"
       - run: mkdir -p assets/animations assets/audio assets/data
       - run: flutter pub get || (sleep 20 && flutter pub get)
-      - name: Build release (same as deploy)
-        run: flutter build web --release --base-href /vdp/ -o build/web_release
       - name: Build profile (readable stack traces)
         run: flutter build web --profile --base-href /vdp/ -o build/web_profile
       - name: Probe deps
@@ -31,14 +29,17 @@ jobs:
           cd /tmp/probe && npm init -y >/dev/null && npm i puppeteer-core@23 pngjs@7 >/dev/null
       - name: Probe
         run: |
-          node /tmp/probe/serve.mjs build/web_release 8081 &
+          echo "::notice title=files::$(ls build/web_profile | tr '\n' ' ')"
           node /tmp/probe/serve.mjs build/web_profile 8082 &
           sleep 2
           cd /tmp/probe
-          for spec in "https://pabhassaracitto.github.io/vdp/ live" "http://127.0.0.1:8081/vdp/ release" "http://127.0.0.1:8082/vdp/ profile"; do
+          for spec in "https://pabhassaracitto.github.io/vdp/ live" "http://127.0.0.1:8082/vdp/ profile"; do
             set -- $spec
-            node reopen_probe.mjs "$1" "$2" > "run-$2.log" 2>&1 || echo "probe $2 exit $?" >> "run-$2.log"
-            tail -c 3000 "run-$2.log" | python3 -c "import sys;d=sys.stdin.read().replace('%','%25').replace('\\r','').replace('\\n','%0A');print('::warning title=tail-$2::'+d)"
+            ( node flow_probe.mjs "$1" "$2" > "run-$2.log" 2>&1 || echo "probe $2 exit $?" >> "run-$2.log" ) &
+          done
+          wait
+          for l in live profile; do
+            tail -c 2000 "run-$l.log" | python3 -c "import sys;d=sys.stdin.read().replace('%','%25').replace('\\r','').replace('\\n','%0A');print('::warning title=tail-'+sys.argv[1]+'::'+d)" $l
           done
           ls -la /tmp/probe
       - name: Publish results as check runs
