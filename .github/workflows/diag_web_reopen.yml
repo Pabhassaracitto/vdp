@@ -35,9 +35,11 @@ jobs:
           node /tmp/probe/serve.mjs build/web_profile 8082 &
           sleep 2
           cd /tmp/probe
-          node reopen_probe.mjs https://pabhassaracitto.github.io/vdp/ live || echo "live probe failed $?"
-          node reopen_probe.mjs http://127.0.0.1:8081/vdp/ release || echo "release probe failed $?"
-          node reopen_probe.mjs http://127.0.0.1:8082/vdp/ profile || echo "profile probe failed $?"
+          for spec in "https://pabhassaracitto.github.io/vdp/ live" "http://127.0.0.1:8081/vdp/ release" "http://127.0.0.1:8082/vdp/ profile"; do
+            set -- $spec
+            node reopen_probe.mjs "$1" "$2" > "run-$2.log" 2>&1 || echo "probe $2 exit $?" >> "run-$2.log"
+            tail -c 3000 "run-$2.log" | python3 -c "import sys;d=sys.stdin.read().replace('%','%25').replace('\\r','').replace('\\n','%0A');print('::warning title=tail-$2::'+d)"
+          done
           ls -la /tmp/probe
       - name: Publish results as check runs
         if: always()
@@ -45,7 +47,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd /tmp/probe
-          for f in probe-*.txt; do
+          for f in probe-*.txt run-*.log; do
             [ -f "$f" ] || continue
             python3 - "$f" > payload.json <<'PY'
           import json, sys, os
@@ -54,7 +56,7 @@ jobs:
           print(json.dumps({"name": "diag-" + f, "head_sha": os.environ["GITHUB_SHA"], "status": "completed", "conclusion": "neutral",
                             "output": {"title": f, "summary": "reopen probe", "text": text}}))
           PY
-            gh api repos/${{ github.repository }}/check-runs --input payload.json >/dev/null && echo "published $f"
+            gh api repos/${{ github.repository }}/check-runs --input payload.json > resp.txt 2>&1 && echo "published $f" || echo "::warning title=publish-$f::$(head -c 500 resp.txt)"
           done
       - uses: actions/upload-artifact@v4
         if: always()
