@@ -7,10 +7,10 @@ import fs from 'node:fs';
 
 const [,, baseUrl, label] = process.argv;
 const out = [];
-const log = (s) => { out.push(s); console.log(s); };
+const log = (s) => { out.push(s); console.log(s); fs.appendFileSync(`probe-${label}.txt`, s + '\n'); };
 
 function analyse(buf) {
-  const png = PNG.sync.read(buf);
+  const png = PNG.sync.read(Buffer.from(buf));
   const colors = new Map();
   for (let y = 0; y < png.height; y += 4) {
     for (let x = 0; x < png.width; x += 4) {
@@ -44,14 +44,15 @@ async function snap(page, name, waitMs = 20000) {
   await new Promise((r) => setTimeout(r, waitMs));
   const buf = await page.screenshot({ type: 'png' });
   fs.writeFileSync(`shots/${label}-${name}.png`, buf);
-  const a = analyse(buf);
+  let a;
+  try { a = analyse(buf); } catch (e) { a = { distinct: -1, dominant: String(e), dominantPct: 0 }; }
   const dom = await page.evaluate(async () => ({
     flutterView: !!document.querySelector('flutter-view, flt-glass-pane'),
     sw: navigator.serviceWorker ? (await navigator.serviceWorker.getRegistrations()).map((r) => r.active?.scriptURL || '?') : [],
     controlled: !!(navigator.serviceWorker && navigator.serviceWorker.controller),
     ls: Object.keys(localStorage).filter((k) => k.startsWith('flutter.')).map((k) => k + '=' + localStorage.getItem(k).slice(0, 60)),
   })).catch((e) => ({ err: String(e) }));
-  const blank = a.distinct <= 3;
+  const blank = a.distinct >= 0 && a.distinct <= 3;
   log(`### ${label} / ${name}: ${blank ? 'BLANK' : 'rendered'} (distinct=${a.distinct}, dominant=${a.dominant} ${a.dominantPct}%)`);
   log('dom: ' + JSON.stringify(dom));
   const interesting = current.filter((l) => !/\[console\.(debug|verbose)\]/.test(l));
@@ -87,4 +88,4 @@ for (const loc of ['en', 'si', 'zh', 'zh_TW', 'my', 'hi', 'ja', 'th', 'vi']) {
 }
 
 await browser.close();
-fs.writeFileSync(`probe-${label}.txt`, out.join('\n'));
+
