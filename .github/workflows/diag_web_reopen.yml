@@ -28,6 +28,7 @@ jobs:
           mkdir -p /tmp/probe && cp tool/diag/*.mjs /tmp/probe/
           cd /tmp/probe && npm init -y >/dev/null && npm i puppeteer-core@23 pngjs@7 >/dev/null
       - name: Probe
+        timeout-minutes: 15
         run: |
           echo "::notice title=files::$(ls build/web_profile | tr '\n' ' ')"
           node /tmp/probe/serve.mjs build/web_profile 8082 &

@@ -107,42 +107,33 @@ for (const tab of [/Học|Study/, /Nhân Duyên|Conditions/, /Lộ Trình|Mind p
   await step(page, `03-tab ${t}`, { wait: 2500 });
 }
 
-// Study: open the first module and look around.
-await tap(page, /Học|Study/, { last: true });
-await sleep(1500);
-const m = await tap(page, /M1|Module 1|Bài 1|Cơ bản|Basics|Abhidhamma/i);
-await step(page, `04-module ${m}`, { wait: 4000 });
-const lesson = await tap(page, /Học|Learn|Lesson|Bài học/i);
-await step(page, `05-lesson ${lesson}`, { wait: 3000 });
-const listen = await tap(page, /Nghe|Listen|Play|Phát/i);
-await step(page, `06-listen ${listen}`, { wait: 5000 });
-await page.goBack().catch(() => {});
-
-// Settings: try switching content language to Sinhala.
-await tap(page, /Cài đặt|Settings/, { last: true });
-await step(page, '07-settings', { wait: 2500 });
-const lang = await tap(page, /Ngôn ngữ nội dung|Content language|nội dung/i);
-await step(page, `08-content-lang ${lang}`, { wait: 2500 });
-const si = await tap(page, /සිංහල|Sinhala/i);
-await step(page, `09-si ${si}`, { wait: 5000 });
-
+// Module open -> back -> open again (several times).
+for (let round = 1; round <= 3; round++) {
+  await tap(page, /^\s*(Học|Study)\s*$/, { last: true });
+  await sleep(1500);
+  const opened = await tap(page, /^\s*(Learn|Học ngay|Học)\s*$/);
+  await step(page, `R${round}-a-open-module ${opened}`, { wait: 3500 });
+  const back = await tap(page, /^\s*(Back|Quay lại)\s*$/);
+  await step(page, `R${round}-b-back ${back}`, { wait: 2500 });
+}
+// Open a module from the tree, back, open again.
+for (let round = 1; round <= 2; round++) {
+  const g = await tap(page, /Seven universal cetasikas/);
+  await sleep(1500);
+  const leaf = await tap(page, /Listen from here|Contact/);
+  await step(page, `T${round}-tree ${g} / ${leaf}`, { wait: 3500 });
+  const back = await tap(page, /^\s*(Back|Quay lại)\s*$/);
+  await step(page, `T${round}-back ${back}`, { wait: 2500 });
+}
 const ls = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('flutter.')).map((k) => k + '=' + localStorage.getItem(k).slice(0, 80)));
 log('  localStorage: ' + JSON.stringify(ls));
-
-// Reopen: close the tab, open a new one in the same profile.
 await page.close();
 page = await ctx.newPage();
 attach(page);
 await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
 await sleep(20000);
 await enableSemantics(page);
-await step(page, '10-REOPEN');
-await page.reload({ waitUntil: 'domcontentloaded' });
-await sleep(20000);
-await enableSemantics(page);
-await step(page, '11-REOPEN-reload');
-for (const tab of [/Học|Study|ඉගෙන/, /Cài đặt|Settings|සැකසුම්/]) {
-  const t = await tap(page, tab, { last: true });
-  await step(page, `12-reopen-tab ${t}`, { wait: 2500 });
-}
-await browser.close();
+await step(page, 'Z-REOPEN');
+log('DONE');
+await Promise.race([browser.close(), sleep(5000)]);
+process.exit(0);
