@@ -1,0 +1,63 @@
+name: DIAG web reopen white screen (temporary)
+
+on:
+  push:
+    branches: ['arena/9e2d08bb-vdp']
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  checks: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+      - run: flutter --version
+      - run: mkdir -p assets/animations assets/audio assets/data
+      - run: flutter pub get || (sleep 20 && flutter pub get)
+      - name: Build release (same as deploy)
+        run: flutter build web --release --base-href /vdp/ -o build/web_release
+      - name: Build profile (readable stack traces)
+        run: flutter build web --profile --base-href /vdp/ -o build/web_profile
+      - name: Probe deps
+        run: |
+          mkdir -p /tmp/probe && cp tool/diag/*.mjs /tmp/probe/
+          cd /tmp/probe && npm init -y >/dev/null && npm i puppeteer-core@23 pngjs@7 >/dev/null
+      - name: Probe
+        run: |
+          node /tmp/probe/serve.mjs build/web_release 8081 &
+          node /tmp/probe/serve.mjs build/web_profile 8082 &
+          sleep 2
+          cd /tmp/probe
+          node reopen_probe.mjs https://pabhassaracitto.github.io/vdp/ live || echo "live probe failed $?"
+          node reopen_probe.mjs http://127.0.0.1:8081/vdp/ release || echo "release probe failed $?"
+          node reopen_probe.mjs http://127.0.0.1:8082/vdp/ profile || echo "profile probe failed $?"
+          ls -la /tmp/probe
+      - name: Publish results as check runs
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/probe
+          for f in probe-*.txt; do
+            [ -f "$f" ] || continue
+            python3 - "$f" > payload.json <<'PY'
+          import json, sys, os
+          f = sys.argv[1]
+          text = open(f, encoding='utf-8', errors='replace').read()[:65000]
+          print(json.dumps({"name": "diag-" + f, "head_sha": os.environ["GITHUB_SHA"], "status": "completed", "conclusion": "neutral",
+                            "output": {"title": f, "summary": "reopen probe", "text": text}}))
+          PY
+            gh api repos/${{ github.repository }}/check-runs --input payload.json >/dev/null && echo "published $f"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots
+          path: /tmp/probe/shots
