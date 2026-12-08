@@ -392,9 +392,26 @@ Future<Map<String, dynamic>?> _loadContentFile(String locale) async {
   }
 }
 
+List<String> _renderableChain(String locale) {
+  final chain = resolveContentLocaleChain(locale);
+  if (locale == 'vi') return chain.where((l) => l == 'vi').toList();
+  final normalized = locale.replaceAll('-', '_');
+  final language = contentLanguageFor(normalized) ??
+      contentLanguageFor(normalized.split('_').first);
+  final allowsEnglish = language?.allowsEnglishFallback ?? true;
+  return chain
+      .where((l) => l != 'vi' && (allowsEnglish || l != 'en'))
+      .toList();
+}
+
 final contentCatalogProvider =
     FutureProvider.family<ContentCatalog, String>((ref, locale) async {
-  final chain = resolveContentLocaleChain(locale);
+  // Only fetch catalogs that [ContentCatalog._localizedChain] can actually
+  // render for this locale: a Vietnamese reader never uses en, other readers
+  // never use vi (except the all-missing recovery below), and English is
+  // skipped when the language disallows it. On the web each skipped file is
+  // ~0.5–0.7 MB that no longer competes with app start-up.
+  final chain = _renderableChain(locale);
 
   // Load every locale in the chain once, in parallel.
   final loaded = await Future.wait(chain.map(_loadContentFile));
