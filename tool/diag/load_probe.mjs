@@ -9,8 +9,8 @@ const log = (s) => { console.log(s); fs.appendFileSync(outFile, s + '\n'); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const profiles = {
-  '4G': { download: 9e6 / 8, upload: 1.5e6 / 8, latency: 60 },
-  '3G': { download: 1.6e6 / 8, upload: 0.75e6 / 8, latency: 150 },
+  '4G': { downloadThroughput: 9e6 / 8, uploadThroughput: 1.5e6 / 8, latency: 60 },
+  '3G': { downloadThroughput: 1.6e6 / 8, uploadThroughput: 0.75e6 / 8, latency: 150 },
 };
 
 const browser = await puppeteer.launch({
