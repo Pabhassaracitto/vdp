@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/localization/content_catalog.dart';
 import 'core/localization/locale_controller.dart';
 import 'core/navigation/app_navigator.dart';
+import 'core/theme/lazy_fonts.dart';
 import 'core/theme/vdp_theme.dart';
 import 'data/repositories/vdp_repository.dart';
 import 'l10n/l10n.dart';
@@ -51,6 +52,13 @@ class VdpApp extends ConsumerWidget {
           WidgetsBinding.instance.platformDispatcher.locales,
           AppLocalizations.supportedLocales,
         );
+    // VDP | Web: font hệ chữ của ngôn ngữ đang chọn được nạp theo nhu cầu
+    // (xem lazy_fonts.dart). Idempotent — gọi lại mỗi lần build là vô hại;
+    // đổi ngôn ngữ trong Cài đặt sẽ nạp font mới, chữ tự vẽ lại khi xong.
+    LazyFonts.ensureForLocales(
+      uiLocale: effectiveLocale,
+      contentLocale: localeSettings.contentLocale,
+    );
     final baseTheme = settings.highContrastMode
         ? VdpTheme.highContrastTheme
         : VdpTheme.lightTheme;
@@ -122,6 +130,10 @@ class _AppRootState extends ConsumerState<_AppRoot> {
   }
 
   Future<void> _initialize() async {
+    // Nạp font của ngôn ngữ thiết bị song song với dữ liệu (font của ngôn ngữ
+    // đã lưu được nạp từ VdpApp.build khi cài đặt đọc xong).
+    final deviceLocale = WidgetsBinding.instance.platformDispatcher.locale;
+    final deviceFonts = LazyFonts.ensureForLocales(uiLocale: deviceLocale);
     try {
       // Timeout 15 giây — tránh treo mãi mãi
       await ref.read(vdpRepositoryProvider.notifier).initialize().timeout(
@@ -143,9 +155,28 @@ class _AppRootState extends ConsumerState<_AppRoot> {
       needsOb = false; // Default: không hiện onboarding
     }
 
+    // Chờ font của ngôn ngữ đang chọn (có giới hạn) để màn hình đầu không
+    // nháy ô vuông với các hệ chữ không phải Latin.
+    final locale = ref.read(localeSettingsProvider);
+    try {
+      await Future.wait([
+        deviceFonts,
+        LazyFonts.ensureForLocales(
+          uiLocale: locale.uiLocale,
+          contentLocale: locale.contentLocale,
+        ),
+      ]).timeout(const Duration(seconds: 8), onTimeout: () => const []);
+    } catch (_) {}
+
     if (mounted) {
       setState(() => _showOnboarding = needsOb);
     }
+
+    // Phần font còn lại (cho chỗ hiển thị nhiều hệ chữ, vd. danh sách ngôn
+    // ngữ) — nạp ở nền sau khi app đã hiện.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      LazyFonts.ensureAll();
+    });
   }
 
   @override
