@@ -11,9 +11,8 @@
 // font hệ chữ khác là asset thường và được nạp bằng [FontLoader]:
 //   1. Font của ngôn ngữ giao diện / nội dung đang chọn — nạp trước khi rời
 //      màn hình khởi động (tránh nháy ô vuông).
-//   2. Các font còn lại — nạp lần lượt ở nền sau khi app đã hiện, để những
-//      chỗ trộn nhiều hệ chữ (danh sách ngôn ngữ hiển thị tên bản địa) vẫn
-//      đúng.
+//   2. Các font còn lại — chỉ nạp (lần lượt, ở nền) khi mở chỗ trộn nhiều hệ
+//      chữ: danh sách ngôn ngữ hiển thị tên bản địa (xem [ensureAll]).
 // Sau khi một font nạp xong, engine phát thông báo đổi font và chữ tự vẽ lại.
 // Tên family giữ nguyên nên `VdpTheme` (fontFamily / fontFamilyFallback)
 // không phải đổi.

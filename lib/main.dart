@@ -172,11 +172,9 @@ class _AppRootState extends ConsumerState<_AppRoot> {
       setState(() => _showOnboarding = needsOb);
     }
 
-    // Phần font còn lại (cho chỗ hiển thị nhiều hệ chữ, vd. danh sách ngôn
-    // ngữ) — nạp ở nền sau khi app đã hiện.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      LazyFonts.ensureAll();
-    });
+    // Các font hệ chữ còn lại (~7 MB) KHÔNG nạp ở đây: chỉ màn hình chọn ngôn
+    // ngữ (hiển thị tên bản địa của mọi ngôn ngữ) mới cần, nên nó tự gọi
+    // LazyFonts.ensureAll() — tiết kiệm dữ liệu di động khi mở app.
   }
 
   @override

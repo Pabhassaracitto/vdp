@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/localization/content_languages.dart';
 import '../../../core/localization/ui_locale_text.dart';
+import '../../../core/theme/lazy_fonts.dart';
 import '../data/web_tts_voice.dart';
 import '../providers/web_tts_voice_settings_provider.dart';
 
@@ -27,6 +28,8 @@ class _WebTtsVoiceSettingsSectionState
 
   @override
   Widget build(BuildContext context) {
+    // The language dropdown shows every endonym.
+    LazyFonts.ensureAll();
     final settings = ref.watch(webTtsVoiceSettingsProvider);
     final notifier = ref.read(webTtsVoiceSettingsProvider.notifier);
     final language = selectableContentLanguages.firstWhere(

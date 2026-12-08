@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
+import '../theme/lazy_fonts.dart';
 import 'content_languages.dart';
 import 'locale_controller.dart';
 import 'ui_locale_text.dart';
@@ -12,6 +13,9 @@ class LanguageSettingsSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(localeSettingsProvider);
+    // The content-language dropdown shows every endonym; fetch the remaining
+    // script fonts now (idempotent, loaded in the background).
+    LazyFonts.ensureAll();
     // Fall back to English rather than crashing if a preference somehow holds
     // a tag that is no longer in the registry.
     final activeContent = contentLanguageFor(settings.contentLocale) ??
@@ -122,6 +126,8 @@ Future<void> showSafeLanguagePicker(
   BuildContext context,
   WidgetRef ref,
 ) async {
+  // The picker lists every language by its endonym.
+  LazyFonts.ensureAll();
   final selection = await showModalBottomSheet<_LanguageSelection>(
     context: context,
     isScrollControlled: true,

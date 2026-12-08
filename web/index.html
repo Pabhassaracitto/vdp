@@ -136,10 +136,11 @@
         });
       }
 
-      function showProblem(message, detail) {
+      function showProblem(message, detail, stillLoading) {
         if (firstFrame || !loader) return;
         var spin = loader.querySelector('.vdp-spin');
-        if (spin) spin.style.display = 'none';
+        // Mạng chậm: vẫn đang tải → giữ vòng quay, chỉ thêm nút tải lại.
+        if (spin) spin.style.display = stillLoading ? '' : 'none';
         loader.querySelector('.vdp-msg').textContent = message;
         if (detail) loader.querySelector('.vdp-detail').textContent = String(detail).slice(0, 300);
         var actions = loader.querySelector('.vdp-actions');
@@ -165,7 +166,8 @@
       window.addEventListener('unhandledrejection', function (e) {
         showProblem(T.failed, e && e.reason && (e.reason.message || e.reason));
       });
-      setTimeout(function () { showProblem(T.slow); }, 20000);
+      // 3G thật mất ~17 giây mới vẽ frame đầu → chờ 30 giây mới gợi ý tải lại.
+      setTimeout(function () { showProblem(T.slow, null, true); }, 30000);
 
       window.addEventListener('pageshow', function (e) {
         if (e.persisted) location.reload();
