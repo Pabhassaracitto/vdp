@@ -1,0 +1,306 @@
+{
+  "zh_TW": {
+    "lessonSections": [
+      {
+        "id": "M9_S03",
+        "title": "兩部分：四大種與所造色",
+        "summary": "色法分為四大種與二十四種所造色，合計二十八種。",
+        "body": [
+          "色法分為兩部分：四大種（Mahābhūtāni）與依大種而有的所造色（Upādāyarūpāni）。",
+          "四大種是地（Paṭhavī）、水（Āpo）、火（Tejo）和風（Vāyo）。",
+          "所造色有二十四種，皆依四大種而生，不能離開四大種而生起。",
+          "合計：二十四種所造色加上四大種，共二十八種色法。"
+        ],
+        "keyTerms": [
+          {
+            "id": "TERM_MAHABHUTA",
+            "term": "四大種",
+            "meaning": "四大種（Mahābhūtāni）是地、水、火、風四種基本色法，其餘所造色都依賴它們。"
+          },
+          {
+            "id": "TERM_UPADAYA",
+            "term": "所造色",
+            "meaning": "所造色（Upādāyarūpāni）指依四大種而生的二十四種色法，例如感官及所緣的色法。"
+          }
+        ]
+      },
+      {
+        "id": "M9_S04",
+        "title": "四大種",
+        "summary": "地界支持，水界凝聚，火界表現為溫度，風界表現為動與壓；觸所緣包括其中三界，不包括水界。",
+        "body": [
+          "地界（Paṭhavī-dhātu）的詞根 puth 有擴展、伸展之意；其特相是硬或軟，作用是承載並支持與它俱生的色法。俱生色法所依住的基礎稱為地界。",
+          "水界（Āpo-dhātu）的特相是使俱生色法凝聚、結合。",
+          "火界（Tejo-dhātu）是溫度的要素，包括熱與冷。",
+          "風界（Vāyo-dhātu）是動、膨脹及移動的要素。",
+          "觸所緣（phoṭṭhabba）只包括四大中的地、火和風三界，不包括水界；因為凝聚性不能以身觸直接感知。"
+        ],
+        "keyTerms": [
+          {
+            "id": "TERM_PATHAVI",
+            "term": "地界",
+            "meaning": "地界（Paṭhavī-dhātu）是伸展和堅實的要素，表現為硬或軟。"
+          },
+          {
+            "id": "TERM_APO",
+            "term": "水界",
+            "meaning": "水界（Āpo-dhātu）是凝聚與流動的要素，使其他色法結合；它不能被直接觸知。"
+          },
+          {
+            "id": "TERM_TEJO",
+            "term": "火界",
+            "meaning": "火界（Tejo-dhātu）是溫度的要素，表現為熱或冷。"
+          },
+          {
+            "id": "TERM_VAYO",
+            "term": "風界",
+            "meaning": "風界（Vāyo-dhātu）是運動與壓力的要素，可體驗為膨脹或支持。"
+          }
+        ]
+      }
+    ],
+    "reviewCards": [
+      {
+        "id": "M9_R01",
+        "front": "“Rūpa”（色）源自什麼詞根？是什麼意思？",
+        "back": "詞根 rup：在逆境物理條件（冷、熱等）下壞滅、損毀、變易。"
+      },
+      {
+        "id": "M9_R03",
+        "front": "色法（Rūpa）的一般特徵有哪些？",
+        "back": "無因（ahetuka）、有緣（sappaccaya）、有漏（sāsava）、世間（lokiya）、無所緣（anārammaṇa）。"
+      },
+      {
+        "id": "M9_R04",
+        "front": "爲何色法被稱爲“Anārammaṇa”（無所緣）？",
+        "back": "因爲物質無法認知或體驗所緣——它沒有覺知能力。"
+      },
+      {
+        "id": "M9_R05",
+        "front": "色法的兩大分類是什麼？",
+        "back": "4 大種（Mahābhūta）與 24 所造色（Upādārūpa）。"
+      },
+      {
+        "id": "M9_R06",
+        "front": "色法（rūpa）總共有多少種？",
+        "back": "28 種色法 = 4 大種 + 24 所造色。"
+      },
+      {
+        "id": "M9_R07",
+        "front": "地界（Paṭhavī）的特相與作用是什麼？",
+        "back": "特相：堅硬或柔軟。作用：安立並作爲俱生色法的支撐基礎。"
+      },
+      {
+        "id": "M9_R08",
+        "front": "哪幾個大種構成觸所緣（phoṭṭhabba）？",
+        "back": "三大種：地、火與風（水界 Āpo 除外，因凝聚性無法由觸覺感知）。"
+      },
+      {
+        "id": "M9_R09",
+        "front": "五淨色（Pasādarūpa）是什麼？",
+        "back": "眼、耳、鼻、舌、身五種淨色。"
+      },
+      {
+        "id": "M9_R10",
+        "front": "二性根色（Bhāvarūpa）是什麼？",
+        "back": "女根（Itthindriya）與男根（Purisindriya）。"
+      },
+      {
+        "id": "M9_R11",
+        "front": "二表色（Viññattirūpa）是什麼？",
+        "back": "身表（Kāyaviññatti）與語表（Vacīviññatti）。"
+      },
+      {
+        "id": "M9_R12",
+        "front": "三變化色（Vikārarūpa）是什麼？",
+        "back": "輕快性（Lahutā）、柔軟性（Mudutā）與適業性（Kammaññatā）。"
+      },
+      {
+        "id": "M9_R13",
+        "front": "四相色（Lakkhaṇarūpa）是什麼？",
+        "back": "積聚（Upacaya）、相續（Santati）、老性（Jaratā）與無常性（Aniccatā）。"
+      },
+      {
+        "id": "M9_R14",
+        "front": "完成色（Nipphanna）與非完成色（Anipphanna）各有多少種？",
+        "back": "18 種完成色與 10 種非完成色。"
+      },
+      {
+        "id": "M9_R15",
+        "front": "色法的四生因（Rūpasamuṭṭhāna）是什麼？",
+        "back": "業（Kamma）、心（Citta）、時節（Utu）與食（Āhāra）。"
+      },
+      {
+        "id": "M9_R16",
+        "front": "四生因各自生起多少種色法？",
+        "back": "業生 18 種；心生 15 種；時節生 13 種；食生 12 種。"
+      },
+      {
+        "id": "M9_R17",
+        "front": "哪些色法【唯由心】所生？",
+        "back": "二表色：身表與語表。"
+      },
+      {
+        "id": "M9_R20",
+        "front": "心生色何時開始生起？",
+        "back": "在結生之後第一個有分心（bhavaṅga）的生時小剎那。"
+      }
+    ],
+    "quizSeeds": [
+      {
+        "id": "M9_Q01",
+        "question": "Rūpa 的詞根“Rup”是什麼意思？",
+        "correctAnswer": "壞滅、變形或離散",
+        "distractors": [
+          "執取或黏着",
+          "照亮並顯現",
+          "支撐並維持"
+        ],
+        "explanation": "Ruppatī ti rūpaṃ——之所以稱爲色，是因爲它在不利物理條件下被破壞與改變。"
+      },
+      {
+        "id": "M9_Q03",
+        "question": "色法（rūpadhammā）總共有多少種？",
+        "correctAnswer": "28",
+        "distractors": [
+          "24",
+          "18",
+          "11"
+        ],
+        "explanation": "4 大種 + 24 所造色 = 28 種色法。"
+      },
+      {
+        "id": "M9_Q04",
+        "question": "所造色（Upādārūpa）有多少種？",
+        "correctAnswer": "24",
+        "distractors": [
+          "28",
+          "18",
+          "4"
+        ],
+        "explanation": "共有 24 種依止於四大種的所造色。"
+      },
+      {
+        "id": "M9_Q05",
+        "question": "地界（Paṭhavī）的定義性特相是什麼？",
+        "correctAnswer": "堅硬或柔軟",
+        "distractors": [
+          "熱或冷",
+          "凝聚或流動",
+          "推動或壓迫"
+        ],
+        "explanation": "地界（Paṭhavīdhātu）的特相爲堅硬（kakkhala）或柔軟。"
+      },
+      {
+        "id": "M9_Q06",
+        "question": "哪一個大種【不包含】在觸所緣（phoṭṭhabba）中？",
+        "correctAnswer": "水界（Āpo）",
+        "distractors": [
+          "地界（Paṭhavī）",
+          "火界（Tejo）",
+          "風界（Vāyo）"
+        ],
+        "explanation": "水界無法由身觸直接感知；觸所緣由地、火、風組成。"
+      },
+      {
+        "id": "M9_Q07",
+        "question": "淨色（Pasādarūpa）共有多少種？",
+        "correctAnswer": "5",
+        "distractors": [
+          "4",
+          "7",
+          "2"
+        ],
+        "explanation": "五淨色爲眼、耳、鼻、舌、身淨色。"
+      },
+      {
+        "id": "M9_Q08",
+        "question": "四相色（Lakkhaṇarūpa）是什麼？",
+        "correctAnswer": "積聚、相續、老性、無常性",
+        "distractors": [
+          "輕快、柔軟、適業、空界",
+          "地、水、火、風",
+          "色、聲、香、味"
+        ],
+        "explanation": "Upacaya、Santati、Jaratā 與 Aniccatā 代表色法的四相。"
+      },
+      {
+        "id": "M9_Q09",
+        "question": "變化色（Vikārarūpa）共有多少種？",
+        "correctAnswer": "3：輕快性、柔軟性、適業性",
+        "distractors": [
+          "2：身表與語表",
+          "4：積聚、相續、老性、無常性",
+          "5：五淨色"
+        ],
+        "explanation": "Lahutā、mudutā 與 kammaññatā 構成 3 種變化色。"
+      },
+      {
+        "id": "M9_Q10",
+        "question": "完成色（Nipphannarūpa）共有多少種？",
+        "correctAnswer": "18",
+        "distractors": [
+          "10",
+          "24",
+          "28"
+        ],
+        "explanation": "共有 18 種具足各自固有特相的完成色。"
+      },
+      {
+        "id": "M9_Q11",
+        "question": "色法的四生因（Rūpasamuṭṭhāna）是什麼？",
+        "correctAnswer": "業、心、時節、食",
+        "distractors": [
+          "貪、瞋、癡、無明",
+          "地、水、火、風",
+          "積聚、相續、老性、無常性"
+        ],
+        "explanation": "色法生起於業（kamma）、心（citta）、時節（utu）與食（āhāra）。"
+      },
+      {
+        "id": "M9_Q12",
+        "question": "業能生起多少種色法？",
+        "correctAnswer": "18",
+        "distractors": [
+          "15",
+          "13",
+          "12"
+        ],
+        "explanation": "業生起 18 種色法。"
+      },
+      {
+        "id": "M9_Q13",
+        "question": "心能生起多少種色法？",
+        "correctAnswer": "15",
+        "distractors": [
+          "18",
+          "13",
+          "12"
+        ],
+        "explanation": "心生起 15 種色法。"
+      },
+      {
+        "id": "M9_Q14",
+        "question": "食（Āhāra）能生起多少種色法？",
+        "correctAnswer": "12",
+        "distractors": [
+          "13",
+          "15",
+          "18"
+        ],
+        "explanation": "食生起 12 種色法。"
+      },
+      {
+        "id": "M9_Q15",
+        "question": "哪些色法【唯由心】所生？",
+        "correctAnswer": "二表色（身表與語表）",
+        "distractors": [
+          "心所依處",
+          "五淨色",
+          "色命根"
+        ],
+        "explanation": "身表（Kāyaviññatti）與語表（vacīviññatti）唯由心生（cittaja）。"
+      }
+    ]
+  }
+}
