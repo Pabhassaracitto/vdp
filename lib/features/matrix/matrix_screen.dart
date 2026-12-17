@@ -1,6 +1,7 @@
 // lib/features/matrix/matrix_screen.dart
 
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -25,6 +26,7 @@ import '../audio/widgets/playlist_sheet.dart';
 import '../detail/cetasika_detail_sheet.dart';
 import '../detail/citta_detail_sheet.dart';
 import '../settings/settings_screen.dart';
+import 'matrix_assoc_table.dart';
 import 'matrix_audio_session.dart';
 import 'matrix_listen_hint.dart';
 
@@ -123,6 +125,73 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
   bool _searchExpanded = false;
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocusNode = FocusNode();
+
+  // ════════════════════════════════════════════════════════════
+  //  CACHE DỮ LIỆU + BẢNG TRA O(1)  (P0-①)
+  //  Danh sách hiển thị và bảng tra quan hệ [tâm][tâm sở] chỉ xây lại
+  //  khi dữ liệu nguồn hoặc bộ lọc Bhumi ĐỔI — không bao giờ chạy trong
+  //  lúc cuộn hay mỗi lần build thông thường.
+  // ════════════════════════════════════════════════════════════
+  List<CittaModel>? _cittasCache;
+  List<CittaModel>? _cittasCacheSource;
+  BhumiGroup? _cittasCacheFilter;
+  List<CetasikaModel>? _cetasikasCache;
+  List<CetasikaModel>? _cetasikasCacheSource;
+  Uint8List? _assocCache;
+  List<CittaModel>? _assocCacheRows;
+  List<CetasikaModel>? _assocCacheCols;
+
+  /// Danh sách Tâm đang hiển thị (đã lọc Bhumi) — cached theo
+  /// (nguồn, bộ lọc) để không cấp phát `.where().toList()` mỗi build.
+  List<CittaModel> _visibleCittas(VdpDataState state) {
+    final source = state.cittas;
+    if (_cittasCache != null &&
+        identical(_cittasCacheSource, source) &&
+        _cittasCacheFilter == _filterBhumi) {
+      return _cittasCache!;
+    }
+    final list = _filterBhumi != null
+        ? source.where((c) => c.bhumiGroup == _filterBhumi).toList()
+        : source;
+    _cittasCache = list;
+    _cittasCacheSource = source;
+    _cittasCacheFilter = _filterBhumi;
+    return list;
+  }
+
+  /// 52 Tâm Sở sắp theo traditionalOrder — cached theo nguồn
+  /// (trước đây `List.from + sort` chạy MỖI build).
+  List<CetasikaModel> _sortedCetasikas(VdpDataState state) {
+    final source = state.cetasikas;
+    if (_cetasikasCache != null && identical(_cetasikasCacheSource, source)) {
+      return _cetasikasCache!;
+    }
+    final list = List<CetasikaModel>.from(source)
+      ..sort((a, b) => a.traditionalOrder.compareTo(b.traditionalOrder));
+    _cetasikasCache = list;
+    _cetasikasCacheSource = source;
+    return list;
+  }
+
+  /// Bảng tra quan hệ O(1): index phẳng `row * nCols + col` →
+  /// `AssociationType.index` (0=always, 1=sometimes, 2=never; mặc định
+  /// never). Thay cho `_getAssocType()` trước đây — từng ô từng build
+  /// duyệt linear ~52 phần tử (≈164.000 so sánh chuỗi + 6.292 iterable
+  /// tạm mỗi lần dựng bảng). Xây bằng [buildAssociationTable] (pure,
+  /// có test riêng); cache theo danh sách row/col — chỉ xây lại khi
+  /// danh sách hiển thị đổi.
+  Uint8List _assocTable(List<CittaModel> rows, List<CetasikaModel> cols) {
+    if (_assocCache != null &&
+        identical(_assocCacheRows, rows) &&
+        identical(_assocCacheCols, cols)) {
+      return _assocCache!;
+    }
+    final table = buildAssociationTable(rows, cols);
+    _assocCache = table;
+    _assocCacheRows = rows;
+    _assocCacheCols = cols;
+    return table;
+  }
 
   @override
   void initState() {
@@ -393,25 +462,19 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
       );
     }
 
-    final cittas = _filterBhumi != null
-        ? dataState.cittas.where((c) => c.bhumiGroup == _filterBhumi).toList()
-        : dataState.cittas;
-
-    final cetasikas = List<CetasikaModel>.from(dataState.cetasikas)
-      ..sort((a, b) => a.traditionalOrder.compareTo(b.traditionalOrder));
+    // P0-①: danh sách hiển thị + sắp thứ tự — cached, không phân bổ
+    // lại mỗi build như trước.
+    final cittas = _visibleCittas(dataState);
+    final cetasikas = _sortedCetasikas(dataState);
 
     // VDP 0.10.2: thanh tìm kiếm sống trong AppBar (thay vì một hàng riêng
     // chiếm ~56px diện tích bảng) — tab này cần mọi pixel có được.
     final query = ref.watch(matrixSearchQueryProvider);
     final searchType = ref.watch(matrixSearchTypeProvider);
-    final audio = ref.watch(audioPlayerProvider);
-    final playingCittaTrack = audio.sourceKind == AudioSourceKind.matrixCitta
-        ? audio.currentSectionId
-        : null;
-    final playingCetasikaTrack =
-        audio.sourceKind == AudioSourceKind.matrixCetasika
-            ? audio.currentSectionId
-            : null;
+    // P0-④: KHÔNG watch audioPlayerProvider ở đây nữa — mọi phần phụ thuộc
+    // trạng thái nghe (lọc/chế độ nghe, ô góc, icon đang phát ở header) đã
+    // tách thành widget riêng tự watch. Thay đổi track đang đọc vì thế
+    // KHÔNG còn build lại thân bảng 6.292 ô.
 
     return Scaffold(
       appBar: AppBar(
@@ -531,7 +594,13 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
       ),
       body: Column(
         children: [
-          _buildBhumiFilter(),
+          // P0-④: hàng lọc là widget riêng tự watch audio — chip "chế độ
+          // nghe" cập nhật độc lập, không kéo theo build lại bảng.
+          _MatrixFilterBar(
+            filter: _filterBhumi,
+            onChanged: (bhumi) => setState(() => _filterBhumi = bhumi),
+            onOpenPlayModes: _showPlayModeSheet,
+          ),
           if (dataState.hasValidationWarnings &&
               !ref.read(progressProvider.notifier).warningDismissed)
             _buildWarningBanner(dataState),
@@ -539,25 +608,14 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
           // Góp ý 0.10.3 §1: cử chỉ nhấn giữ vô hình với người mới — tấm
           // hướng dẫn chỉ hiện đúng một lần cho mỗi cài đặt (xem
           // matrix_listen_hint.dart). Ở landscape thì gọn còn một hàng chữ
-          // để không lấy đất của bảng.
-          if (ref.watch(matrixListenHintSeenProvider) == false)
-            _MatrixListenHintCard(
-              compact: isLandscape,
-              onDismiss: () =>
-                  ref.read(matrixListenHintSeenProvider.notifier).markSeen(),
-              onOpenModes: _showPlayModeSheet,
-            ),
+          // để không lấy đất của bảng. Widget gate tự watch provider nên
+          // dismiss không cần build lại trang (P0-④).
+          _ListenHintGate(
+            compact: isLandscape,
+            onOpenModes: _showPlayModeSheet,
+          ),
           Expanded(
-            child: _buildMatrix(
-              context,
-              cittas,
-              cetasikas,
-              playingCittaTrack: playingCittaTrack,
-              playingCetasikaTrack: playingCetasikaTrack,
-              axisIsPlaying: audio.isPlaying &&
-                  (audio.sourceKind == AudioSourceKind.matrixCitta ||
-                      audio.sourceKind == AudioSourceKind.matrixCetasika),
-            ),
+            child: _buildMatrix(context, cittas, cetasikas),
           ),
         ],
       ),
@@ -643,10 +701,17 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
           final matchedCittas = ref.read(searchMatchedCittaIndicesProvider);
           final matchedCetasikas =
               ref.read(searchMatchedCetasikaIndicesProvider);
+          // Đúng kích thước ô theo hướng màn hình — trước đây hardcode
+          // 44.0 nên landscape (ô 30px) cuộn nhầm vị trí.
+          final cellSize = MediaQuery.of(context).orientation ==
+                  Orientation.landscape
+              ? 30.0
+              : 44.0;
           if (searchType == SearchType.citta) {
-            _scrollToFirstMatch(matchedCittas, _verticalController1, 44.0);
+            _scrollToFirstMatch(matchedCittas, _verticalController1, cellSize);
           } else {
-            _scrollToFirstMatch(matchedCetasikas, _horizontalController, 44.0);
+            _scrollToFirstMatch(
+                matchedCetasikas, _horizontalController, cellSize);
           }
         });
       },
@@ -669,101 +734,6 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
       offset,
       duration: const Duration(milliseconds: 400),
       curve: Curves.easeInOut,
-    );
-  }
-
-  // ════════════════════════════════════════════════════════════
-  //  BHUMI FILTER
-  // ════════════════════════════════════════════════════════════
-
-  Widget _buildBhumiFilter() {
-    final audio = ref.watch(audioPlayerProvider);
-    final isMatrixSession = audio.hasSession &&
-        (audio.sourceKind == AudioSourceKind.matrixCitta ||
-            audio.sourceKind == AudioSourceKind.matrixCetasika);
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      child: Row(
-        children: [
-          // Góp ý 0.10.3 §2: khi đang có phiên nghe Bảng Tương Ưng, hàng lọc
-          // mở đầu bằng chip CHẾ ĐỘ NGHE — bấm là đổi giữa "chỉ 1 mục",
-          // "lặp mục này", "tịnh tiến", "tịnh tiến · lặp". Chọn hàng lọc
-          // (vốn cuộn ngang, không tốn thêm chiều cao) để không lấy đất của
-          // bảng — chip đổi màu + icon theo chế độ hiện tại.
-          if (isMatrixSession)
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: 8),
-              child: ActionChip(
-                avatar: Icon(
-                  playModeIcon(audio.playMode),
-                  size: 16,
-                  color: Theme.of(context).colorScheme.primary,
-                ),
-                label: Text(
-                  playModeLabel(context, audio.playMode),
-                  style: const TextStyle(fontSize: 12),
-                ),
-                onPressed: _showPlayModeSheet,
-              ),
-            ),
-          _filterChip(null, context.l10n.allFilters, '🌐'),
-          _filterChip(
-            BhumiGroup.akusala,
-            context.l10n.unwholesome,
-            VdpSymbols.akusala,
-          ),
-          _filterChip(BhumiGroup.ahetuka, context.l10n.rootless, '⬜'),
-          _filterChip(
-            BhumiGroup.sobhanaKamavacara,
-            context.l10n.senseSphereBeautiful,
-            VdpSymbols.sobhanaKama,
-          ),
-          _filterChip(
-            BhumiGroup.rupavacara,
-            context.l10n.formSphere,
-            VdpSymbols.rupavacara,
-          ),
-          _filterChip(
-            BhumiGroup.arupavacara,
-            context.l10n.formlessSphere,
-            VdpSymbols.arupavacara,
-          ),
-          _filterChip(
-            BhumiGroup.lokuttara,
-            context.l10n.supramundane,
-            VdpSymbols.lokuttara,
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _filterChip(BhumiGroup? bhumi, String label, String symbol) {
-    final sel = _filterBhumi == bhumi;
-    final c = bhumi == null ? VdpColors.primary : bhumi.name.bhumiColor;
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(end: 8),
-      child: FilterChip(
-        label: Text(
-          '$symbol $label',
-          style: TextStyle(
-            color: _isHC ? HCColors.textPrimary : null,
-          ),
-        ),
-        selected: sel,
-        onSelected: (_) => setState(() => _filterBhumi = bhumi),
-        backgroundColor: _isHC ? HCColors.surface : null,
-        selectedColor: c.withValues(alpha: 0.3),
-        checkmarkColor: c,
-        side: BorderSide(
-          color: sel
-              ? c
-              : (_isHC
-                  ? HCColors.textMuted
-                  : Colors.grey.shade300),
-        ),
-      ),
     );
   }
 
@@ -877,231 +847,140 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
 
   // ════════════════════════════════════════════════════════════
   //  MATRIX — Trung tâm của tính năng M2-T7
+  //
+  //  P0 (chống giật lag cuộn bảng 6.292 ô):
+  //   ① Thân bảng đọc bảng tra O(1) `_assocTable` thay vì duyệt linear
+  //      trong `_getAssocType` cho từng ô từng build;
+  //   ② Thân bảng là SliverGrid ảo hóa 2D — chỉ build/layout ô trong
+  //      viewport + cacheExtent (~15% số ô) thay vì đủ 121 × 52;
+  //   ③ Ô được làm nhẹ trong association_cell.dart;
+  //   ④ Ô góc / hàng / cột / hàng lọc / thân bảng tách thành widget
+  //      riêng, tự watch provider — đổi trạng thái nghe KHÔNG build lại
+  //      thân bảng;
+  //   ⑤ RepaintBoundary quanh từng vùng — cuộn một vùng không repaint
+  //      vùng khác.
   // ════════════════════════════════════════════════════════════
 
   Widget _buildMatrix(
-  BuildContext context,
-  List<CittaModel> cittas,
-  List<CetasikaModel> cetasikas, {
-  String? playingCittaTrack,
-  String? playingCetasikaTrack,
-  bool axisIsPlaying = false,
-}) {
-  final isLandscape =
-      MediaQuery.of(context).orientation == Orientation.landscape;
-  final double cellSize = isLandscape ? 30.0 : 44.0;
-  final double headerWidth = isLandscape ? 130.0 : 200.0;
-  final double cetasikaHeaderHeight = isLandscape ? 60.0 : 110.0;
-  final double matrixWidth = cetasikas.length * cellSize;
+    BuildContext context,
+    List<CittaModel> cittas,
+    List<CetasikaModel> cetasikas,
+  ) {
+    final isLandscape =
+        MediaQuery.of(context).orientation == Orientation.landscape;
+    final double cellSize = isLandscape ? 30.0 : 44.0;
+    final double headerWidth = isLandscape ? 130.0 : 200.0;
+    final double cetasikaHeaderHeight = isLandscape ? 60.0 : 110.0;
+    final double matrixWidth = cetasikas.length * cellSize;
+    // P0-①: bảng tra O(1) — chỉ xây lại khi danh sách hiển thị đổi.
+    final assocTable = _assocTable(cittas, cetasikas);
+    final bool hc = _isHC;
 
-  final selectedCitta = ref.watch(selectedCittaProvider);
-  final selectedCetasika = ref.watch(selectedCetasikaProvider);
-  final dimmed = ref.watch(dimmedCetasikasProvider);
-  final searchType = ref.watch(matrixSearchTypeProvider);
-  final matchedCittas = ref.watch(searchMatchedCittaIndicesProvider);
-  final matchedCetasikas = ref.watch(searchMatchedCetasikaIndicesProvider);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          width: headerWidth,
+          child: Column(
+            children: [
+              // Ô góc tự watch audio (P0-④) — cờ "đang phát" cập nhật
+              // độc lập với thân bảng.
+              _CornerHeader(
+                width: headerWidth,
+                height: cetasikaHeaderHeight,
+                isHighContrast: hc,
+                // VDP 0.10.2: tai nghe ở góc bảng — nghe cả danh sách
+                // Tâm (góc dưới, trục dọc) / Tâm Sở (góc trên, trục ngang).
+                onListenCetasikas: () =>
+                    _toggleAxisListening(MatrixAudioAxis.cetasika),
+                onListenCittas: () =>
+                    _toggleAxisListening(MatrixAudioAxis.citta),
+              ),
 
-  return Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      SizedBox(
-        width: headerWidth,
-        child: Column(
-          children: [
-            MatrixCornerHeader(
-              width: headerWidth,
-              height: cetasikaHeaderHeight,
-              isHighContrast: _isHC,
-              // VDP 0.10.2: tai nghe ở góc bảng — nghe cả danh sách
-              // Tâm (góc dưới, trục dọc) / Tâm Sở (góc trên, trục ngang).
-              onListenCetasikas: () =>
-                  _toggleAxisListening(MatrixAudioAxis.cetasika),
-              onListenCittas: () =>
-                  _toggleAxisListening(MatrixAudioAxis.citta),
-              isCetasikaAxisPlaying: axisIsPlaying &&
-                  playingCetasikaTrack != null,
-              isCittaAxisPlaying: axisIsPlaying && playingCittaTrack != null,
-            ),
-
-            // ── Danh sách Tâm (cuộn dọc) ──
-            Expanded(
-              child: ListView.builder(
-                controller: _verticalController1,
-                // physics mặc định — cho phép cuộn tự nhiên
-                itemCount: cittas.length,
-                itemBuilder: (_, i) {
-                  final citta = cittas[i];
-                  final isSel = selectedCitta == citta.id;
-                  final isMatch = matchedCittas.contains(i);
-                  final isDimmed = searchType == SearchType.citta &&
-                      matchedCittas.isNotEmpty &&
-                      !isMatch;
-                  final isListening = playingCittaTrack ==
-                      MatrixAudioSession.trackId(
-                          MatrixAudioAxis.citta, citta.id);
-
-                  Widget child = GestureDetector(
-                    onTap: () {
-                      ref.read(selectedCittaProvider.notifier).state =
-                          isSel ? null : citta.id;
-                      if (!isSel) _showCittaDetail(context, citta);
+              // ── Danh sách Tâm (cuộn dọc — đã ảo hóa bằng builder) ──
+              // RepaintBoundary (P0-⑤): cuộn thân bảng bên phải không
+              // repaint cột Tâm bên trái.
+              Expanded(
+                child: RepaintBoundary(
+                  child: ListView.builder(
+                    controller: _verticalController1,
+                    // physics mặc định — cho phép cuộn tự nhiên
+                    itemCount: cittas.length,
+                    itemBuilder: (_, i) {
+                      final citta = cittas[i];
+                      return _CittaRowTile(
+                        citta: citta,
+                        index: i,
+                        width: headerWidth,
+                        cellSize: cellSize,
+                        useHighContrast: hc,
+                        onOpenDetail: () => _showCittaDetail(context, citta),
+                        // Nhấn giữ hàng Tâm → nghe từ Tâm này (VDP 0.10.2).
+                        onListen: () => _listenFromCitta(citta),
+                      );
                     },
-                    // Nhấn giữ hàng Tâm → nghe từ Tâm này (VDP 0.10.2).
-                    onLongPress: () => _listenFromCitta(citta),
-                    child: CittaRowHeader(
-                      citta: citta,
-                      isSelected: isSel,
-                      width: headerWidth,
-                      height: cellSize,
-                      displayIndex: i + 1,
-                      useHighContrast: _isHC,
-                      isListening: isListening,
-                    ),
-                  );
-
-                  if (isMatch) {
-                    child = Container(
-                      decoration: const BoxDecoration(
-                        border: Border(
-                          left: BorderSide(
-                            color: Color(0xFFFFD700),
-                            width: 3,
-                          ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          // RepaintBoundary (P0-⑤): cách ly vùng bảng phải với các lớp
+          // repaint phía trên (lọc/chú giải/thanh nghe nổi…).
+          child: RepaintBoundary(
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              controller: _horizontalController,
+              child: SizedBox(
+                width: matrixWidth,
+                child: Column(
+                  children: [
+                    // RepaintBoundary (P0-⑤): cuộn DỌC không repaint
+                    // hàng tiêu đề 52 Tâm Sở.
+                    RepaintBoundary(
+                      child: SizedBox(
+                        height: cetasikaHeaderHeight,
+                        child: Row(
+                          children: cetasikas.asMap().entries.map((entry) {
+                            final colIdx = entry.key;
+                            final cs = entry.value;
+                            return _CetasikaHeaderTile(
+                              cetasika: cs,
+                              index: colIdx,
+                              cellSize: cellSize,
+                              headerHeight: cetasikaHeaderHeight,
+                              useHighContrast: hc,
+                              onOpenDetail: () =>
+                                  _showCetasikaDetail(context, cs),
+                              // Nhấn giữ cột Tâm Sở → nghe từ Tâm Sở này.
+                              onListen: () => _listenFromCetasika(cs),
+                            );
+                          }).toList(),
                         ),
                       ),
-                      child: child,
-                    );
-                  }
-
-                  return Opacity(
-                    opacity: isDimmed ? 0.35 : 1.0,
-                    child: child,
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
-      ),
-      Expanded(
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          controller: _horizontalController,
-          child: SizedBox(
-            width: matrixWidth,
-            child: Column(
-              children: [
-                SizedBox(
-                  height: cetasikaHeaderHeight,
-                  child: Row(
-                    children: cetasikas.asMap().entries.map((entry) {
-                      final colIdx = entry.key;
-                      final cs = entry.value;
-                      final isSel = selectedCetasika == cs.id;
-                      final isDim = dimmed.contains(cs.id);
-                      final isMatch = matchedCetasikas.contains(colIdx);
-                      final isSearchDim = searchType == SearchType.cetasika &&
-                          matchedCetasikas.isNotEmpty &&
-                          !isMatch;
-                      final isListening = playingCetasikaTrack ==
-                          MatrixAudioSession.trackId(
-                              MatrixAudioAxis.cetasika, cs.id);
-
-                      Widget child = GestureDetector(
-                        onTap: () {
-                          ref.read(selectedCetasikaProvider.notifier).state =
-                              isSel ? null : cs.id;
-                          if (!isSel) _showCetasikaDetail(context, cs);
-                        },
-                        // Nhấn giữ cột Tâm Sở → nghe từ Tâm Sở này.
-                        onLongPress: () => _listenFromCetasika(cs),
-                        child: CetasikaHeader(
-                          cetasika: cs,
-                          isSelected: isSel,
-                          isDimmed: isDim || isSearchDim,
-                          width: cellSize,
-                          height: cetasikaHeaderHeight,
-                          displayIndex: colIdx + 1,
-                          useHighContrast: _isHC,
-                          isListening: isListening,
-                        ),
-                      );
-
-                      if (isMatch) {
-                        child = Container(
-                          decoration: const BoxDecoration(
-                            border: Border(
-                              top: BorderSide(
-                                color: Color(0xFFFFD700),
-                                width: 3,
-                              ),
-                            ),
-                          ),
-                          child: child,
-                        );
-                      }
-
-                      return Opacity(
-                        opacity: isSearchDim ? 0.35 : 1.0,
-                        child: child,
-                      );
-                    }).toList(),
-                  ),
-                ),
-                Expanded(
-                  child: SingleChildScrollView(
-                    controller: _verticalController2,
-                    child: Column(
-                      children: List.generate(cittas.length, (rowIdx) {
-                        final citta = cittas[rowIdx];
-                        final isCittaSel = selectedCitta == citta.id;
-                        return SizedBox(
-                          height: cellSize,
-                          child: Row(
-                            children: List.generate(
-                              cetasikas.length,
-                              (colIdx) {
-                                final cs = cetasikas[colIdx];
-                                return AssociationCell(
-                                  cittaId: citta.id,
-                                  cetasikaId: cs.id,
-                                  type: _getAssocType(citta, cs.id),
-                                  isCittaHighlighted: isCittaSel,
-                                  isCetasikaHighlighted:
-                                      selectedCetasika == cs.id,
-                                  isDimmed: dimmed.contains(cs.id) ||
-                                      (searchType == SearchType.cetasika &&
-                                          matchedCetasikas.isNotEmpty &&
-                                          !matchedCetasikas
-                                              .contains(colIdx)) ||
-                                      (searchType == SearchType.citta &&
-                                          matchedCittas.isNotEmpty &&
-                                          !matchedCittas.contains(rowIdx)),
-                                  size: cellSize,
-                                  useHighContrast: _isHC,
-                                );
-                              },
-                            ),
-                          ),
-                        );
-                      }),
                     ),
-                  ),
+                    // ── Thân ma trận: SliverGrid ảo hóa 2D (P0-②) ──
+                    // Chỉ ~viewport + cacheExtent ô được build/layout;
+                    // kéo ngang vẫn chạy qua cuộn ngang chung của ô phải.
+                    Expanded(
+                      child: _MatrixGridBody(
+                        cittas: cittas,
+                        cetasikas: cetasikas,
+                        assocTable: assocTable,
+                        controller: _verticalController2,
+                        cellSize: cellSize,
+                        useHighContrast: hc,
+                      ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
         ),
-      ),
-    ],
-  );
-}
-
-  AssociationType _getAssocType(CittaModel citta, String cetasikaId) {
-    final a = citta.cetasikaAssociations
-        .where((x) => x.cetasikaId == cetasikaId)
-        .firstOrNull;
-    return a?.type ?? AssociationType.never;
+      ],
+    );
   }
 
   void _showCittaDetail(BuildContext ctx, CittaModel citta) {
@@ -1331,6 +1210,424 @@ class _MatrixListenHintCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+// ══════════════════════════════════════════════════════════════
+//  WIDGETS TÁCH RIÊNG (P0-④ cô lập rebuild + P0-② ảo hóa)
+//
+//  Trước đây MỌI thứ (hàng lọc, ô góc, 121 hàng tiêu đề, 52 cột
+//  tiêu đề, 6.292 ô) nằm trong cùng một build() của _MatrixScreenState
+//  và build() có ref.watch(audioPlayerProvider) — mỗi sự kiện âm thanh
+//  (đổi track, đổi từ đang đọc…) build lại toàn bảng. Giờ mỗi vùng
+//  tự watch đúng provider nó cần:
+//    • _MatrixFilterBar  → audio (chip chế độ nghe)
+//    • _CornerHeader     → audio (cờ trục đang phát)
+//    • _CittaRowTile     → audio + chọn + tìm kiếm
+//    • _CetasikaHeaderTile → audio + chọn + dim + tìm kiếm
+//    • _MatrixGridBody   → chọn + dim + tìm kiếm (KHÔNG audio — ô lưới
+//                          không có trạng thái "đang phát")
+//    • _ListenHintGate   → matrixListenHintSeenProvider
+// ══════════════════════════════════════════════════════════════
+
+/// Hàng lọc Bhumi + chip "chế độ nghe" (tách từ _buildBhumiFilter cũ).
+class _MatrixFilterBar extends ConsumerWidget {
+  const _MatrixFilterBar({
+    required this.filter,
+    required this.onChanged,
+    required this.onOpenPlayModes,
+  });
+
+  final BhumiGroup? filter;
+  final ValueChanged<BhumiGroup?> onChanged;
+  final VoidCallback onOpenPlayModes;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final audio = ref.watch(audioPlayerProvider);
+    final isMatrixSession = audio.hasSession &&
+        (audio.sourceKind == AudioSourceKind.matrixCitta ||
+            audio.sourceKind == AudioSourceKind.matrixCetasika);
+    final isHC = Theme.of(context).brightness == Brightness.dark;
+
+    Widget chip(BhumiGroup? bhumi, String label, String symbol) {
+      final sel = filter == bhumi;
+      final c = bhumi == null ? VdpColors.primary : bhumi.name.bhumiColor;
+      return Padding(
+        padding: const EdgeInsetsDirectional.only(end: 8),
+        child: FilterChip(
+          label: Text(
+            '$symbol $label',
+            style: TextStyle(
+              color: isHC ? HCColors.textPrimary : null,
+            ),
+          ),
+          selected: sel,
+          onSelected: (_) => onChanged(bhumi),
+          backgroundColor: isHC ? HCColors.surface : null,
+          selectedColor: c.withValues(alpha: 0.3),
+          checkmarkColor: c,
+          side: BorderSide(
+            color: sel
+                ? c
+                : (isHC ? HCColors.textMuted : Colors.grey.shade300),
+          ),
+        ),
+      );
+    }
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      child: Row(
+        children: [
+          // Góp ý 0.10.3 §2: khi đang có phiên nghe Bảng Tương Ưng, hàng lọc
+          // mở đầu bằng chip CHẾ ĐỘ NGHE — bấm là đổi giữa "chỉ 1 mục",
+          // "lặp mục này", "tịnh tiến", "tịnh tiến · lặp".
+          if (isMatrixSession)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 8),
+              child: ActionChip(
+                avatar: Icon(
+                  playModeIcon(audio.playMode),
+                  size: 16,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+                label: Text(
+                  playModeLabel(context, audio.playMode),
+                  style: const TextStyle(fontSize: 12),
+                ),
+                onPressed: onOpenPlayModes,
+              ),
+            ),
+          chip(null, context.l10n.allFilters, '🌐'),
+          chip(
+            BhumiGroup.akusala,
+            context.l10n.unwholesome,
+            VdpSymbols.akusala,
+          ),
+          chip(BhumiGroup.ahetuka, context.l10n.rootless, '⬜'),
+          chip(
+            BhumiGroup.sobhanaKamavacara,
+            context.l10n.senseSphereBeautiful,
+            VdpSymbols.sobhanaKama,
+          ),
+          chip(
+            BhumiGroup.rupavacara,
+            context.l10n.formSphere,
+            VdpSymbols.rupavacara,
+          ),
+          chip(
+            BhumiGroup.arupavacara,
+            context.l10n.formlessSphere,
+            VdpSymbols.arupavacara,
+          ),
+          chip(
+            BhumiGroup.lokuttara,
+            context.l10n.supramundane,
+            VdpSymbols.lokuttara,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Cổng tấm hướng dẫn "nhấn giữ để nghe" — tự watch provider nên dismiss
+/// chỉ build lại tấm này, không build lại trang (P0-④).
+class _ListenHintGate extends ConsumerWidget {
+  const _ListenHintGate({
+    required this.compact,
+    required this.onOpenModes,
+  });
+
+  final bool compact;
+  final VoidCallback onOpenModes;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final seen = ref.watch(matrixListenHintSeenProvider);
+    // Đúng hành vi cũ: chỉ hiện khi provider chắc chắn là false.
+    if (seen != false) return const SizedBox.shrink();
+    return _MatrixListenHintCard(
+      compact: compact,
+      onDismiss: () =>
+          ref.read(matrixListenHintSeenProvider.notifier).markSeen(),
+      onOpenModes: onOpenModes,
+    );
+  }
+}
+
+/// Ô góc bảng — tự watch audio để 2 cờ "trục đang phát" cập nhật độc
+/// lập với thân bảng (P0-④).
+class _CornerHeader extends ConsumerWidget {
+  const _CornerHeader({
+    required this.width,
+    required this.height,
+    required this.isHighContrast,
+    required this.onListenCetasikas,
+    required this.onListenCittas,
+  });
+
+  final double width;
+  final double height;
+  final bool isHighContrast;
+  final VoidCallback onListenCetasikas;
+  final VoidCallback onListenCittas;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final audio = ref.watch(audioPlayerProvider);
+    final src = audio.sourceKind;
+    final axisPlaying = audio.isPlaying &&
+        (src == AudioSourceKind.matrixCitta ||
+            src == AudioSourceKind.matrixCetasika);
+    return MatrixCornerHeader(
+      width: width,
+      height: height,
+      isHighContrast: isHighContrast,
+      onListenCetasikas: onListenCetasikas,
+      onListenCittas: onListenCittas,
+      isCetasikaAxisPlaying:
+          axisPlaying && src == AudioSourceKind.matrixCetasika,
+      isCittaAxisPlaying: axisPlaying && src == AudioSourceKind.matrixCitta,
+    );
+  }
+}
+
+/// Một hàng tiêu đề Tâm bên trái (logic y hệt itemBuilder cũ, nay là
+/// widget tự watch — ListView.builder chỉ build ~15 hàng đang thấy).
+class _CittaRowTile extends ConsumerWidget {
+  const _CittaRowTile({
+    required this.citta,
+    required this.index,
+    required this.width,
+    required this.cellSize,
+    required this.useHighContrast,
+    required this.onOpenDetail,
+    required this.onListen,
+  });
+
+  final CittaModel citta;
+
+  /// Chỉ mục 0-based trong danh sách hiển thị (displayIndex = index + 1).
+  final int index;
+  final double width;
+  final double cellSize;
+  final bool useHighContrast;
+  final VoidCallback onOpenDetail;
+  final VoidCallback onListen;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isSel = ref.watch(selectedCittaProvider) == citta.id;
+    final searchType = ref.watch(matrixSearchTypeProvider);
+    final matched = ref.watch(searchMatchedCittaIndicesProvider);
+    final isMatch = matched.contains(index);
+    final isDimmed = searchType == SearchType.citta &&
+        matched.isNotEmpty &&
+        !isMatch;
+    final audio = ref.watch(audioPlayerProvider);
+    final isListening = audio.sourceKind == AudioSourceKind.matrixCitta &&
+        audio.currentSectionId ==
+            MatrixAudioSession.trackId(MatrixAudioAxis.citta, citta.id);
+
+    Widget child = GestureDetector(
+      onTap: () {
+        ref.read(selectedCittaProvider.notifier).state = isSel ? null : citta.id;
+        if (!isSel) onOpenDetail();
+      },
+      // Nhấn giữ hàng Tâm → nghe từ Tâm này (VDP 0.10.2).
+      onLongPress: onListen,
+      child: CittaRowHeader(
+        citta: citta,
+        isSelected: isSel,
+        width: width,
+        height: cellSize,
+        displayIndex: index + 1,
+        useHighContrast: useHighContrast,
+        isListening: isListening,
+      ),
+    );
+
+    if (isMatch) {
+      child = Container(
+        decoration: const BoxDecoration(
+          border: Border(
+            left: BorderSide(
+              color: Color(0xFFFFD700),
+              width: 3,
+            ),
+          ),
+        ),
+        child: child,
+      );
+    }
+
+    if (isDimmed) child = Opacity(opacity: 0.35, child: child);
+    return child;
+  }
+}
+
+/// Một cột tiêu đề Tâm Sở (logic y hệt map() cũ, nay là widget tự
+/// watch — Row chỉ dựng 52 cột và chỉ build lại cột khi cần).
+class _CetasikaHeaderTile extends ConsumerWidget {
+  const _CetasikaHeaderTile({
+    required this.cetasika,
+    required this.index,
+    required this.cellSize,
+    required this.headerHeight,
+    required this.useHighContrast,
+    required this.onOpenDetail,
+    required this.onListen,
+  });
+
+  final CetasikaModel cetasika;
+
+  /// Chỉ mục 0-based (displayIndex = index + 1).
+  final int index;
+  final double cellSize;
+  final double headerHeight;
+  final bool useHighContrast;
+  final VoidCallback onOpenDetail;
+  final VoidCallback onListen;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isSel = ref.watch(selectedCetasikaProvider) == cetasika.id;
+    final dimmed = ref.watch(dimmedCetasikasProvider);
+    final searchType = ref.watch(matrixSearchTypeProvider);
+    final matched = ref.watch(searchMatchedCetasikaIndicesProvider);
+    final isMatch = matched.contains(index);
+    final isSearchDim = searchType == SearchType.cetasika &&
+        matched.isNotEmpty &&
+        !isMatch;
+    final isDim = dimmed.contains(cetasika.id);
+    final audio = ref.watch(audioPlayerProvider);
+    final isListening = audio.sourceKind == AudioSourceKind.matrixCetasika &&
+        audio.currentSectionId ==
+            MatrixAudioSession.trackId(MatrixAudioAxis.cetasika, cetasika.id);
+
+    Widget child = GestureDetector(
+      onTap: () {
+        ref.read(selectedCetasikaProvider.notifier).state =
+            isSel ? null : cetasika.id;
+        if (!isSel) onOpenDetail();
+      },
+      // Nhấn giữ cột Tâm Sở → nghe từ Tâm Sở này.
+      onLongPress: onListen,
+      child: CetasikaHeader(
+        cetasika: cetasika,
+        isSelected: isSel,
+        isDimmed: isDim || isSearchDim,
+        width: cellSize,
+        height: headerHeight,
+        displayIndex: index + 1,
+        useHighContrast: useHighContrast,
+        isListening: isListening,
+      ),
+    );
+
+    if (isMatch) {
+      child = Container(
+        decoration: const BoxDecoration(
+          border: Border(
+            top: BorderSide(
+              color: Color(0xFFFFD700),
+              width: 3,
+            ),
+          ),
+        ),
+        child: child,
+      );
+    }
+
+    if (isSearchDim) child = Opacity(opacity: 0.35, child: child);
+    return child;
+  }
+}
+
+/// THÂN BẢNG (P0-② ảo hóa 2D + P0-① đọc bảng tra O(1)):
+///
+/// Thay cho `SingleChildScrollView → Column → List.generate(121) →
+/// Row → List.generate(52)` (đủ 6.292 AssociationCell được build + layout
+/// MỖI pass layout — nút thắt chính), giờ là SliverGrid với
+/// `crossAxisCount = 52`, `childAspectRatio = 1.0`:
+///   • chỉ ~viewport + cacheExtent (~20 hàng) ô được dựng;
+///   • mỗi ô là AssociationCell đã làm nhẹ;
+///   • loại ô lấy từ `assocTable[row * 52 + col]` — O(1), 0 phân bổ;
+///   • KỂT NỐI NGANG vẫn chạy qua SingleChildScrollView ngang của ô
+///     phải như cũ (grid nằm trong SizedBox(width = 52 × cellSize));
+///   • KHÔNG watch audio — đổi track đang nghe không build lại lưới.
+class _MatrixGridBody extends ConsumerWidget {
+  const _MatrixGridBody({
+    required this.cittas,
+    required this.cetasikas,
+    required this.assocTable,
+    required this.controller,
+    required this.cellSize,
+    required this.useHighContrast,
+  });
+
+  final List<CittaModel> cittas;
+  final List<CetasikaModel> cetasikas;
+  final Uint8List assocTable;
+  final ScrollController controller;
+  final double cellSize;
+  final bool useHighContrast;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final selectedCitta = ref.watch(selectedCittaProvider);
+    final selectedCetasika = ref.watch(selectedCetasikaProvider);
+    final dimmed = ref.watch(dimmedCetasikasProvider);
+    final searchType = ref.watch(matrixSearchTypeProvider);
+    final matchedCittas = ref.watch(searchMatchedCittaIndicesProvider);
+    final matchedCetasikas = ref.watch(searchMatchedCetasikaIndicesProvider);
+
+    final nCols = cetasikas.length;
+    final nRows = cittas.length;
+
+    return RepaintBoundary(
+      child: CustomScrollView(
+        controller: controller,
+        slivers: [
+          SliverGrid(
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              // 52 cột cố định — chiều ngang mỗi ô = (52 × cellSize) / 52
+              // = cellSize, khớp tuyệt đối với hàng tiêu đề phía trên.
+              crossAxisCount: nCols < 1 ? 1 : nCols,
+              childAspectRatio: 1.0,
+            ),
+            delegate: SliverChildBuilderDelegate(
+              (context, index) {
+                final rowIdx = index ~/ nCols;
+                final colIdx = index % nCols;
+                final citta = cittas[rowIdx];
+                final cs = cetasikas[colIdx];
+                return AssociationCell(
+                  // Bảng tra O(1) — trước đây là _getAssocType() duyệt
+                  // linear 52 phần tử cho MỖI ô MỖI lần build.
+                  type: AssociationType.values[assocTable[index]],
+                  isCittaHighlighted: selectedCitta == citta.id,
+                  isCetasikaHighlighted: selectedCetasika == cs.id,
+                  isDimmed: dimmed.contains(cs.id) ||
+                      (searchType == SearchType.cetasika &&
+                          matchedCetasikas.isNotEmpty &&
+                          !matchedCetasikas.contains(colIdx)) ||
+                      (searchType == SearchType.citta &&
+                          matchedCittas.isNotEmpty &&
+                          !matchedCittas.contains(rowIdx)),
+                  size: cellSize,
+                  useHighContrast: useHighContrast,
+                );
+              },
+              childCount: nRows * nCols,
+            ),
+          ),
+        ],
       ),
     );
   }
