@@ -108,6 +108,14 @@ jobs:
               echo '### Failed tests'
               sed 's/^/    /' failed_tests.txt
             } >> analyze_report.txt
+          else
+            # Không có dòng [E]/::error:: chi tiết (ví dụ file fail khi load)
+            # → trích ngữ cảnh lỗi quanh các dòng báo lỗi để nhận diện test.
+            {
+              echo
+              echo '### Failure context'
+              grep -niE 'failed to load|unhandled|exception|expected:|actual:|some tests failed' test_output.txt | head -40 || true
+            } >> analyze_report.txt
           fi
           while IFS= read -r line; do
             printf '::error::%s\n' "${line:0:280}"
