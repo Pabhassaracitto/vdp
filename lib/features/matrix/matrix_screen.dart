@@ -25,6 +25,7 @@ import '../audio/widgets/audio_controls_common.dart';
 import '../audio/widgets/playlist_sheet.dart';
 import '../detail/cetasika_detail_sheet.dart';
 import '../detail/citta_detail_sheet.dart';
+import '../home/home_tab_index.dart';
 import '../settings/settings_screen.dart';
 import 'matrix_assoc_table.dart';
 import 'matrix_audio_session.dart';
@@ -121,7 +122,6 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
   // second, screen-local mode that can get out of sync with Settings.
   bool get _isHC => Theme.of(context).brightness == Brightness.dark;
   bool _forceLandscape = false;
-  bool _showScrollToTop = false;
   bool _searchExpanded = false;
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocusNode = FocusNode();
@@ -198,7 +198,6 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
     super.initState();
     _verticalController1.addListener(_onLeftScroll);
     _verticalController2.addListener(_onRightScroll);
-    _verticalController1.addListener(_updateScrollToTopVisibility);
   }
 
   // ─── Đồng bộ: kéo cột trái → phải theo ───
@@ -229,12 +228,17 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
     _isSyncingScroll = false;
   }
 
-  void _updateScrollToTopVisibility() {
-    if (!mounted) return;
-    final shouldShow = _verticalController1.offset > 200;
-    if (_showScrollToTop != shouldShow) {
-      setState(() => _showScrollToTop = shouldShow);
-    }
+  /// P0-C: cuộn về đầu bảng — gọi khi người dùng nhấn lại ĐÚNG tab đang
+  /// mở (quy ước go-to-top chuẩn của iOS/Android, thay cho mini-FAB trước
+  /// đây từng chiếm góc phải-đáy và chồng lên thanh nghe nổi). Không cần
+  /// animateTo controller2 vì listener _onLeftScroll tự đồng bộ.
+  void _scrollMatrixToTop() {
+    if (!mounted || !_verticalController1.hasClients) return;
+    _verticalController1.animateTo(
+      0,
+      duration: const Duration(milliseconds: 500),
+      curve: Curves.easeInOut,
+    );
   }
 
   Future<void> _toggleOrientation() async {
@@ -262,7 +266,6 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
   void dispose() {
     SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
     _verticalController1.removeListener(_onLeftScroll);
-    _verticalController1.removeListener(_updateScrollToTopVisibility);
     _verticalController2.removeListener(_onRightScroll);
     _horizontalController.dispose();
     _verticalController1.dispose();
@@ -383,6 +386,11 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
 
   /// Phát từ một Tâm cụ thể (nhấn giữ hàng Tâm).
   Future<void> _listenFromCitta(CittaModel citta) async {
+    // P0-C: rung chọn nhẹ khi cử chỉ nhấn giữ-để-nghe kích hoạt — tín hiệu
+    // xúc giác tức thời cho cử chỉ vốn "vô hình" (HIG: feedback must be felt).
+    // .ignore(): môi trường test thiếu plugin rung — không được để lỗi
+    // async làm hỏng phiên nghe hay test.
+    HapticFeedback.selectionImpact().ignore();
     await MatrixAudioSession.prepare(context, ref,
         axis: MatrixAudioAxis.citta);
     if (!mounted) return;
@@ -395,6 +403,8 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
 
   /// Phát từ một Tâm Sở cụ thể (nhấn giữ cột Tâm Sở).
   Future<void> _listenFromCetasika(CetasikaModel cetasika) async {
+    // P0-C: rung chọn nhẹ khi cử chỉ nhấn giữ-để-nghe kích hoạt.
+    HapticFeedback.selectionImpact().ignore();
     await MatrixAudioSession.prepare(context, ref,
         axis: MatrixAudioAxis.cetasika);
     if (!mounted) return;
@@ -407,6 +417,8 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
   /// Nút tai nghe ở góc bảng: nghe cả danh sách của một trục; nếu phiên đó
   /// đang phát thì mở sheet danh sách phát để xem/tua.
   Future<void> _toggleAxisListening(MatrixAudioAxis axis) async {
+    // P0-C: rung chọn nhẹ — cùng tín hiệu với nhấn giữ hàng/cột.
+    HapticFeedback.selectionImpact().ignore();
     final audio = ref.read(audioPlayerProvider);
     final sid = MatrixAudioSession.sessionId(axis);
     final isThisSession = audio.moduleId == sid && audio.hasSession;
@@ -452,6 +464,13 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // P0-C: nhấn lại ĐÚNG tab đang mở → cuộn về đầu (quy ước go-to-top
+    // chuẩn iOS/Android — thay cho mini-FAB cũ). ref.listen không gây
+    // rebuild màn hình, chỉ chạy callback khi tick đổi.
+    ref.listen<int>(homeTabReTapTickProvider, (prev, next) {
+      if (prev != next) _scrollMatrixToTop();
+    });
+
     final dataState = ref.watch(vdpRepositoryProvider);
     final isLandscape =
         MediaQuery.of(context).orientation == Orientation.landscape;
@@ -619,25 +638,10 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
           ),
         ],
       ),
-      floatingActionButton: AnimatedOpacity(
-        opacity: _showScrollToTop ? 1.0 : 0.0,
-        duration: const Duration(milliseconds: 300),
-        child: IgnorePointer(
-          ignoring: !_showScrollToTop,
-          child: FloatingActionButton(
-            mini: true,
-            onPressed: () {
-              _verticalController1.animateTo(
-                0,
-                duration: const Duration(milliseconds: 500),
-                curve: Curves.easeInOut,
-              );
-              // Không cần animateTo cho controller2 vì listener tự đồng bộ
-            },
-            child: const Icon(Icons.arrow_upward),
-          ),
-        ),
-      ),
+      // P0-C: ĐÃ BỎ mini-FAB "lên đầu trang" — nó giành góc phải-đáy với
+      // thanh nghe nổi toàn app (hai lớp floating chồng nhau khi đang nghe
+      // + đang cuộn). Thay bằng quy ước chuẩn: nhấn lại tab đang mở để
+      // cuộn về đầu (ref.listen ở đầu build()).
     );
   }
 
@@ -787,7 +791,7 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
         Text(
           label,
           style: TextStyle(
-            fontSize: 11,
+            fontSize: 13,
             color: _isHC ? HCColors.textSecondary : Colors.grey.shade700,
           ),
         ),
@@ -1127,7 +1131,8 @@ class _MatrixListenHintCard extends StatelessWidget {
     final body = Text(
       context.l10n.matrixListenHelpBody,
       style: TextStyle(
-        fontSize: compact ? 11.5 : 12.5,
+        // P0-C: sàn cỡ chữ — 12.5 (compact/landscape) / 13 (chính).
+        fontSize: compact ? 12.5 : 13,
         height: 1.3,
         color: theme.textTheme.bodyMedium?.color,
       ),
@@ -1590,6 +1595,23 @@ class _MatrixGridBody extends ConsumerWidget {
     final nCols = cetasikas.length;
     final nRows = cittas.length;
 
+    // P0-C: ngữ nghĩa cho từng ô (VoiceOver/TalkBack) — nhờ lưới đã ảo hóa
+    // nên chỉ ~viewport + cacheExtent ô được dựng; tên 121 + 52 và nhãn 3
+    // trạng thái tra một lần mỗi build, KHÔNG l10n per-ô như trước (khi đó
+    // 6.292 node mới là gánh nặng). Ô đang thấy đọc được thành một câu:
+    // "Tâm X — Tâm Sở Y: trạng thái liên hệ".
+    final cittaNames = [
+      for (final c in cittas) c.localizedName(context),
+    ];
+    final cetasikaNames = [
+      for (final c in cetasikas) c.localizedName(context),
+    ];
+    final typeNames = [
+      context.l10n.associationAlways,
+      context.l10n.associationSometimes,
+      context.l10n.associationNever,
+    ];
+
     return RepaintBoundary(
       child: CustomScrollView(
         controller: controller,
@@ -1611,6 +1633,10 @@ class _MatrixGridBody extends ConsumerWidget {
                   // Bảng tra O(1) — trước đây là _getAssocType() duyệt
                   // linear 52 phần tử cho MỖI ô MỖI lần build.
                   type: AssociationType.values[assocTable[index]],
+                  // P0-C: nhãn ngữ nghĩa một câu (đã precompute tên ở trên).
+                  semanticsLabel:
+                      '${cittaNames[rowIdx]} — ${cetasikaNames[colIdx]}: '
+                      '${typeNames[assocTable[index]]}',
                   isCittaHighlighted: selectedCitta == citta.id,
                   isCetasikaHighlighted: selectedCetasika == cs.id,
                   isDimmed: dimmed.contains(cs.id) ||

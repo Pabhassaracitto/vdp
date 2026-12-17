@@ -191,7 +191,7 @@ class _DetailBadge extends StatelessWidget {
         label,
         style: TextStyle(
           color: context.isHighContrast ? HCColors.textPrimary : color,
-          fontSize: 11,
+          fontSize: 13,
           fontWeight: FontWeight.w700,
         ),
       ),

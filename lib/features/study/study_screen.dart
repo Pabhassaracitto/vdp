@@ -34,7 +34,7 @@ class StudyScreen extends ConsumerWidget {
             Text(context.l10n.studyPath, style: const TextStyle(fontSize: 18)),
             Text(
               context.l10n.appTagline,
-              style: const TextStyle(fontSize: 11, color: Colors.white70),
+              style: const TextStyle(fontSize: 13, color: Colors.white70),
             ),
           ],
         ),
@@ -46,7 +46,7 @@ class StudyScreen extends ConsumerWidget {
               isLabelVisible: bookmarkCount > 0,
               label: Text(
                 '$bookmarkCount',
-                style: TextStyle(fontSize: 10),
+                style: TextStyle(fontSize: 12),
               ),
               backgroundColor: VdpColors.secondary,
               child: IconButton(
@@ -622,7 +622,7 @@ class _BookmarkItemCard extends StatelessWidget {
                 Text(
                   id,
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     color: accentColor.withOpacity(0.7),
                     fontWeight: FontWeight.w500,
                   ),
@@ -898,7 +898,7 @@ class _NoteEditorDialogState extends State<_NoteEditorDialog> {
                       Text(
                         widget.label,
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 13,
                           color: Theme.of(context).textTheme.bodySmall?.color,
                         ),
                         maxLines: 1,
@@ -967,7 +967,7 @@ class _NoteEditorDialogState extends State<_NoteEditorDialog> {
               child: Text(
                 context.l10n.charactersCount(_charCount, _maxChars),
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 13,
                   color:
                       _isOverLimit ? Colors.red.shade400 : Colors.grey.shade400,
                   fontWeight:
@@ -1055,7 +1055,7 @@ class _MiniCountBadge extends StatelessWidget {
       child: Text(
         '$count',
         style: TextStyle(
-          fontSize: 9,
+          fontSize: 12,
           color: Theme.of(context).cardColor,
           fontWeight: FontWeight.w800,
         ),
@@ -1220,7 +1220,7 @@ class _ProgressSummaryBar extends StatelessWidget {
               Text(
                 context.l10n.modulesCompletedShort,
                 textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.white70, fontSize: 10),
+                style: TextStyle(color: Colors.white70, fontSize: 12),
               ),
             ],
           ),
@@ -1299,7 +1299,7 @@ class _SmartRecommendation extends ConsumerWidget {
               children: [
                 Text(
                   '💡 ${context.l10n.recommendedNext}',
-                  style: TextStyle(fontSize: 11, color: Colors.grey),
+                  style: TextStyle(fontSize: 13, color: Colors.grey),
                 ),
                 Text(
                   next.localizedTitle(context),
@@ -1656,7 +1656,7 @@ class _TreeHeader extends StatelessWidget {
                     if (subtitle != null && subtitle!.isNotEmpty)
                       Text(
                         subtitle!,
-                        style: TextStyle(fontSize: 11, color: Colors.grey),
+                        style: TextStyle(fontSize: 13, color: Colors.grey),
                       ),
                   ],
                 ),
@@ -1796,7 +1796,7 @@ class _ModuleNode extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  fontSize: 11,
+                                  fontSize: 13,
                                   fontStyle: FontStyle.italic,
                                   color: Colors.grey.shade600,
                                 ),
@@ -1809,7 +1809,7 @@ class _ModuleNode extends StatelessWidget {
                               Text(
                                 '$sectionCount',
                                 style: TextStyle(
-                                  fontSize: 10.5,
+                                  fontSize: 12,
                                   color: Colors.grey.shade600,
                                 ),
                               ),
@@ -1905,7 +1905,7 @@ class _SectionLeaf extends StatelessWidget {
                     : Text(
                         '$index',
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 13,
                           fontWeight: FontWeight.w700,
                           color: color,
                         ),

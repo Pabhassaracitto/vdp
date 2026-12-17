@@ -103,12 +103,12 @@ _Gửi từ nút "Đề xuất hiệu đính" trong app (web). Người duyệt 
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text('Văn bản hiện tại',
-                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
+                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
                     const SizedBox(height: 4),
                     Text(currentText, style: const TextStyle(fontSize: 13, fontStyle: FontStyle.italic)),
                     if (englishFallback != null) ...[
                       const SizedBox(height: 6),
-                      Text('EN: $englishFallback', style: TextStyle(fontSize: 11, color: Colors.grey.shade600)),
+                      Text('EN: $englishFallback', style: TextStyle(fontSize: 13, color: Colors.grey.shade600)),
                     ],
                   ],
                 ),
@@ -136,7 +136,7 @@ _Gửi từ nút "Đề xuất hiệu đính" trong app (web). Người duyệt 
               ),
               const SizedBox(height: 10),
               Text('Link duyệt cho vị lớn: ${_reviewUrl()}',
-                  style: TextStyle(fontSize: 10, color: Colors.blue.shade700)),
+                  style: TextStyle(fontSize: 12, color: Colors.blue.shade700)),
             ],
           ),
         ),

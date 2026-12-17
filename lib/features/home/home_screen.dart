@@ -111,8 +111,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: tab,
-        onDestinationSelected: (i) =>
-            ref.read(homeTabIndexProvider.notifier).state = i,
+        onDestinationSelected: (i) {
+          if (i == tab) {
+            // P0-C: bấm lại đúng tab đang mở → go-to-top (quy ước chuẩn,
+            // thay mini-FAB cũ). Chỉ tick; màn hình tự lắng nghe.
+            ref.read(homeTabReTapTickProvider.notifier).state++;
+          } else {
+            ref.read(homeTabIndexProvider.notifier).state = i;
+          }
+        },
         // M1-T4: HC fix — nền tối trong HC mode, tránh hòa lẫn với nền trắng
         backgroundColor: isHC ? HCColors.surface : VdpColors.surface,
         indicatorColor: VdpColors.primary.withOpacity(0.12),

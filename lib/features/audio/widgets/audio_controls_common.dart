@@ -105,6 +105,10 @@ class PlayModeSelector extends ConsumerWidget {
                 showCheckmark: false,
                 visualDensity:
                     dense ? VisualDensity.compact : VisualDensity.standard,
+                // P0-C: chip ≥40px chiều cao — padding đẩy chạm ngưỡng
+                // vùng bấm thay vì để visualDensity.compact co lại (~28).
+                padding: EdgeInsets.symmetric(
+                    horizontal: 10, vertical: dense ? 12 : 8),
                 avatar: dense
                     ? null
                     : Icon(
@@ -114,7 +118,8 @@ class PlayModeSelector extends ConsumerWidget {
                       ),
                 label: Text(
                   playModeLabel(context, option),
-                  style: TextStyle(fontSize: dense ? 11.5 : 12.5),
+                  // P0-C: sàn cỡ chữ 13 cho nhãn điều khiển.
+                  style: const TextStyle(fontSize: 13),
                 ),
                 selected: option == mode,
                 selectedColor: color.withOpacity(0.2),
@@ -133,7 +138,7 @@ class PlayModeSelector extends ConsumerWidget {
                 child: Text(
                   playModeHint(context, mode),
                   style: TextStyle(
-                    fontSize: 11.5,
+                    fontSize: 13,
                     height: 1.25,
                     color: Theme.of(context).textTheme.bodySmall?.color,
                   ),

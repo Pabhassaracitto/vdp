@@ -5,12 +5,13 @@
 // P0-③ (Bảng Tương Ưng — chống giật lag cuộn): mỗi ô giờ chỉ còn
 //   DecoratedBox + symbol Text.
 // ĐÃ GỠ khỏi đây:
-//   • Semantics  — trước đây 6.292 widget/6.292 node ngữ nghĩa + một
-//     lần nội suy chuỗi l10n MỖI ô MỖI lần build (nay ngữ nghĩa của
-//     bảng nằm ở header từng hàng/cột + mô tả tổng ở AppBar);
 //   • AnimatedOpacity — trước đây 6.292 AnimationController/Ticker được
 //     tạo lại mỗi lần rebuild và cùng chạy 200ms khi đổi trạng thái tô
 //     mờ (nay dùng Opacity thường, chỉ khi opacity != 1.0).
+// P0-C (accessibility): Semantics TRỞ LẠI qua tham số tùy chọn
+//   `semanticsLabel` — nhờ lưới đã ảo hóa (SliverGrid) nên chỉ ~viewport
+//   + cacheExtent ô dựng node, không còn 6.292 node như trước; grid pre-
+//   compute tên 1 lần/build và truyền vào (xem _MatrixGridBody).
 // Ký hiệu ✦ / ◎ / ✕ và toàn bộ màu VdpColors / HCColors GIỮ NGUYÊN.
 
 import 'package:flutter/material.dart';
@@ -26,6 +27,11 @@ class AssociationCell extends StatelessWidget {
   final double size;
   final bool useHighContrast;
 
+  /// P0-C — nhãn ngữ nghĩa cho VoiceOver/TalkBack: "Tâm X — Tâm Sở Y:
+  /// trạng thái". Grid dựng một lần mỗi build (đã ảo hóa nên chỉ ô đang
+  /// thấy); null = giữ hành vi cũ, không thêm node.
+  final String? semanticsLabel;
+
   const AssociationCell({
     super.key,
     required this.type,
@@ -34,6 +40,7 @@ class AssociationCell extends StatelessWidget {
     this.isDimmed = false,
     this.size = 40.0,
     this.useHighContrast = false,
+    this.semanticsLabel,
   });
 
   // ── Info tĩnh theo (type × HC) — trước đây _getCellInfo() cấp phát
@@ -117,6 +124,16 @@ class AssociationCell extends StatelessWidget {
 
     // Chỉ tạo RenderOpacity khi thực sự mờ — ô bình thường về thẳng child.
     if (opacity != 1.0) child = Opacity(opacity: opacity, child: child);
+
+    // P0-C: một node ngữ nghĩa có nghĩa, trùm lên Text ký hiệu (ký hiệu
+    // "✦/◎/✕" không tự giải thích được cho screen reader).
+    if (semanticsLabel != null) {
+      child = Semantics(
+        label: semanticsLabel,
+        excludeSemantics: true,
+        child: child,
+      );
+    }
     return child;
   }
 
@@ -125,7 +142,9 @@ class AssociationCell extends StatelessWidget {
       return Text(
         VdpSymbols.never,
         style: TextStyle(
-          fontSize: 10,
+          // P0-C: ✕ phải cùng cỡ với ✦/◎ (12/14) — trước đây 10 làm ký
+          // hiệu "không bao giờ" nhỏ hơn hẳn hai ký hiệu kia.
+          fontSize: 12,
           color: useHighContrast ? VdpColors.hcNever : VdpColors.never,
         ),
       );

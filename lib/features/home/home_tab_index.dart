@@ -18,6 +18,12 @@ const int kHomeTabMatrix = 0;
 /// StateProvider công khai cho tab đang chọn ở HomeScreen.
 final homeTabIndexProvider = StateProvider<int>((ref) => kHomeTabMatrix);
 
+/// P0-C — "nhấn lại tab đang mở" (go-to-top): tăng mỗi lần người dùng bấm
+/// ĐÚNG tab đang chọn. Màn hình lắng nghe bằng `ref.listen` (không rebuild)
+/// và cuộn vùng cuộn chính về đầu — quy ước chuẩn của iOS/Android, thay cho
+/// mini-FAB "lên đầu trang" từng chiếm góc phải-đáy (chồng thanh nghe nổi).
+final homeTabReTapTickProvider = StateProvider<int>((ref) => 0);
+
 /// VDP | Issue Web — route đáy (HomeScreen, chứa NavigationBar 5 tab) có đang
 /// ở TRÊN CÙNG của root Navigator hay không, tức các tab đang thật sự hiển
 /// thị và nhận chạm. Cần phân biệt "HomeScreen còn trong cây widget" (luôn

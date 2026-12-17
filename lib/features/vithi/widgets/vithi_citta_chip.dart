@@ -36,7 +36,7 @@ class VithiCittaChip extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               color: context.isHighContrast ? HCColors.textPrimary : color,
-              fontSize: 11,
+              fontSize: 13,
               fontWeight: FontWeight.w600,
             ),
           ),

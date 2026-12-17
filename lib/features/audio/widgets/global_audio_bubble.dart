@@ -238,6 +238,10 @@ class _GlobalAudioBubbleState extends ConsumerState<GlobalAudioBubble> {
                     child: IconButton.filled(
                       onPressed: notifier.togglePlayPause,
                       style: IconButton.styleFrom(backgroundColor: color, foregroundColor: Colors.white),
+                      // P0-C: vùng bấm tối thiểu 44×44 (HIG) — mặc định
+                      // IconButton chỉ ~40, visualDensity compact còn nhỏ hơn.
+                      constraints:
+                          const BoxConstraints(minWidth: 44, minHeight: 44),
                       icon: Icon(state.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded),
                     ),
                   ),
@@ -256,7 +260,7 @@ class _GlobalAudioBubbleState extends ConsumerState<GlobalAudioBubble> {
                                 context.l10n.nowPlaying,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
+                                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
                               ),
                             ),
                           ],
@@ -281,6 +285,9 @@ class _GlobalAudioBubbleState extends ConsumerState<GlobalAudioBubble> {
                         : context.l10n.audioBubbleExpand,
                     child: IconButton(
                       onPressed: () => setState(() => _expanded = !_expanded),
+                      // P0-C: vùng bấm ≥44 (HIG).
+                      constraints:
+                          const BoxConstraints(minWidth: 44, minHeight: 44),
                       icon: Icon(
                         _expanded
                             ? Icons.expand_more_rounded
@@ -296,6 +303,9 @@ class _GlobalAudioBubbleState extends ConsumerState<GlobalAudioBubble> {
                     label: context.l10n.audioFloatingHide,
                     child: IconButton(
                       onPressed: notifier.hideBubble,
+                      // P0-C: vùng bấm ≥44 (HIG).
+                      constraints:
+                          const BoxConstraints(minWidth: 44, minHeight: 44),
                       icon: const Icon(Icons.keyboard_arrow_down_rounded),
                     ),
                   ),
@@ -304,6 +314,9 @@ class _GlobalAudioBubbleState extends ConsumerState<GlobalAudioBubble> {
                     label: context.l10n.audioFloatingClose,
                     child: IconButton(
                       onPressed: notifier.closeSession,
+                      // P0-C: vùng bấm ≥44 (HIG).
+                      constraints:
+                          const BoxConstraints(minWidth: 44, minHeight: 44),
                       icon: const Icon(Icons.close_rounded),
                     ),
                   ),
@@ -394,6 +407,9 @@ class _ExpandedControls extends StatelessWidget {
               child: IconButton(
                 onPressed: onPreviousLesson,
                 iconSize: 20,
+                // P0-C: vùng bấm ≥44 (HIG).
+                constraints:
+                    const BoxConstraints(minWidth: 44, minHeight: 44),
                 visualDensity: VisualDensity.compact,
                 icon: const Icon(Icons.first_page_rounded),
               ),
@@ -404,6 +420,9 @@ class _ExpandedControls extends StatelessWidget {
               child: IconButton(
                 onPressed: onPrevious,
                 iconSize: 22,
+                // P0-C: vùng bấm ≥44 (HIG).
+                constraints:
+                    const BoxConstraints(minWidth: 44, minHeight: 44),
                 visualDensity: VisualDensity.compact,
                 icon: const Icon(Icons.skip_previous_rounded),
               ),
@@ -414,6 +433,9 @@ class _ExpandedControls extends StatelessWidget {
               child: IconButton(
                 onPressed: onNext,
                 iconSize: 22,
+                // P0-C: vùng bấm ≥44 (HIG).
+                constraints:
+                    const BoxConstraints(minWidth: 44, minHeight: 44),
                 visualDensity: VisualDensity.compact,
                 icon: const Icon(Icons.skip_next_rounded),
               ),
@@ -425,6 +447,9 @@ class _ExpandedControls extends StatelessWidget {
               child: IconButton(
                 onPressed: onNextLesson,
                 iconSize: 20,
+                // P0-C: vùng bấm ≥44 (HIG).
+                constraints:
+                    const BoxConstraints(minWidth: 44, minHeight: 44),
                 visualDensity: VisualDensity.compact,
                 icon: const Icon(Icons.last_page_rounded),
               ),
@@ -440,10 +465,13 @@ class _ExpandedControls extends StatelessWidget {
                     for (final preset in kSpeedPresets)
                       ChoiceChip(
                         showCheckmark: false,
-                        visualDensity: VisualDensity.compact,
+                        // P0-C: padding thay visualDensity.compact — chip
+                        // phải cao ≥40 chứ không được co lại còn ~28.
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 12),
                         label: Text(
                           formatSpeed(preset),
-                          style: const TextStyle(fontSize: 11.5),
+                          style: const TextStyle(fontSize: 13),
                         ),
                         selected: (speed - preset).abs() < 0.001,
                         selectedColor: color.withOpacity(0.2),
@@ -469,7 +497,7 @@ class _ExpandedControls extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 11.5,
+                    fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: theme.textTheme.bodySmall?.color,
                   ),

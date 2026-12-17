@@ -224,7 +224,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
                   child: Text(
                     _getTypeName(q.type),
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 13,
                       color: color,
                       fontWeight: FontWeight.w600,
                     ),

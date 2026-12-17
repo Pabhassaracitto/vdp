@@ -233,7 +233,7 @@ class _TrackRow extends ConsumerWidget {
             ? '${context.l10n.nowPlaying} · ${state.currentCueIndex + 1}/$cueCount'
             : estimateLabel(context, track, state.speed),
         style: TextStyle(
-          fontSize: 11.5,
+          fontSize: 13,
           color: isCurrent ? color : theme.textTheme.bodySmall?.color,
           fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w400,
         ),

@@ -119,7 +119,7 @@ class _CetasikaDetailSheetState extends ConsumerState<CetasikaDetailSheet> {
                       children: [
                         Text(
                           '${context.l10n.cetasika} ${cetasika.traditionalOrder}',
-                          style: TextStyle(fontSize: 11, color: groupColor),
+                          style: TextStyle(fontSize: 13, color: groupColor),
                         ),
                         Text(
                           localizedName,
@@ -230,7 +230,7 @@ class _CetasikaDetailSheetState extends ConsumerState<CetasikaDetailSheet> {
                       child: Text(
                         context.l10n.rulesCount(cetasika.conflictRules.length),
                         style: TextStyle(
-                            fontSize: 11, color: Colors.orange.shade800),
+                            fontSize: 13, color: Colors.orange.shade800),
                       ),
                     ),
                   ],
@@ -282,7 +282,7 @@ class _CetasikaDetailSheetState extends ConsumerState<CetasikaDetailSheet> {
                         fontWeight: FontWeight.bold, fontSize: 13)),
                 Text(pali,
                     style: const TextStyle(
-                        fontSize: 10,
+                        fontSize: 12,
                         color: Colors.grey,
                         fontStyle: FontStyle.italic)),
               ],
@@ -346,7 +346,7 @@ class _ConflictRuleCard extends StatelessWidget {
             Text(
               rule.explanationPali!,
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 13,
                 fontStyle: FontStyle.italic,
                 color: Colors.orange.shade800,
               ),

@@ -45,7 +45,7 @@ class PaliNameCard extends StatelessWidget {
                 Text(
                   context.l10n.paliLabel,
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     color: Colors.grey.shade500,
                     letterSpacing: 0.5,
                   ),

@@ -1783,7 +1783,7 @@ class _LessonSectionCard extends ConsumerWidget {
                       child: Text(
                         ref.label,
                         style: TextStyle(
-                          fontSize: 10.5,
+                          fontSize: 12,
                           color: color,
                           fontWeight: FontWeight.w600,
                         ),
@@ -2273,7 +2273,7 @@ class _InfoChip extends StatelessWidget {
       child: Text(
         label,
         style: TextStyle(
-          fontSize: 11,
+          fontSize: 13,
           color: color,
           fontWeight: FontWeight.w600,
         ),
