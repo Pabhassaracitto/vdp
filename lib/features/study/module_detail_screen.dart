@@ -1627,8 +1627,10 @@ class _LessonSectionCard extends ConsumerWidget {
     // V1.9.2 §2: màu tô phải "hợp lý ở cả 2 theme" — ở Tương phản cao (nền
     // đen), dùng vàng HCColors.primary thay vì màu module (có thể quá tối,
     // chìm vào nền đen); ở theme sáng vẫn dùng màu module như trước.
+    // B1: nhận diện HC bằng isHighContrast — dark mode thường có brightness
+    // dark nhưng KHÔNG phải HC (khi đó vẫn dùng màu module như bản gốc).
     final highlightColor =
-        theme.brightness == Brightness.dark ? HCColors.primary : color;
+        context.isHighContrast ? HCColors.primary : color;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 10),

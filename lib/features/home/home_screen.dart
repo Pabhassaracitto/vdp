@@ -4,9 +4,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/theme/vdp_theme.dart';
 import '../../data/repositories/vdp_repository.dart';
 import '../../l10n/l10n.dart';
 import '../matrix/matrix_screen.dart';
@@ -88,8 +88,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     ];
     final tab = ref.watch(homeTabIndexProvider);
     final dataState = ref.watch(vdpRepositoryProvider);
-    // M1-T4: Detect HC mode from theme brightness
-    final isHC = Theme.of(context).brightness == Brightness.dark;
 
     if (dataState.status == DataLoadStatus.loading ||
         dataState.status == DataLoadStatus.initial) {
@@ -112,6 +110,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       bottomNavigationBar: NavigationBar(
         selectedIndex: tab,
         onDestinationSelected: (i) {
+          // B2: rung chọn nhẹ khi đổi tab / bấm lại tab (feedback tức thì).
+          HapticFeedback.selectionImpact().ignore();
           if (i == tab) {
             // P0-C: bấm lại đúng tab đang mở → go-to-top (quy ước chuẩn,
             // thay mini-FAB cũ). Chỉ tick; màn hình tự lắng nghe.
@@ -120,15 +120,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             ref.read(homeTabIndexProvider.notifier).state = i;
           }
         },
-        // M1-T4: HC fix — nền tối trong HC mode, tránh hòa lẫn với nền trắng
-        backgroundColor: isHC ? HCColors.surface : VdpColors.surface,
-        indicatorColor: VdpColors.primary.withOpacity(0.12),
+        // B1: để colorScheme quyết định cho CẢ BA theme — trắng (sáng),
+        // đen (HC), nâu-tối (dark); indicator/icon chọn tự theo primary
+        // của từng theme (sáng=nâu, HC=vàng, tối= nâu sáng).
+        backgroundColor: Theme.of(context).colorScheme.surface,
+        indicatorColor:
+            Theme.of(context).colorScheme.primary.withOpacity(0.12),
         destinations: tabs
             .map((t) => NavigationDestination(
-                  // M1-T4: HC fix — icon chưa chọn phải rõ trên nền đen
-                  icon: Icon(t.icon, color: isHC ? HCColors.textMuted : null),
+                  icon: Icon(t.icon),
                   label: t.label,
-                  selectedIcon: Icon(t.icon, color: VdpColors.primary),
+                  selectedIcon: Icon(t.icon),
                 ))
             .toList(),
       ),
@@ -152,10 +154,8 @@ class _LoadingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isHC = Theme.of(context).brightness == Brightness.dark;
-
+    // B1: nền lấy từ theme (sáng/tối/HC) — bỏ đoán brightness.
     return Scaffold(
-      backgroundColor: isHC ? HCColors.background : VdpColors.background,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -164,7 +164,7 @@ class _LoadingScreen extends StatelessWidget {
               width: 100,
               height: 100,
               decoration: BoxDecoration(
-                color: VdpColors.primary.withOpacity(0.1),
+                color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
                 shape: BoxShape.circle,
               ),
               alignment: Alignment.center,
@@ -173,33 +173,39 @@ class _LoadingScreen extends StatelessWidget {
             const SizedBox(height: 24),
             Text(
               context.l10n.appName,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.w900,
-                color: VdpColors.primary,
+                color: Theme.of(context).colorScheme.primary,
               ),
             ),
             Text(
               context.l10n.appTagline,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 14,
-                color: VdpColors.primaryLight,
+                color: Theme.of(context)
+                    .colorScheme
+                    .onSurface
+                    .withOpacity(0.75),
               ),
             ),
             const SizedBox(height: 40),
-            const SizedBox(
+            SizedBox(
               width: 40,
               height: 40,
               child: CircularProgressIndicator(
                 strokeWidth: 3,
-                color: VdpColors.secondary,
+                color: Theme.of(context).colorScheme.secondary,
               ),
             ),
             const SizedBox(height: 16),
             Text(
               context.l10n.loadingDoctrineData,
               style: TextStyle(
-                color: isHC ? HCColors.textSecondary : Colors.grey,
+                color: Theme.of(context)
+                    .colorScheme
+                    .onSurface
+                    .withOpacity(0.6),
                 fontSize: 13,
               ),
             ),
@@ -211,7 +217,11 @@ class _LoadingScreen extends StatelessWidget {
                   context.l10n.loadingTakingLonger,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: isHC ? HCColors.textPrimary : Colors.orange.shade700,
+                    // Sáng: cam đậm; tối/HC: cam sáng — theo brightness
+                    // CHỈ để chọn tông màu (không phải nhận diện HC).
+                    color: Theme.of(context).brightness == Brightness.dark
+                        ? Colors.orange.shade300
+                        : Colors.orange.shade700,
                     fontSize: 12,
                   ),
                 ),
@@ -232,23 +242,23 @@ class _ErrorScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isHC = Theme.of(context).brightness == Brightness.dark;
-
+    // B1: mọi màu theo colorScheme — errorContainer/onErrorContainer có
+    // sẵn tông đúng cho cả sáng, tối lẫn HC (HC dùng ColorScheme.dark).
+    final scheme = Theme.of(context).colorScheme;
     return Scaffold(
-      backgroundColor: isHC ? HCColors.background : VdpColors.background,
       body: Padding(
         padding: const EdgeInsets.all(32),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.error_outline, color: VdpColors.error, size: 64),
+            Icon(Icons.error_outline, color: scheme.error, size: 64),
             const SizedBox(height: 20),
             Text(
               context.l10n.invalidData,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
-                color: VdpColors.error,
+                color: scheme.error,
               ),
             ),
             const SizedBox(height: 12),
@@ -256,7 +266,7 @@ class _ErrorScreen extends StatelessWidget {
               context.l10n.invalidDataDescription,
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: isHC ? HCColors.textSecondary : Colors.grey,
+                color: scheme.onSurface.withOpacity(0.6),
                 fontSize: 14,
                 height: 1.6,
               ),
@@ -265,17 +275,15 @@ class _ErrorScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: isHC ? HCColors.surface : Colors.red.shade50,
+                color: scheme.errorContainer,
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(
-                  color: isHC ? HCColors.textMuted : Colors.red.shade200,
-                ),
+                border: Border.all(color: scheme.error.withOpacity(0.5)),
               ),
               child: Text(
                 message,
                 style: TextStyle(
                   fontSize: 12,
-                  color: isHC ? HCColors.textPrimary : Colors.red.shade800,
+                  color: scheme.onErrorContainer,
                 ),
               ),
             ),

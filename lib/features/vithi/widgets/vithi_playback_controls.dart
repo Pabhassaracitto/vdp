@@ -35,7 +35,7 @@ class VithiPlaybackControls extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
       decoration: BoxDecoration(
-        color: context.isHighContrast ? HCColors.surfaceVariant : VdpColors.surface,
+        color: context.isHighContrast ? HCColors.surfaceVariant : Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: accent.withOpacity(context.isHighContrast ? 0.65 : 0.2)),
       ),

@@ -192,7 +192,7 @@ class _SectionSurface extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: context.isHighContrast ? HCColors.surfaceVariant : VdpColors.surface,
+        color: context.isHighContrast ? HCColors.surfaceVariant : Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: accent.withOpacity(context.isHighContrast ? 0.6 : 0.16)),
       ),
@@ -213,7 +213,7 @@ class _VithiContextCard extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: context.isHighContrast ? HCColors.surfaceVariant : VdpColors.surface,
+        color: context.isHighContrast ? HCColors.surfaceVariant : Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: accent.withOpacity(context.isHighContrast ? 0.6 : 0.16)),
       ),

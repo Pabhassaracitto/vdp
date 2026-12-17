@@ -4,6 +4,7 @@
 // "Nghe lại ×N" cho học thuộc (H2), preset tốc độ (H3), vị trí mục/đoạn.
 
 import 'package:flutter/material.dart' hide RepeatMode; // use audio RepeatMode
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/localization/content_catalog.dart';
@@ -36,6 +37,10 @@ class FullPlayerSheet extends ConsumerWidget {
   }) {
     return showModalBottomSheet<void>(
       context: context,
+      // B3: sheet được cao tới ~85% màn hình (thay vì bị chặn nửa màn)
+      // và tự cuộn khi nội dung dài — nội dung cũ giờ vừa đủ, nhưng máy
+      // nhỏ/font to (textScale) sẽ tràn nếu không có giới hạn này.
+      isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) => FullPlayerSheet(color: color, moduleId: moduleId),
     );
@@ -89,9 +94,15 @@ class FullPlayerSheet extends ConsumerWidget {
         borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
       ),
       padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
-      child: SafeArea(
-        top: false,
-        child: Column(
+      // B3: chặn chiều cao ~85% màn hình + cuộn khi tràn (máy nhỏ,
+      // textScale lớn) — trước đây Column.fixed có thể overflow.
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * 0.85,
+      ),
+      child: SingleChildScrollView(
+        child: SafeArea(
+          top: false,
+          child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             // ── Kéo thả + tiêu đề ─────────────────────────────────────────
@@ -182,7 +193,9 @@ class FullPlayerSheet extends ConsumerWidget {
                     iconSize: 40,
                     style: IconButton.styleFrom(
                       backgroundColor: color,
-                      foregroundColor: Colors.white,
+                      // B1: fg theo onPrimary — trắng chỉ đúng khi primary
+                      // là nâu đậm (theme sáng); dark/HC cần màu tối.
+                      foregroundColor: theme.colorScheme.onPrimary,
                       padding: const EdgeInsets.all(14),
                     ),
                     icon: Icon(
@@ -326,7 +339,11 @@ class FullPlayerSheet extends ConsumerWidget {
                     label: Text(formatSpeed(preset)),
                     selected: (state.speed - preset).abs() < 0.001,
                     selectedColor: color.withOpacity(0.2),
-                    onSelected: (_) => notifier.setSpeed(preset),
+                    onSelected: (_) {
+                      // B2: rung khi chọn tốc độ.
+                      HapticFeedback.selectionImpact().ignore();
+                      notifier.setSpeed(preset);
+                    },
                   ),
               ],
             ),
@@ -345,6 +362,7 @@ class FullPlayerSheet extends ConsumerWidget {
               ),
             ),
           ],
+          ),
         ),
       ),
     );

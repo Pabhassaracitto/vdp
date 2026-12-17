@@ -26,7 +26,7 @@ class VithiHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final accent = context.isHighContrast ? HCColors.primary : VdpColors.secondary;
-    final surface = context.isHighContrast ? HCColors.surfaceVariant : VdpColors.surface;
+    final surface = context.isHighContrast ? HCColors.surfaceVariant : Theme.of(context).colorScheme.surface;
 
     return Semantics(
       container: true,

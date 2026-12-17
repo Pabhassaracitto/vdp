@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../core/theme/vdp_theme.dart';
 import '../../l10n/l10n.dart';
 import '../home/home_screen.dart';
 
@@ -58,8 +57,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     final slides = _localizedSlides(context);
+    // B1: nền theo theme (sáng/tối) — không hardcode kem.
     return Scaffold(
-      backgroundColor: VdpColors.background,
       body: Stack(
         children: [
           // Page view

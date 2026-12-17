@@ -48,7 +48,9 @@ class StudyScreen extends ConsumerWidget {
                 '$bookmarkCount',
                 style: TextStyle(fontSize: 12),
               ),
-              backgroundColor: VdpColors.secondary,
+              // B4 (WCAG AA): trắng trên #B8860B chỉ ~3:1 — đổi sang nâu
+              // brand #4A2800 (11:1 với chữ trắng) đúng chuẩn AA.
+              backgroundColor: VdpColors.primary,
               child: IconButton(
                 icon: const Icon(Icons.bookmark_rounded),
                 tooltip: context.l10n.bookmarksAndNotes,

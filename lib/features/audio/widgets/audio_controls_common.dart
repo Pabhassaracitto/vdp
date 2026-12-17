@@ -4,6 +4,7 @@
 // nhãn lặp, định dạng hiển thị (plan §5–§6).
 
 import 'package:flutter/material.dart' hide RepeatMode; // use audio RepeatMode
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../l10n/l10n.dart';
@@ -123,7 +124,11 @@ class PlayModeSelector extends ConsumerWidget {
                 ),
                 selected: option == mode,
                 selectedColor: color.withOpacity(0.2),
-                onSelected: (_) => notifier.setPlayMode(option),
+                onSelected: (_) {
+                  // B2: rung khi đổi chế độ nghe.
+                  HapticFeedback.selectionImpact().ignore();
+                  notifier.setPlayMode(option);
+                },
               ),
           ],
         ),

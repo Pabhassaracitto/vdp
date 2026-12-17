@@ -54,6 +54,12 @@ class VdpApp extends ConsumerWidget {
     final baseTheme = settings.highContrastMode
         ? VdpTheme.highContrastTheme
         : VdpTheme.lightTheme;
+    // B1: High Contrast là accessibility mode — bật là khóa theme HC (sáng,
+    // đen/vàng) bất kể hệ thống. Tắt thì theo HỆ THỐNG: darkTheme tách
+    // riêng (không phải HC), tự đổi sáng/tối theo cài đặt máy.
+    final themeMode = settings.highContrastMode
+        ? ThemeMode.light
+        : ThemeMode.system;
 
     return MaterialApp(
       // V1.9.2 §1: thanh nghe nổi toàn app điều hướng qua khoá này (nó sống
@@ -74,6 +80,12 @@ class VdpApp extends ConsumerWidget {
         effectiveLocale,
         contentLocale: localeSettings.contentLocale,
       ),
+      darkTheme: VdpTheme.localizedTheme(
+        VdpTheme.darkTheme,
+        effectiveLocale,
+        contentLocale: localeSettings.contentLocale,
+      ),
+      themeMode: themeMode,
       builder: (context, child) {
         return ContentCatalogScope(
           catalog: contentCatalog,
@@ -169,8 +181,8 @@ class _SplashScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // B1: nền lấy từ theme (sáng/tối/HC tự đúng) — không hardcode kem.
     return Scaffold(
-      backgroundColor: VdpColors.background,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -185,38 +197,46 @@ class _SplashScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
+            // B1: màu splash theo colorScheme — sáng/tối/HC tự đúng thay vì
+            // hardcode tông kem (chữ nâu trên nền tối sẽ chìm).
             Text(
               context.l10n.appName,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 28,
                 fontWeight: FontWeight.w900,
-                color: VdpColors.primary,
+                color: Theme.of(context).colorScheme.primary,
               ),
             ),
             const SizedBox(height: 6),
             Text(
               context.l10n.appTagline,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 14,
                 fontStyle: FontStyle.italic,
-                color: VdpColors.primaryLight,
+                color: Theme.of(context)
+                    .colorScheme
+                    .onSurface
+                    .withOpacity(0.75),
               ),
             ),
             const SizedBox(height: 48),
-            const SizedBox(
+            SizedBox(
               width: 32,
               height: 32,
               child: CircularProgressIndicator(
                 strokeWidth: 2.5,
-                color: VdpColors.secondary,
+                color: Theme.of(context).colorScheme.secondary,
               ),
             ),
             const SizedBox(height: 16),
             Text(
               context.l10n.initializing,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
-                color: VdpColors.primaryLight,
+                color: Theme.of(context)
+                    .colorScheme
+                    .onSurface
+                    .withOpacity(0.75),
               ),
             ),
           ],

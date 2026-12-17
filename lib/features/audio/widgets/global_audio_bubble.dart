@@ -39,6 +39,7 @@
 // về provider như cũ (route đẩy có thể không có NavigationBar).
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/navigation/app_navigator.dart';
@@ -236,8 +237,17 @@ class _GlobalAudioBubbleState extends ConsumerState<GlobalAudioBubble> {
                     // bubble nằm ngoài Navigator nên không có Overlay cho nó;
                     // Semantics phía trên đã đủ cho accessibility.
                     child: IconButton.filled(
-                      onPressed: notifier.togglePlayPause,
-                      style: IconButton.styleFrom(backgroundColor: color, foregroundColor: Colors.white),
+                      // B2: rung khi play/pause; B1: fg = onPrimary — trên
+                      // dark (primary nâu-sáng) màu trắng sẽ không đủ tương
+                      // phản, HC (primary vàng) cũng vậy.
+                      onPressed: () {
+                        HapticFeedback.selectionImpact().ignore();
+                        notifier.togglePlayPause();
+                      },
+                      style: IconButton.styleFrom(
+                        backgroundColor: color,
+                        foregroundColor: theme.colorScheme.onPrimary,
+                      ),
                       // P0-C: vùng bấm tối thiểu 44×44 (HIG) — mặc định
                       // IconButton chỉ ~40, visualDensity compact còn nhỏ hơn.
                       constraints:
@@ -284,7 +294,11 @@ class _GlobalAudioBubbleState extends ConsumerState<GlobalAudioBubble> {
                         ? context.l10n.audioBubbleCollapse
                         : context.l10n.audioBubbleExpand,
                     child: IconButton(
-                      onPressed: () => setState(() => _expanded = !_expanded),
+                      onPressed: () {
+                        // B2: rung khi mở/đóng cấp 2.
+                        HapticFeedback.selectionImpact().ignore();
+                        setState(() => _expanded = !_expanded);
+                      },
                       // P0-C: vùng bấm ≥44 (HIG).
                       constraints:
                           const BoxConstraints(minWidth: 44, minHeight: 44),
@@ -475,7 +489,11 @@ class _ExpandedControls extends StatelessWidget {
                         ),
                         selected: (speed - preset).abs() < 0.001,
                         selectedColor: color.withOpacity(0.2),
-                        onSelected: (_) => onSpeed(preset),
+                        onSelected: (_) {
+                          // B2: rung khi chọn tốc độ.
+                          HapticFeedback.selectionImpact().ignore();
+                          onSpeed(preset);
+                        },
                       ),
                   ],
                 ),
@@ -549,24 +567,26 @@ class _RestoreHandle extends StatelessWidget {
             label: context.l10n.audioFloatingRestore,
             // VDP | Issue Web: không Tooltip (cùng một lý do với thanh đầy đủ —
             // không có Overlay ancestor ngoài Navigator).
-            child: Material(
-              key: kGlobalAudioBubbleRestoreKey,
-              color: color,
-              shape: const CircleBorder(),
-              elevation: 8,
-              child: InkWell(
-                customBorder: const CircleBorder(),
-                onTap: onTap,
-                child: Padding(
-                  padding: const EdgeInsets.all(14),
-                  child: Icon(
-                    isPlaying ? Icons.graphic_eq_rounded : Icons.headphones_rounded,
-                    color: Colors.white,
-                    size: 22,
+              child: Material(
+                key: kGlobalAudioBubbleRestoreKey,
+                color: color,
+                shape: const CircleBorder(),
+                elevation: 8,
+                child: InkWell(
+                  customBorder: const CircleBorder(),
+                  onTap: onTap,
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Icon(
+                      isPlaying ? Icons.graphic_eq_rounded : Icons.headphones_rounded,
+                      // B1: fg theo onPrimary (trắng = primary nâu ở theme
+                      // sáng; tương phản đủ ở dark/HC).
+                      color: Theme.of(context).colorScheme.onPrimary,
+                      size: 22,
+                    ),
                   ),
                 ),
               ),
-            ),
           ),
         ),
       ),

@@ -59,7 +59,7 @@ class VithiDetailPanel extends ConsumerWidget {
           key: ValueKey(moment.key),
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: context.isHighContrast ? HCColors.surfaceVariant : VdpColors.surface,
+            color: context.isHighContrast ? HCColors.surfaceVariant : Theme.of(context).colorScheme.surface,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: roleColor.withOpacity(context.isHighContrast ? 0.8 : 0.4),

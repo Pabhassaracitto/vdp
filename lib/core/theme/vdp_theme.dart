@@ -52,6 +52,22 @@ class VdpColors {
   static const Color error = Color(0xFFCC0000);
   static const Color warning = Color(0xFFE65100);
 
+  // === DARK MODE (B1 — theo hệ thống, TÁCH khỏi High Contrast) ===
+  // Nâu ấm chứ không phải đen thuần: đọc dễ hơn, và KHÔNG trùng với
+  // hcBackground (#000000) — extension isHighContrast dựa vào việc nền
+  // scaffold bằng đúng hcBackground nên hai chế độ không thể lẫn nhau.
+  static const Color darkBackground = Color(0xFF191410);
+  static const Color darkSurface = Color(0xFF241D18);
+  static const Color darkSurfaceElevated = Color(0xFF2E2620);
+  static const Color darkOnSurface = Color(0xFFF3EDE7);
+  static const Color darkTextMuted = Color(0xFFC4A98F);
+
+  /// Nâu brand (#4A2800) quá tối trên nền tối — bật lên tông sáng để
+  /// icon/nhấn đúng chuẩn đọc (≥4.5:1); đi kèm darkOnPrimary.
+  static const Color darkPrimary = Color(0xFFE0B58A);
+  static const Color darkOnPrimary = Color(0xFF2A1608);
+  static const Color darkSecondary = Color(0xFFD9A441);
+
   // === HIGH CONTRAST MODE ===
   static const Color hcBackground = Color(0xFF000000);
   static const Color hcSurface = Color(0xFF121212);
@@ -330,6 +346,79 @@ class VdpTheme {
     ),
   );
 
+  // B1 — Dark theme THEO HỆ THỐNG, độc lập với High Contrast (HC là
+  // accessibility mode dùng được trong cả sáng lẫn tối; dark chỉ là tông
+  // màu). Kích thước/bold textTheme GIỐNG hệt lightTheme — chỉ đổi màu.
+  static ThemeData darkTheme = ThemeData(
+    useMaterial3: true,
+    colorScheme: const ColorScheme.dark(
+      primary: VdpColors.darkPrimary,
+      onPrimary: VdpColors.darkOnPrimary,
+      secondary: VdpColors.darkSecondary,
+      surface: VdpColors.darkSurface,
+      onSurface: VdpColors.darkOnSurface,
+      error: Color(0xFFFF6B6B),
+      onError: Colors.black,
+      outline: Color(0xFF6B5D52),
+    ),
+    scaffoldBackgroundColor: VdpColors.darkBackground,
+    fontFamily: 'Sarabun',
+    textTheme: const TextTheme(
+      displayLarge: TextStyle(
+          fontSize: 32,
+          fontWeight: FontWeight.w700,
+          color: VdpColors.darkOnSurface,
+          height: 1.3),
+      displayMedium: TextStyle(
+          fontSize: 26,
+          fontWeight: FontWeight.w700,
+          color: VdpColors.darkOnSurface),
+      headlineLarge: TextStyle(
+          fontSize: 22,
+          fontWeight: FontWeight.w700,
+          color: VdpColors.darkOnSurface),
+      headlineMedium: TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
+          color: VdpColors.darkOnSurface),
+      titleLarge: TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w700,
+          color: VdpColors.darkOnSurface),
+      titleMedium: TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
+          color: VdpColors.darkOnSurface),
+      bodyLarge: TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w400,
+          color: VdpColors.darkOnSurface,
+          height: 1.6),
+      bodyMedium: TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w400,
+          color: VdpColors.darkOnSurface,
+          height: 1.6),
+      bodySmall: TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w300,
+          color: VdpColors.darkTextMuted),
+      labelLarge: TextStyle(
+          fontSize: 14, fontWeight: FontWeight.w600, letterSpacing: 0.5),
+    ),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: VdpColors.darkSurface,
+      foregroundColor: VdpColors.darkOnSurface,
+      elevation: 0,
+      centerTitle: true,
+    ),
+    cardTheme: CardThemeData(
+      color: VdpColors.darkSurface,
+      elevation: 2,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+    ),
+  );
+
   static ThemeData highContrastTheme = ThemeData(
     useMaterial3: true,
     colorScheme: const ColorScheme.dark(
@@ -340,6 +429,10 @@ class VdpTheme {
       onPrimary: Colors.black,
       onSecondary: Colors.black,
       onSurface: HCColors.textPrimary,
+      // B1: icon chưa chọn của NavigationBar (onSurfaceVariant) — trước đây
+      // app bọc bằng HCColors.textMuted thủ công; nay để colorScheme nói
+      // tiếng, giữ đúng giá trị cũ.
+      onSurfaceVariant: HCColors.textMuted,
       onError: Colors.black,
       outline: HCColors.border,
     ),

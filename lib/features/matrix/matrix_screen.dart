@@ -120,7 +120,10 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
   // High contrast/dark mode is app-wide and owned by settingsProvider.
   // Matrix widgets derive it from the active theme instead of maintaining a
   // second, screen-local mode that can get out of sync with Settings.
-  bool get _isHC => Theme.of(context).brightness == Brightness.dark;
+  // B1: nhận diện HC bằng extension isHighContrast (nền scaffold ==
+  // hcBackground) — KHÔNG còn đoán qua brightness, vì dark mode thường
+  // giờ có brightness.dark nhưng KHÔNG phải HC.
+  bool get _isHC => context.isHighContrast;
   bool _forceLandscape = false;
   bool _searchExpanded = false;
   final TextEditingController _searchController = TextEditingController();
@@ -1255,7 +1258,8 @@ class _MatrixFilterBar extends ConsumerWidget {
     final isMatrixSession = audio.hasSession &&
         (audio.sourceKind == AudioSourceKind.matrixCitta ||
             audio.sourceKind == AudioSourceKind.matrixCetasika);
-    final isHC = Theme.of(context).brightness == Brightness.dark;
+    // B1: nhận diện HC đúng bản chất (không phải brightness).
+    final isHC = context.isHighContrast;
 
     Widget chip(BhumiGroup? bhumi, String label, String symbol) {
       final sel = filter == bhumi;
