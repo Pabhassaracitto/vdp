@@ -25,6 +25,18 @@
 //      tab home đang hiển thị (homeTabsVisibleProvider), neo đáy như cũ trên
 //      các route đẩy lên — xem `features/home/home_tab_index.dart`;
 //   2. KHÔNG dùng Tooltip ở đây — accessibility vẫn đầy đủ qua Semantics.
+//
+// VDP | Issue đa nền tảng (mobile/Android): provider ở trên được đồng bộ
+// qua RouteAware + ghi TRÌ HOÃN ra microtask — trên desktop-web mọi thứ
+// đúng, nhưng trên mobile có thể bị "kẹt false" (giá trị capture giữa pop
+// animation, bàn phím/orientation đổi MediaQuery làm didChangeDependencies
+// ghi đè, sự kiện route bị lỡ…) → thanh tụt xuống đáy và CHE NavigationBar
+// 5 tab. Vì vậy bubble có THÊM lớp bảo vệ cấp navigator: nếu root
+// navigator chỉ còn ĐÚNG MỘT route hiện diện thì route đáy (HomeScreen)
+// chắc chắn đang ở trên cùng — truy cập trực tiếp
+// `rootNavigatorKey.currentState.canPop()`, luôn đúng TỨC THỜI, không phụ
+// thuộc bất kỳ sự kiện/microtask nào. Khi có route đẩy lên thì fallback
+// về provider như cũ (route đẩy có thể không có NavigationBar).
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -156,8 +168,20 @@ class _GlobalAudioBubbleState extends ConsumerState<GlobalAudioBubble> {
     // các route đẩy lên (module detail…) không có thanh tab — neo đáy như cũ,
     // vẫn "nổi trên inset hệ thống" nhờ SafeArea. 80 là chiều cao mặc định
     // của NavigationBar (M3) khi theme không ghi đè.
+    //
+    // VDP | Issue đa nền tảng: NÂNG khi provider nói home đang hiển thị
+    // HOẶC khi navigator chứng minh điều đó trực tiếp (chỉ còn 1 route =
+    // home đang ở trên cùng). Lớp thứ hai tự chữa được trường hợp provider
+    // kẹt false trên mobile — khi đó thanh vẫn nhường NavigationBar thay vì
+    // che vùng bấm của các tab.
     final navBarHeight = theme.navigationBarTheme.height ?? 80.0;
-    final tabsVisible = ref.watch(homeTabsVisibleProvider);
+    // watch UNCONDITIONAL trước — nếu để ref.watch nằm sau `||` thì short-
+    // circuit sẽ bỏ qua nó khi homeRouteIsTop = true → mất subscription →
+    // bubble không rebuild khi provider đổi (route đẩy lên bị trễ layout).
+    final providerTabsVisible = ref.watch(homeTabsVisibleProvider);
+    final nav = rootNavigatorKey.currentState;
+    final homeRouteIsTop = nav != null && !nav.canPop();
+    final tabsVisible = homeRouteIsTop || providerTabsVisible;
     final bottomGap =
         kAudioBubbleBottomMargin + (tabsVisible ? navBarHeight : 0.0);
 

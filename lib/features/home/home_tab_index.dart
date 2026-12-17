@@ -27,6 +27,12 @@ final homeTabIndexProvider = StateProvider<int>((ref) => kHomeTabMatrix);
 /// Thanh nghe nổi toàn app (`GlobalAudioBubble`) watch provider này để nâng
 /// đáy lên `navBarHeight + margin` khi true — không bao giờ đè vùng bấm của
 /// các tab (bug desktop-web: bubble ở sát đáy che mất NavigationBar 80px).
+///
+/// VDP | Issue đa nền tảng: giá trị này có thể trễ/kẹt trên mobile (ghi
+/// trì hoãn ra microtask giữa các sự kiện route), nên ngoài provider, bubble
+/// còn có lớp bảo vệ trực tiếp từ `rootNavigatorKey.currentState.canPop()`
+/// (chỉ còn 1 route = home đang ở trên cùng) — xem global_audio_bubble.dart;
+/// và HomeScreen tự re-sync mỗi lần build để tự chữa provider.
 final homeTabsVisibleProvider = StateProvider<bool>((ref) => false);
 
 /// VDP | Issue Web — mixin cho `ConsumerState` của màn hình các tab gốc

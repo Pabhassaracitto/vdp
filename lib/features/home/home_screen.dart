@@ -53,6 +53,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
 
   @override
   Widget build(BuildContext context) {
+    // VDP | Issue đa nền tảng: tự đồng bộ MỖI LẦN HomeScreen build — đọc
+    // LẠI route.isCurrent tại đây để tự chữa homeTabsVisibleProvider nếu
+    // giá trị ghi trì hoãn (microtask) trước đó bị cũ/kẹt. Provider đổi →
+    // thanh nghe nổi toàn app rebuild theo đúng trạng thái thật.
+    syncHomeTabsVisibility();
+
     final tabs = [
       _TabItem(
         icon: Icons.grid_view,
