@@ -1058,10 +1058,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get phaseFoundation => 'Phase 1 — Foundation';
 
   @override
-  String get phaseCausality => 'Phase 2 — Causality';
+  String get phaseCausality => 'পর্যায় ২ — রূপ, ধ্যান ও লৌকিকতার বাইরে';
 
   @override
-  String get phaseMastery => 'Phase 3 — Mastery';
+  String get phaseMastery => 'পর্যায় ৩ — কর্ম ও চিত্তপথ';
 
   @override
   String get contentFallbackNotice =>

@@ -1397,11 +1397,11 @@
   "@phaseFoundation": {
     "description": "phaseFoundation"
   },
-  "phaseCausality": "Phase 2 — Causality",
+  "phaseCausality": "পর্যায় ২ — রূপ, ধ্যান ও লৌকিকতার বাইরে",
   "@phaseCausality": {
     "description": "phaseCausality"
   },
-  "phaseMastery": "Phase 3 — Mastery",
+  "phaseMastery": "পর্যায় ৩ — কর্ম ও চিত্তপথ",
   "@phaseMastery": {
     "description": "phaseMastery"
   },

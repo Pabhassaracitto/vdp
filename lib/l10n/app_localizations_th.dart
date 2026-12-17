@@ -1051,10 +1051,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get phaseFoundation => 'ระยะที่ 1 — รากฐาน';
 
   @override
-  String get phaseCausality => 'ระยะที่ 2 — เหตุปัจจัย';
+  String get phaseCausality => 'ระยะที่ 2 — รูป สมาธิ และโลกุตรธรรม';
 
   @override
-  String get phaseMastery => 'ระยะที่ 3 — ความเชี่ยวชาญ';
+  String get phaseMastery => 'ระยะที่ 3 — กรรมและวิถีจิต';
 
   @override
   String get contentFallbackNotice =>

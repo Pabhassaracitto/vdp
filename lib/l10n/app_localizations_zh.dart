@@ -1025,10 +1025,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get phaseFoundation => '第一阶段 — 基础';
 
   @override
-  String get phaseCausality => '第二阶段 — 因果';
+  String get phaseCausality => '第二阶段 — 色法、禅定与超世间';
 
   @override
-  String get phaseMastery => '第三阶段 — 通达';
+  String get phaseMastery => '第三阶段 — 因果与心路';
 
   @override
   String get contentFallbackNotice => '此项目尚未翻译，当前显示英文学习内容。';
@@ -2204,10 +2204,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get phaseFoundation => '第一階段 — 基礎';
 
   @override
-  String get phaseCausality => '第二階段 — 因果';
+  String get phaseCausality => '第二階段 — 色法、禪定與超世間';
 
   @override
-  String get phaseMastery => '第三階段 — 通達';
+  String get phaseMastery => '第三階段 — 因果與心路';
 
   @override
   String get contentFallbackNotice => '此項目尚未翻譯，目前顯示英文學習內容。';

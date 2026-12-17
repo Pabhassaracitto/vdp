@@ -1397,11 +1397,11 @@
   "@phaseFoundation": {
     "description": "phaseFoundation"
   },
-  "phaseCausality": "အဆင့် ၂ — အကြောင်းအကျိုး",
+  "phaseCausality": "အဆင့် ၂ — ရူပ၊ အာနာပါနနှင့် လောကုတ္တရ",
   "@phaseCausality": {
     "description": "phaseCausality"
   },
-  "phaseMastery": "အဆင့် ၃ — ကျွမ်းကျင်မှု",
+  "phaseMastery": "အဆင့် ၃ — ကံနှင့် စိတ်လမ်းကြောင်း",
   "@phaseMastery": {
     "description": "phaseMastery"
   },

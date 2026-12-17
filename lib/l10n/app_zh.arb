@@ -1397,11 +1397,11 @@
   "@phaseFoundation": {
     "description": "phaseFoundation"
   },
-  "phaseCausality": "第二阶段 — 因果",
+  "phaseCausality": "第二阶段 — 色法、禅定与超世间",
   "@phaseCausality": {
     "description": "phaseCausality"
   },
-  "phaseMastery": "第三阶段 — 通达",
+  "phaseMastery": "第三阶段 — 因果与心路",
   "@phaseMastery": {
     "description": "phaseMastery"
   },

@@ -1058,10 +1058,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get phaseFoundation => 'Phase 1 — Foundation';
 
   @override
-  String get phaseCausality => 'Phase 2 — Causality';
+  String get phaseCausality => 'Фаза 2 — Форма, медитация и сверхмирское';
 
   @override
-  String get phaseMastery => 'Phase 3 — Mastery';
+  String get phaseMastery => 'Фаза 3 — Причины и умственный процесс';
 
   @override
   String get contentFallbackNotice =>

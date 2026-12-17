@@ -1059,10 +1059,10 @@ class AppLocalizationsTe extends AppLocalizations {
   String get phaseFoundation => 'Phase 1 — Foundation';
 
   @override
-  String get phaseCausality => 'Phase 2 — Causality';
+  String get phaseCausality => 'దశ 2 — రూపం, ధ్యానం & లౌకికేతరం';
 
   @override
-  String get phaseMastery => 'Phase 3 — Mastery';
+  String get phaseMastery => 'దశ 3 — కర్మ & మనస్సు మార్గం';
 
   @override
   String get contentFallbackNotice =>

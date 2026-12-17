@@ -1397,11 +1397,11 @@
   "@phaseFoundation": {
     "description": "phaseFoundation"
   },
-  "phaseCausality": "चरण 2 — कार्य-कारण",
+  "phaseCausality": "चरण 2 — रूप, ध्यान और लोकुत्तर",
   "@phaseCausality": {
     "description": "phaseCausality"
   },
-  "phaseMastery": "चरण 3 — दक्षता",
+  "phaseMastery": "चरण 3 — कारण-फल और चित्तवीथि",
   "@phaseMastery": {
     "description": "phaseMastery"
   },

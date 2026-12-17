@@ -1060,10 +1060,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String get phaseFoundation => 'အဆင့် ၁ — အခြေခံ';
 
   @override
-  String get phaseCausality => 'အဆင့် ၂ — အကြောင်းအကျိုး';
+  String get phaseCausality => 'အဆင့် ၂ — ရူပ၊ အာနာပါနနှင့် လောကုတ္တရ';
 
   @override
-  String get phaseMastery => 'အဆင့် ၃ — ကျွမ်းကျင်မှု';
+  String get phaseMastery => 'အဆင့် ၃ — ကံနှင့် စိတ်လမ်းကြောင်း';
 
   @override
   String get contentFallbackNotice =>

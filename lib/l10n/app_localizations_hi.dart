@@ -1058,10 +1058,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get phaseFoundation => 'चरण 1 — आधार';
 
   @override
-  String get phaseCausality => 'चरण 2 — कार्य-कारण';
+  String get phaseCausality => 'चरण 2 — रूप, ध्यान और लोकुत्तर';
 
   @override
-  String get phaseMastery => 'चरण 3 — दक्षता';
+  String get phaseMastery => 'चरण 3 — कारण-फल और चित्तवीथि';
 
   @override
   String get contentFallbackNotice =>

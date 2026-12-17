@@ -1397,11 +1397,11 @@
   "@phaseFoundation": {
     "description": "phaseFoundation"
   },
-  "phaseCausality": "Phase 2 — Causality",
+  "phaseCausality": "Үе шат 2 — Хэлбэр, бясалгал ба тэнгэрлэг",
   "@phaseCausality": {
     "description": "phaseCausality"
   },
-  "phaseMastery": "Phase 3 — Mastery",
+  "phaseMastery": "Үе шат 3 — Шалтгаан ба сэтгэлийн зам",
   "@phaseMastery": {
     "description": "phaseMastery"
   },

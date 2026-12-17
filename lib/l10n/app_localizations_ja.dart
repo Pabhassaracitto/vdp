@@ -1047,10 +1047,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get phaseFoundation => 'Phase 1 — Foundation';
 
   @override
-  String get phaseCausality => 'Phase 2 — Causality';
+  String get phaseCausality => 'フェーズ2 — 色法・禅定・超世間';
 
   @override
-  String get phaseMastery => 'Phase 3 — Mastery';
+  String get phaseMastery => 'フェーズ3 — 業と心路';
 
   @override
   String get contentFallbackNotice => 'この項目はまだ翻訳されていないため、英語の学習内容を表示しています。';

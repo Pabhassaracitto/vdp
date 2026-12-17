@@ -1397,11 +1397,11 @@
   "@phaseFoundation": {
     "description": "phaseFoundation"
   },
-  "phaseCausality": "Phase 2 — Causality",
+  "phaseCausality": "நிலை 2 — ரூபம், தியானம் மற்றும் லௌகிகம்",
   "@phaseCausality": {
     "description": "phaseCausality"
   },
-  "phaseMastery": "Phase 3 — Mastery",
+  "phaseMastery": "நிலை 3 — கர்மம் மற்றும் மனப்பாதை",
   "@phaseMastery": {
     "description": "phaseMastery"
   },
