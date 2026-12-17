@@ -1060,10 +1060,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get phaseFoundation => 'Phase 1 — Foundation';
 
   @override
-  String get phaseCausality => 'Phase 2 — Causality';
+  String get phaseCausality => 'Fase 2 — Forma, meditación y supramundano';
 
   @override
-  String get phaseMastery => 'Phase 3 — Mastery';
+  String get phaseMastery => 'Fase 3 — Causalidad y proceso mental';
 
   @override
   String get contentFallbackNotice =>

@@ -1056,10 +1056,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get phaseFoundation => 'Phase 1 — Foundation';
 
   @override
-  String get phaseCausality => 'Phase 2 — Causality';
+  String get phaseCausality => '단계 2 — 색법, 선정과 초세간';
 
   @override
-  String get phaseMastery => 'Phase 3 — Mastery';
+  String get phaseMastery => '단계 3 — 업과 심로';
 
   @override
   String get contentFallbackNotice =>

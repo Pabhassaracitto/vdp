@@ -1397,11 +1397,11 @@
   "@phaseFoundation": {
     "description": "phaseFoundation"
   },
-  "phaseCausality": "Phase 2 — Causality",
+  "phaseCausality": "フェーズ2 — 色法・禅定・超世間",
   "@phaseCausality": {
     "description": "phaseCausality"
   },
-  "phaseMastery": "Phase 3 — Mastery",
+  "phaseMastery": "フェーズ3 — 業と心路",
   "@phaseMastery": {
     "description": "phaseMastery"
   },

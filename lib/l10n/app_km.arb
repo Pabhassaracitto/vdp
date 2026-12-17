@@ -1397,11 +1397,11 @@
   "@phaseFoundation": {
     "description": "phaseFoundation"
   },
-  "phaseCausality": "Phase 2 — Causality",
+  "phaseCausality": "ជំហានទី ២ — រូប សមាធិ និងអពេជ្រិញ្ញ",
   "@phaseCausality": {
     "description": "phaseCausality"
   },
-  "phaseMastery": "Phase 3 — Mastery",
+  "phaseMastery": "ជំហានទី ៣ — កម្ម និងផ្លូវចិត្ត",
   "@phaseMastery": {
     "description": "phaseMastery"
   },

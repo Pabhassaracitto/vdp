@@ -1059,10 +1059,10 @@ class AppLocalizationsMn extends AppLocalizations {
   String get phaseFoundation => 'Phase 1 — Foundation';
 
   @override
-  String get phaseCausality => 'Phase 2 — Causality';
+  String get phaseCausality => 'Үе шат 2 — Хэлбэр, бясалгал ба тэнгэрлэг';
 
   @override
-  String get phaseMastery => 'Phase 3 — Mastery';
+  String get phaseMastery => 'Үе шат 3 — Шалтгаан ба сэтгэлийн зам';
 
   @override
   String get contentFallbackNotice =>

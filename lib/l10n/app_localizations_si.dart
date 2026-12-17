@@ -1052,10 +1052,10 @@ class AppLocalizationsSi extends AppLocalizations {
   String get phaseFoundation => 'අදියර 1 — පදනම';
 
   @override
-  String get phaseCausality => 'අදියර 2 — හේතුඵල';
+  String get phaseCausality => 'අදියර 2 — රූප, ධ්‍යානය සහ ලෝකෝත්තර';
 
   @override
-  String get phaseMastery => 'අදියර 3 — ප්‍රවීණත්වය';
+  String get phaseMastery => 'අදියර 3 — කර්මය සහ චිත්තවීථි';
 
   @override
   String get contentFallbackNotice =>

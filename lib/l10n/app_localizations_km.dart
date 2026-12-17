@@ -1058,10 +1058,10 @@ class AppLocalizationsKm extends AppLocalizations {
   String get phaseFoundation => 'Phase 1 — Foundation';
 
   @override
-  String get phaseCausality => 'Phase 2 — Causality';
+  String get phaseCausality => 'ជំហានទី ២ — រូប សមាធិ និងអពេជ្រិញ្ញ';
 
   @override
-  String get phaseMastery => 'Phase 3 — Mastery';
+  String get phaseMastery => 'ជំហានទី ៣ — កម្ម និងផ្លូវចិត្ត';
 
   @override
   String get contentFallbackNotice =>

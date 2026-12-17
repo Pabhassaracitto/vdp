@@ -1061,10 +1061,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get phaseFoundation => 'Phase 1 — Foundation';
 
   @override
-  String get phaseCausality => 'Phase 2 — Causality';
+  String get phaseCausality => 'Phase 2 — Forme, méditation et supramondain';
 
   @override
-  String get phaseMastery => 'Phase 3 — Mastery';
+  String get phaseMastery => 'Phase 3 — Causalité et processus mental';
 
   @override
   String get contentFallbackNotice =>

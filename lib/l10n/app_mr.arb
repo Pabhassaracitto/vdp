@@ -1397,11 +1397,11 @@
   "@phaseFoundation": {
     "description": "phaseFoundation"
   },
-  "phaseCausality": "Phase 2 — Causality",
+  "phaseCausality": "टप्पा 2 — रूप, ध्यान आणि लोकोत्तर",
   "@phaseCausality": {
     "description": "phaseCausality"
   },
-  "phaseMastery": "Phase 3 — Mastery",
+  "phaseMastery": "टप्पा 3 — कर्म आणि चित्तवीथी",
   "@phaseMastery": {
     "description": "phaseMastery"
   },

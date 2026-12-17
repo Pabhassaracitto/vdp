@@ -1397,11 +1397,11 @@
   "@phaseFoundation": {
     "description": "phaseFoundation"
   },
-  "phaseCausality": "අදියර 2 — හේතුඵල",
+  "phaseCausality": "අදියර 2 — රූප, ධ්‍යානය සහ ලෝකෝත්තර",
   "@phaseCausality": {
     "description": "phaseCausality"
   },
-  "phaseMastery": "අදියර 3 — ප්‍රවීණත්වය",
+  "phaseMastery": "අදියර 3 — කර්මය සහ චිත්තවීථි",
   "@phaseMastery": {
     "description": "phaseMastery"
   },

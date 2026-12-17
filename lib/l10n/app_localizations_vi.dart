@@ -1055,10 +1055,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get phaseFoundation => 'Pha 1 — Nền tảng';
 
   @override
-  String get phaseCausality => 'Pha 2 — Nhân quả';
+  String get phaseCausality => 'Pha 2 — Sắc, Thiền & Siêu Thế';
 
   @override
-  String get phaseMastery => 'Pha 3 — Làm chủ';
+  String get phaseMastery => 'Pha 3 — Nhân Quả & Lộ Trình Tâm';
 
   @override
   String get contentFallbackNotice =>

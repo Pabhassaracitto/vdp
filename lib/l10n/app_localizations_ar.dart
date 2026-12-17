@@ -1056,10 +1056,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get phaseFoundation => 'Phase 1 — Foundation';
 
   @override
-  String get phaseCausality => 'Phase 2 — Causality';
+  String get phaseCausality => 'المرحلة 2 — الصورة والتنّزّل واللامادي';
 
   @override
-  String get phaseMastery => 'Phase 3 — Mastery';
+  String get phaseMastery => 'المرحلة 3 — الكارما وطريق العقل';
 
   @override
   String get contentFallbackNotice =>
