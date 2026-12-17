@@ -16,7 +16,7 @@ page in `reference/`. This document is the flattened audit trail.
 
 | PDF | Pages cited | Modules |
 | --- | --- | --- |
-| `VDP-LoTrinhTam.pdf` | 2, 10, 11, 12, 23, 26 | M10_LO_TRINH |
+| `VDP-LoTrinhTam.pdf` | 2, 10, 11, 12, 23, 25, 26 | M10_LO_TRINH |
 | `VDP-Nghiep.pdf` | 2, 3, 4 | M6_NGHIEP |
 | `VDP-NguoiVaCoi.pdf` | 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 16, 17, 20, 21, 22, 23, 24, 26, 28, 29, 30, 31, 32, 33, 35, 36, 37, 38, 39, 40, 42, 43 | M16_NGUOI_VA_COI |
 | `VDP-SacPhap.pdf` | 2, 3, 4, 5, 7, 16, 24, 25, 26 | M9_SAC_PHAP |
@@ -157,9 +157,9 @@ Tâm Thiện, Tâm Quả và Tâm Duy Tác Vô Sắc giới qua 4 xứ thiền: 
 
 | Section | Title | Sources |
 | --- | --- | --- |
-| `M7_S01` | Tâm Siêu thế là gì? | `VDP-Tam.pdf` p.51 — III. LOKUTTARA CITTĀNI – TÂM SIÊU THẾ, có 40 tâm; 2 nhóm |
-| `M7_S02` | Bốn Tâm Đạo và bốn Tâm Quả | `VDP-Tam.pdf` p.51 — Danh sách 4 Tâm Đạo và 4 Tâm Quả kèm tên Việt; `VDP-Tam.pdf` p.53 — 8 chi đạo đồng sanh — Bát Chánh Đạo |
-| `M7_S03` | Tâm Sơ Đạo (Sotāpattimagga) | `VDP-Tam.pdf` p.51 — Sơ Đạo: 8 chi đạo, sát trừ 3 phiền não, không còn rơi cảnh khổ; `VDP-Tam.pdf` p.52 — NHÂN SANH TÂM ĐẠO, có 4; chú ý cõi Vô sắc |
+| `M7_S01` | Tâm Siêu thế là gì? | `VDP-Tam.pdf` p.52 — III. LOKUTTARA CITTĀNI – TÂM SIÊU THẾ, có 40 tâm; 2 nhóm |
+| `M7_S02` | Bốn Tâm Đạo và bốn Tâm Quả | `VDP-Tam.pdf` p.52 — Danh sách 4 Tâm Đạo và 4 Tâm Quả kèm tên Việt; `VDP-Tam.pdf` p.53 — 8 chi đạo đồng sanh — Bát Chánh Đạo |
+| `M7_S03` | Tâm Sơ Đạo (Sotāpattimagga) | `VDP-Tam.pdf` p.52 — Sơ Đạo: 8 chi đạo, sát trừ 3 phiền não, không còn rơi cảnh khổ; `VDP-Tam.pdf` p.52 — NHÂN SANH TÂM ĐẠO, có 4; chú ý cõi Vô sắc |
 
 ### M15_TAM_SO_PHOI_HOP — Tâm Sở Phối Hợp (Cetasikasaṅgaha)
 
@@ -271,7 +271,7 @@ Lộ ngũ môn 17 sát-na, vai trò từng sát-na, lộ ý môn và tâm Na c�
 | `M10_S04` | Vai trò từng chặng | `VDP-LoTrinhTam.pdf` p.11 — GHI CHÚ: phận sự từng chặng; 29 tâm Đổng lực Dục giới |
 | `M10_S06` | Bảy sát-na Đổng lực và Nghiệp | `VDP-LoTrinhTam.pdf` p.11 — LỰC CỦA 7 SÁT NA ĐỔNG TỐC |
 | `M10_S07` | Tâm Na cảnh (Tadālambana) | `VDP-LoTrinhTam.pdf` p.12 — I.1.2/ TÂM NA CẢNH – TADĀLAMBANA CITTA |
-| `M10_S08` | Lộ Ý môn (Manodvāra-vīthi) | `VDP-LoTrinhTam.pdf` p.23 — Lộ ý môn: phân loại thông thường và đặc biệt; `VDP-LoTrinhTam.pdf` p.26 — Lộ ý môn thời bình nhật: 10 sát na, 3 chặng, 41 thứ tâm |
+| `M10_S08` | Lộ Ý môn (Manodvāra-vīthi) | `VDP-LoTrinhTam.pdf` p.23 — Lộ ý môn: phân loại thông thường và đặc biệt; `VDP-LoTrinhTam.pdf` p.25 — Lộ ý môn thời bình nhật: 10 sát na, 3 chặng, 41 thứ tâm |
 | `M10_S09` | Vīthimutta — chưa có nguồn trong tài liệu này | `VDP-LoTrinhTam.pdf` p.2 — Vīthimuttānaṁ… kamma-kammanimitta-gatinimitta-vasena tividhā |
 
 

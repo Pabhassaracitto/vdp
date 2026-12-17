@@ -328,7 +328,7 @@ M10_VI = {
             ],
             "sourceRefs": [
                 ref(LO, 23, "Lộ ý môn: phân loại thông thường và đặc biệt"),
-                ref(LO, 26, "Lộ ý môn thời bình nhật: 10 sát na, 3 chặng, 41 thứ tâm"),
+                ref(LO, 25, "Lộ ý môn thời bình nhật: 10 sát na, 3 chặng, 41 thứ tâm"),
             ],
         },
         {
