@@ -84,8 +84,30 @@ jobs:
           CLEAN_VERSION=$(printf '%s' "$RELEASE_VERSION" | sed 's#[/\\:]#-#g')
           SHORT_SHA=$(git rev-parse --short HEAD)
 
-          flutter build apk --release --target-platform android-arm64
-          test -f build/app/outputs/flutter-apk/app-release.apk
+          # Chẩn đoán: nếu build fail, đẩy tail log vào annotation + step
+          # summary để đọc được qua API (log thô bị chặn ngoài sandbox).
+          if ! flutter build apk --release --target-platform android-arm64 2>&1 | tee build_apk.log; then
+            {
+              echo '### flutter build apk FAILED — 150 dòng cuối'
+              echo '```text'
+              tail -n 150 build_apk.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            while IFS= read -r line; do
+              printf '::error::%s\n' "${line:0:280}"
+            done < <(tail -n 12 build_apk.log)
+            exit 1
+          fi
+          if [ ! -f build/app/outputs/flutter-apk/app-release.apk ]; then
+            {
+              echo '### app-release.apk không tìm thấy'
+              echo '```text'
+              find build/app/outputs -name '*.apk' -o -name '*.aab' | head -20
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo '::error::app-release.apk không tìm thấy — xem find output trong summary'
+            exit 1
+          fi
           mv build/app/outputs/flutter-apk/app-release.apk "build/app/outputs/flutter-apk/VDP-Android-ARM64-${CLEAN_VERSION}-${SHORT_SHA}.apk"
 
       - name: Upload Android artifact
