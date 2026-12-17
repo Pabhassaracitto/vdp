@@ -1215,4 +1215,10 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get studyTreeCollapseAll => 'అన్నీ కుదించు';
+
+  @override
+  String get reviewGradeForgot => 'గుర్తు లేదు';
+
+  @override
+  String get reviewGradeRemembered => 'గుర్తుంది';
 }

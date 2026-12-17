@@ -1215,4 +1215,10 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get studyTreeCollapseAll => 'အားလုံး ခေါက်သိမ်းရန်';
+
+  @override
+  String get reviewGradeForgot => 'မမှတ်မိသေးဘူး';
+
+  @override
+  String get reviewGradeRemembered => 'မှတ်မိပြီ';
 }

@@ -1212,4 +1212,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get studyTreeCollapseAll => 'सभी समेटें';
+
+  @override
+  String get reviewGradeForgot => 'अभी याद नहीं';
+
+  @override
+  String get reviewGradeRemembered => 'याद है';
 }

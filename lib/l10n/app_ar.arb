@@ -1596,5 +1596,13 @@
   "studyTreeCollapseAll": "طي الكل",
   "@studyTreeCollapseAll": {
     "description": "studyTreeCollapseAll"
+  },
+  "reviewGradeForgot": "لم أتذكر",
+  "@reviewGradeForgot": {
+    "description": "reviewGradeForgot"
+  },
+  "reviewGradeRemembered": "تذكرت",
+  "@reviewGradeRemembered": {
+    "description": "reviewGradeRemembered"
   }
 }

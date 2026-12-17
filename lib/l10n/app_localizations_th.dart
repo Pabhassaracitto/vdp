@@ -1205,4 +1205,10 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get studyTreeCollapseAll => 'ย่อทั้งหมด';
+
+  @override
+  String get reviewGradeForgot => 'ยังจำไม่ได้';
+
+  @override
+  String get reviewGradeRemembered => 'จำได้แล้ว';
 }

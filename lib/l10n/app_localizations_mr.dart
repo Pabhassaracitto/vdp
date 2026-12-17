@@ -1213,4 +1213,10 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get studyTreeCollapseAll => 'सर्व आकुंचित करा';
+
+  @override
+  String get reviewGradeForgot => 'आठवण नाही';
+
+  @override
+  String get reviewGradeRemembered => 'आठवण आहे';
 }

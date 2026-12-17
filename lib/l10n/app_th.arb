@@ -1596,5 +1596,13 @@
   "studyTreeCollapseAll": "ย่อทั้งหมด",
   "@studyTreeCollapseAll": {
     "description": "studyTreeCollapseAll"
+  },
+  "reviewGradeForgot": "ยังจำไม่ได้",
+  "@reviewGradeForgot": {
+    "description": "reviewGradeForgot"
+  },
+  "reviewGradeRemembered": "จำได้แล้ว",
+  "@reviewGradeRemembered": {
+    "description": "reviewGradeRemembered"
   }
 }

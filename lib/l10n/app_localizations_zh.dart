@@ -1175,6 +1175,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get studyTreeCollapseAll => '全部收起';
+
+  @override
+  String get reviewGradeForgot => '未记住';
+
+  @override
+  String get reviewGradeRemembered => '已记住';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -2348,4 +2354,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get studyTreeCollapseAll => '全部收合';
+
+  @override
+  String get reviewGradeForgot => '未記住';
+
+  @override
+  String get reviewGradeRemembered => '已記住';
 }

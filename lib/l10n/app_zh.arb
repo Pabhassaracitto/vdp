@@ -1596,5 +1596,13 @@
   "studyTreeCollapseAll": "全部收起",
   "@studyTreeCollapseAll": {
     "description": "studyTreeCollapseAll"
+  },
+  "reviewGradeForgot": "未记住",
+  "@reviewGradeForgot": {
+    "description": "reviewGradeForgot"
+  },
+  "reviewGradeRemembered": "已记住",
+  "@reviewGradeRemembered": {
+    "description": "reviewGradeRemembered"
   }
 }

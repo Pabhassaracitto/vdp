@@ -1212,4 +1212,10 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get studyTreeCollapseAll => 'Collapse all';
+
+  @override
+  String get reviewGradeForgot => 'Forgot';
+
+  @override
+  String get reviewGradeRemembered => 'Remembered';
 }

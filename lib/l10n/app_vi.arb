@@ -1671,5 +1671,13 @@
   "linkCopied": "Đã copy link",
   "@linkCopied": {
     "description": "linkCopied"
+  },
+  "reviewGradeForgot": "Chưa nhớ",
+  "@reviewGradeForgot": {
+    "description": "reviewGradeForgot"
+  },
+  "reviewGradeRemembered": "Đã nhớ",
+  "@reviewGradeRemembered": {
+    "description": "reviewGradeRemembered"
   }
 }

@@ -1205,4 +1205,10 @@ class AppLocalizationsSi extends AppLocalizations {
 
   @override
   String get studyTreeCollapseAll => 'සියල්ල හකුළන්න';
+
+  @override
+  String get reviewGradeForgot => 'මතක නැත';
+
+  @override
+  String get reviewGradeRemembered => 'මතකයි';
 }

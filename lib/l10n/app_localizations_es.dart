@@ -1216,4 +1216,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get studyTreeCollapseAll => 'Contraer todo';
+
+  @override
+  String get reviewGradeForgot => 'Olvidado';
+
+  @override
+  String get reviewGradeRemembered => 'Recordado';
 }

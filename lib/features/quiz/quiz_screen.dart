@@ -474,12 +474,15 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
       // recordQuizScore nhận điểm 0.0–100.0
       // BUG FIX: Chỉ tính ratio ở đây, recordQuizScore lưu dưới dạng
       // completionPercentage (0–100), provider sẽ return 0.0–1.0
+      // P0: truyền sectionTotal để tiến độ thực học = 40% mục đã đọc +
+      // 60% điểm quiz TỐT NHẤT (làm lại trượt không hạ tiến độ).
       final pct = _questions.isNotEmpty
           ? (_score / _questions.length * 100).roundToDouble()
           : 0.0;
       ref.read(progressProvider.notifier).recordQuizScore(
             widget.module.id,
             pct,
+            sectionTotal: widget.module.lessonContent(context).sections.length,
           );
       setState(() => _finished = true);
     } else {

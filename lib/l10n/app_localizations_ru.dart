@@ -1213,4 +1213,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get studyTreeCollapseAll => 'Свернуть всё';
+
+  @override
+  String get reviewGradeForgot => 'Забыл';
+
+  @override
+  String get reviewGradeRemembered => 'Помню';
 }

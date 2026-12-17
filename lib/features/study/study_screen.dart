@@ -1208,10 +1208,12 @@ class _ProgressSummaryBar extends StatelessWidget {
           Column(
             children: [
               Text(
-                '${progress.moduleProgress.values.where((m) => m.completionPercentage >= 80).length}',
+                // P0: hiện X/17 — con số đứng một mình dễ phóng đại tiến độ.
+                '${progress.moduleProgress.values.where((m) => m.completionPercentage >= 80).length}'
+                '/${kStudyModules.length}',
                 style: TextStyle(
                   color: VdpColors.secondary,
-                  fontSize: 28,
+                  fontSize: 24,
                   fontWeight: FontWeight.w900,
                 ),
               ),
@@ -1251,16 +1253,32 @@ class _SmartRecommendation extends ConsumerWidget {
             ))
         .toList();
 
-    final nextModule = allModules
-        .where((m) =>
-            !progress.moduleProgress.containsKey(m.id) &&
-            progress.isModuleUnlocked(m, allModules))
-        .toList()
-      ..sort((a, b) => a.recommendedOrder.compareTo(b.recommendedOrder));
+    // P0: ưu tiên module ĐANG HỌC DỞ (chưa đạt 80%) trước — trước đây bộ
+    // lọc chỉ chọn module "chưa từng mở", nên học M1 được 30% thì thẻ gợi ý
+    // đã nhảy sang M11 thay vì bảo bạn quay lại M1 cho xong.
+    final byOrder = (List<StudyModule> list) =>
+      list..sort((a, b) => a.recommendedOrder.compareTo(b.recommendedOrder));
 
-    if (nextModule.isEmpty) return const SizedBox.shrink();
+    final inProgress = byOrder(
+      allModules.where((m) {
+        final p = progress.moduleProgress[m.id];
+        return p != null &&
+            p.completionPercentage < 80 &&
+            progress.isModuleUnlocked(m, allModules);
+      }).toList(),
+    );
+    final notStarted = byOrder(
+      allModules
+          .where((m) =>
+              !progress.moduleProgress.containsKey(m.id) &&
+              progress.isModuleUnlocked(m, allModules))
+          .toList(),
+    );
 
-    final next = nextModule.first;
+    final candidates = inProgress.isNotEmpty ? inProgress : notStarted;
+    if (candidates.isEmpty) return const SizedBox.shrink();
+
+    final next = candidates.first;
     final color = Color(next.colorCode);
 
     return Container(
@@ -1497,10 +1515,12 @@ class _ModuleGraphState extends ConsumerState<_ModuleGraph> {
     final nodeId = 'module:${module.id}';
     final expanded = _expanded.contains(nodeId);
     final isUnlocked = progress.isModuleUnlocked(module, allModules);
-    final pct = progress.moduleProgress[module.id]?.completionPercentage ?? 0;
+    final moduleProgress = progress.moduleProgress[module.id];
+    final pct = moduleProgress?.completionPercentage ?? 0;
     final color = Color(module.colorCode);
     final isDueForReview = progress.isModuleDueForReview(module);
     final sections = module.lessonContent(context).sections;
+    final readSectionIds = moduleProgress?.readSectionIds.toSet() ?? const <String>{};
 
     return [
       _ModuleNode(
@@ -1533,6 +1553,7 @@ class _ModuleGraphState extends ConsumerState<_ModuleGraph> {
                         section: sections[i],
                         index: i + 1,
                         color: color,
+                        isRead: readSectionIds.contains(sections[i].id),
                         onOpen: () => _openModule(
                           context,
                           module,
@@ -1839,6 +1860,7 @@ class _SectionLeaf extends StatelessWidget {
     required this.section,
     required this.index,
     required this.color,
+    required this.isRead,
     required this.onOpen,
     required this.onListen,
   });
@@ -1846,11 +1868,17 @@ class _SectionLeaf extends StatelessWidget {
   final LessonSection section;
   final int index;
   final Color color;
+
+  /// Mục đã mở (đọc) — hiện dấu ✓ thay số thứ tự để người học thấy
+  /// "thứ lớp" đã đi tới đâu ngay trên cây.
+  final bool isRead;
+
   final VoidCallback onOpen;
   final VoidCallback onListen;
 
   @override
   Widget build(BuildContext context) {
+    final doneColor = Colors.green.shade700;
     return InkWell(
       onTap: onOpen,
       borderRadius: BorderRadius.circular(8),
@@ -1858,21 +1886,30 @@ class _SectionLeaf extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
         child: Row(
           children: [
-            Container(
-              width: 22,
-              height: 22,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: color.withOpacity(0.12),
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: Text(
-                '$index',
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  color: color,
+            Semantics(
+              label: isRead ? context.l10n.done : null,
+              button: true,
+              child: Container(
+                width: 22,
+                height: 22,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: isRead
+                      ? doneColor.withOpacity(0.12)
+                      : color.withOpacity(0.12),
+                  borderRadius: BorderRadius.circular(6),
                 ),
+                child: isRead
+                    ? Icon(Icons.check_rounded,
+                        size: 14, color: doneColor)
+                    : Text(
+                        '$index',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: color,
+                        ),
+                      ),
               ),
             ),
             const SizedBox(width: 10),

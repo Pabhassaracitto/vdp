@@ -1211,4 +1211,10 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get studyTreeCollapseAll => 'បង្រួមទាំងអស់';
+
+  @override
+  String get reviewGradeForgot => 'មិនចាំ';
+
+  @override
+  String get reviewGradeRemembered => 'ចាំ';
 }

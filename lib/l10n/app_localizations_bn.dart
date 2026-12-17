@@ -1212,4 +1212,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get studyTreeCollapseAll => 'সব গুটিয়ে নিন';
+
+  @override
+  String get reviewGradeForgot => 'মনে নেই';
+
+  @override
+  String get reviewGradeRemembered => 'মনে আছে';
 }

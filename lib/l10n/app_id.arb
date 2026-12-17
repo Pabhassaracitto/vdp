@@ -1596,5 +1596,13 @@
   "studyTreeCollapseAll": "Lipat semua",
   "@studyTreeCollapseAll": {
     "description": "studyTreeCollapseAll"
+  },
+  "reviewGradeForgot": "Lupa",
+  "@reviewGradeForgot": {
+    "description": "reviewGradeForgot"
+  },
+  "reviewGradeRemembered": "Ingat",
+  "@reviewGradeRemembered": {
+    "description": "reviewGradeRemembered"
   }
 }
