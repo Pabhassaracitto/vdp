@@ -493,4 +493,40 @@ void main() {
       await gesture.removePointer();
     },
   );
+
+  testWidgets(
+    'ĐA NỀN TẢNG: provider kẹt false khi home đang ở trên cùng → '
+    'bubble vẫn nhường NavigationBar (lớp bảo vệ root navigator)',
+    (tester) async {
+      await pumpApp(tester);
+      expect(find.byKey(kGlobalAudioBubbleBarKey), findsOneWidget);
+
+      // Mô phỏng đúng lỗi mobile: provider bị kẹt false dù route đáy
+      // (HomeScreen) vẫn đang hiển thị — các sự kiện RouteAware + ghi trì
+      // hoãn ra microtask có thể để lại giá trị cũ trên Android (bàn phím,
+      // orientation, chuỗi pop…). Bubble phải tự chữa bằng cách kiểm tra
+      // trực tiếp root navigator: còn đúng 1 route = home đang ở trên cùng.
+      container.read(homeTabsVisibleProvider.notifier).state = false;
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(
+        container.read(homeTabsVisibleProvider),
+        isFalse,
+        reason: 'phải mô phỏng đúng trạng thái kẹt trước khi kiểm chứng',
+      );
+
+      expect(
+        barBottom(tester).dy,
+        lessThanOrEqualTo(navBarTop(tester).dy),
+        reason:
+            'bubble vẫn phải nằm trên NavigationBar dù provider kẹt false',
+      );
+
+      // Các tab vẫn nhận chạm như bình thường (điều kiện then chốt của bug).
+      final dest = find.byType(NavigationDestination).at(2);
+      await tester.tapAt(tester.getCenter(dest));
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(container.read(homeTabIndexProvider), 2);
+    },
+  );
 }
