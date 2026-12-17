@@ -242,9 +242,11 @@ void main() {
         // Japanese (ja) has complete translations for paticcas, paccayas, rupas
         // as of PR #52, so skip this test for Japanese.
         if (language.tag == 'ja') continue;
-        // Chinese (zh/zh_TW) đã dịch paticcas Tứ Nghĩa (12/2026) — cùng lý
-        // do với ja: không còn "translation gap" để assert fallback English.
+        // Chinese (zh/zh_TW) và Sinhala (si) đã dịch paticcas Tứ Nghĩa —
+        // cùng lý do với ja: không còn "translation gap" để assert fallback
+        // English. hi/my/th vẫn dùng English cho các field này → giữ assert.
         if (language.tag == 'zh' || language.tag == 'zh_TW') continue;
+        if (language.tag == 'si') continue;
         final catalog =
             await container.read(contentCatalogProvider(language.tag).future);
         expect(
