@@ -95,7 +95,20 @@ jobs:
             echo '```'
           } >> analyze_report.txt
           tail -n 25 test_output.txt
-          grep '\[E\]' test_output.txt | sort -u | head -10 > failed_tests.txt || true
+          # dart/flutter test trên CI in lỗi theo cả hai kiểu: "… [E]" (compact)
+          # và "::error::…" (GitHub reporter). Bắt cả hai, loại dòng tổng kết
+          # ("N tests passed, M failed") để annotation nêu đúng tên test hỏng.
+          {
+            grep '\[E\]' test_output.txt || true
+            grep '^::error::' test_output.txt | grep -v 'tests passed' | sed 's/^::error:://' || true
+          } | sort -u | head -10 > failed_tests.txt || true
+          if [ -s failed_tests.txt ]; then
+            {
+              echo
+              echo '### Failed tests'
+              sed 's/^/    /' failed_tests.txt
+            } >> analyze_report.txt
+          fi
           while IFS= read -r line; do
             printf '::error::%s\n' "${line:0:280}"
           done < failed_tests.txt
