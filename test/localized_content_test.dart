@@ -175,6 +175,7 @@ void main() {
       english.moduleLesson('M1_BASICS').sections.first.title,
     );
 
+    final zh = await container.read(contentCatalogProvider('zh').future);
     final traditional =
         await container.read(contentCatalogProvider('zh_TW').future);
     expect(traditional.moduleLesson('M1_BASICS').isNotEmpty, isTrue);
@@ -183,9 +184,11 @@ void main() {
       isTrue,
       reason: 'zh_TW may use zh first, then English for untranslated prose',
     );
+    // M4 đã được dịch sang zh (l10n zh, 12/2026) — chain zh_TW → zh → en
+    // phải trả title của zh, không còn rơi xuống English nữa.
     expect(
       traditional.moduleLesson('M4_AKUSALA').sections.first.title,
-      english.moduleLesson('M4_AKUSALA').sections.first.title,
+      zh.moduleLesson('M4_AKUSALA').sections.first.title,
     );
   });
 
@@ -194,6 +197,7 @@ void main() {
     addTearDown(container.dispose);
     final english =
         await container.read(contentCatalogProvider('en').future);
+    final zh = await container.read(contentCatalogProvider('zh').future);
     final traditional =
         await container.read(contentCatalogProvider('zh-Hant-TW').future);
 
@@ -217,9 +221,11 @@ void main() {
       isTrue,
       reason: 'the extended locale may use English after its zh fallback',
     );
+    // M4 đã được dịch sang zh (l10n zh, 12/2026) — chain zh_TW → zh → en
+    // phải trả title của zh, không còn rơi xuống English nữa.
     expect(
       traditional.moduleLesson('M4_AKUSALA').sections.first.title,
-      english.moduleLesson('M4_AKUSALA').sections.first.title,
+      zh.moduleLesson('M4_AKUSALA').sections.first.title,
     );
   });
 
@@ -236,6 +242,9 @@ void main() {
         // Japanese (ja) has complete translations for paticcas, paccayas, rupas
         // as of PR #52, so skip this test for Japanese.
         if (language.tag == 'ja') continue;
+        // Chinese (zh/zh_TW) đã dịch paticcas Tứ Nghĩa (12/2026) — cùng lý
+        // do với ja: không còn "translation gap" để assert fallback English.
+        if (language.tag == 'zh' || language.tag == 'zh_TW') continue;
         final catalog =
             await container.read(contentCatalogProvider(language.tag).future);
         expect(
