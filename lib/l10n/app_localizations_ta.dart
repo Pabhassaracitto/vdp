@@ -1216,4 +1216,10 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get studyTreeCollapseAll => 'அனைத்தையும் சுருக்கு';
+
+  @override
+  String get reviewGradeForgot => 'நினைவில் இல்லை';
+
+  @override
+  String get reviewGradeRemembered => 'நினைவில் உள்ளது';
 }

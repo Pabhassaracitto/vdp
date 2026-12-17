@@ -69,54 +69,82 @@ class UserProgress {
     this.personalNotes = const {},
   });
 
+  /// Tiến độ HỌC TẬP toàn lộ trình (0.0–1.0).
+  ///
+  /// P0 fix: tính trên TẤT CẢ module trong `kStudyModules` (module chưa
+  /// chạm tới = 0%) thay vì trung bình trên các module đã chạm — trước đây
+  /// học xong 1/17 module là banner đã hiện "Tiến độ học tập: 100%".
   double get overallProgress {
-    if (moduleProgress.isEmpty) return 0.0;
+    if (kStudyModules.isEmpty) return 0.0;
 
-    final total = moduleProgress.values.fold<double>(
-      0.0,
-      // completionPercentage ∈ [0, 100] → chia 100 → [0.0, 1.0] mỗi module
-      (sum, m) => sum + (m.completionPercentage / 100.0).clamp(0.0, 1.0),
-    );
+    final total = kStudyModules.fold<double>(0.0, (sum, m) {
+      final pct = moduleProgress[m['id'] as String]?.completionPercentage ?? 0.0;
+      // completionPercentage ∈ [0, 100] → chia 100 → [0.0, 1.0]
+      return sum + (pct / 100.0).clamp(0.0, 1.0);
+    });
 
-    // Trung bình tỷ lệ, clamp để đảm bảo không vượt 1.0
-    return (total / moduleProgress.length).clamp(0.0, 1.0);
+    return (total / kStudyModules.length).clamp(0.0, 1.0);
   }
 
+  /// Khóa lộ trình tuần tự (prereq ≥ 80%).
+  ///
+  /// P0 fix: bỏ hai đường "nhường" trước đây —
+  ///  * `moduleProgress.isEmpty → mở hết`: người mới thấy cả cây mở toang,
+  ///    mất luôn ý nghĩa "thứ lớp" của lộ trình;
+  ///  * `prereq chưa từng học → coi như đạt`: khóa chỉ kích hoạt trong vài
+  ///    trường hợp rất hẹp.
+  /// Người đã có kiến thức nền vẫn có công tắc "Mở khóa toàn bộ bài học"
+  /// trong Cài đặt (`allModulesUnlocked`).
   bool isModuleUnlocked(StudyModule module, List<StudyModule> allModules) {
     if (allModulesUnlocked) return true;
     if (module.prerequisiteIds.isEmpty) return true;
-    // FIX: Nếu chưa có bất kỳ tiến độ nào (người dùng mới, vừa thêm tài liệu),
-    // mở khóa tất cả để họ có thể học ngay, tránh báo "chưa đủ dữ liệu" do bị khóa.
-    // Trước đây logic yêu cầu prereq >=80% nhưng khi moduleProgress rỗng thì luôn false,
-    // khiến M2-M10 bị khóa vĩnh viễn với user mới.
-    if (moduleProgress.isEmpty) return true;
     return module.prerequisiteIds.every((prereqId) {
       final progress = moduleProgress[prereqId];
-      // Nếu prereq chưa từng học, coi như đã đủ điều kiện khi tài liệu đã đầy đủ
-      // (để fix lỗi "đã thêm đầy đủ tài liệu nhưng module vẫn khóa")
-      if (progress == null) return true;
+      if (progress == null) return false; // prereq chưa học → vẫn khóa
       return progress.completionPercentage >= 80;
     });
   }
 
+  /// Đến hạn ôn tập — MỘT nguồn duy nhất: lịch SM-2 (`nextReviewDue`) do
+  /// `recordQuizScore` / `recordReview` ghi nhận.
+  ///
+  /// P0 fix: bỏ luật "≥80% và hoàn thành ≥7 ngày" song song trước đây —
+  /// hai luật cho hai đáp án khác nhau cho cùng một câu hỏi, và luật SM-2
+  /// thật (`dueForReviewProvider`) thì không nơi nào đọc.
   bool isModuleDueForReview(StudyModule module) {
-    if (moduleProgress.containsKey(module.id)) {
-      final progress = moduleProgress[module.id]!;
-      if (progress.completionPercentage >= 80) {
-        // Due for review if completed more than 7 days ago
-        if (progress.completedAt != null) {
-          return DateTime.now().difference(progress.completedAt!).inDays >= 7;
-        }
-      }
-    }
-    return false;
+    final progress = moduleProgress[module.id];
+    final due = progress?.nextReviewDue;
+    if (due == null) return false;
+    return !due.isAfter(DateTime.now());
   }
 }
 
 class ModuleProgress {
   final String moduleId;
-  final double completionPercentage;
+
+  /// Tiến độ thực học 0–100 = 40% mục đã đọc + 60% điểm quiz tốt nhất.
+  ///
+  /// Đây là GETTER ([studyProgress]) chứ không còn là giá trị lưu riêng:
+  /// mọi nơi đọc `completionPercentage` (khóa prereq, thanh tiến độ, huy
+  /// hiệu "đã hoàn thành") đều nhận cùng một con số — không còn lệch giữa
+  /// "điểm quiz" và "đã học bao nhiêu".
+  double get completionPercentage => studyProgress;
+
+  /// Điểm lần quiz cuối (0–100) — giữ cho hiển thị/ghi chú; điểm TỐT NHẤT
+  /// dùng cho tiến độ là [bestQuizScore] (làm lại trượt không hạ tiến độ).
   final int quizScore;
+
+  /// Điểm quiz cao nhất đã đạt của module.
+  final int bestQuizScore;
+
+  /// Id các mục bài học đã mở — nguồn đóng góp 40% vào [studyProgress].
+  final List<String> readSectionIds;
+
+  /// Tổng số mục bài học của module tại thời điểm ghi nhận.
+  /// 0 = bản ghi cũ (chưa từng đếm mục) → [studyProgress] rơi về chế độ
+  /// "chỉ quiz" như trước đây, không làm người dùng cũ mất tiến độ.
+  final int sectionTotal;
+
   final DateTime? completedAt;
   final List<String> viewedCittaIds;
 
@@ -129,8 +157,10 @@ class ModuleProgress {
 
   const ModuleProgress({
     required this.moduleId,
-    this.completionPercentage = 0,
     this.quizScore = 0,
+    this.bestQuizScore = 0,
+    this.readSectionIds = const [],
+    this.sectionTotal = 0,
     this.completedAt,
     this.viewedCittaIds = const [],
     this.reviewCount = 0,
@@ -139,6 +169,17 @@ class ModuleProgress {
     this.lastReviewedAt,
     this.nextReviewDue,
   });
+
+  /// Tiến độ thực học 0–100: **40% mục đã đọc + 60% điểm quiz tốt nhất**.
+  ///
+  /// Bản ghi cũ chưa có `sectionTotal` → giữ nguyên ngữ nghĩa cũ (chỉ quiz),
+  /// để không làm mất tiến độ của người dùng đã tích lũy.
+  double get studyProgress {
+    final quiz = (bestQuizScore / 100.0).clamp(0.0, 1.0);
+    if (sectionTotal <= 0) return quiz * 100.0;
+    final read = (readSectionIds.length / sectionTotal).clamp(0.0, 1.0);
+    return (0.4 * read + 0.6 * quiz) * 100.0;
+  }
 }
 
 /// Định nghĩa 14 Module theo Blueprint (Study Graph).

@@ -1209,4 +1209,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get studyTreeCollapseAll => '모두 접기';
+
+  @override
+  String get reviewGradeForgot => '아직 못 기억';
+
+  @override
+  String get reviewGradeRemembered => '기억함';
 }

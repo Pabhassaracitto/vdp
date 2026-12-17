@@ -1596,5 +1596,13 @@
   "studyTreeCollapseAll": "सर्व आकुंचित करा",
   "@studyTreeCollapseAll": {
     "description": "studyTreeCollapseAll"
+  },
+  "reviewGradeForgot": "आठवण नाही",
+  "@reviewGradeForgot": {
+    "description": "reviewGradeForgot"
+  },
+  "reviewGradeRemembered": "आठवण आहे",
+  "@reviewGradeRemembered": {
+    "description": "reviewGradeRemembered"
   }
 }

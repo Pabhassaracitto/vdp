@@ -70,6 +70,10 @@ class _ModuleDetailScreenState extends ConsumerState<ModuleDetailScreen>
   /// Dùng Set để đảm bảo idempotent reveal.
   final Set<String> _revealedItems = {};
 
+  /// P0: người học đã tự chấm "nhớ / chưa nhớ" cho lần ôn này chưa?
+  /// (1 lần chấm = 1 lần ghi vào SM-2; Reset toàn bộ sẽ mở lại cơ hội chấm.)
+  bool _reviewGraded = false;
+
   @override
   void initState() {
     super.initState();
@@ -199,8 +203,18 @@ class _ModuleDetailScreenState extends ConsumerState<ModuleDetailScreen>
                   rupas: moduleRupas,
                   vithis: moduleVithis,
                   revealedItems: _revealedItems,
+                  graded: _reviewGraded,
                   onReveal: (id) => setState(() => _revealedItems.add(id)),
-                  onResetAll: () => setState(() => _revealedItems.clear()),
+                  onResetAll: () => setState(() {
+                    _revealedItems.clear();
+                    _reviewGraded = false;
+                  }),
+                  onGrade: (score) {
+                    setState(() => _reviewGraded = true);
+                    ref
+                        .read(progressProvider.notifier)
+                        .recordReview(widget.moduleData.id, score);
+                  },
                 ),
                 // Tab 3: Quiz entry point
                 _QuizTab(
@@ -451,6 +465,14 @@ class _StudyTabState extends ConsumerState<_StudyTab> {
       if (next == null || next == prev) return;
       final sectionId = next.split('|').first;
       _tileControllers[sectionId]?.expand();
+      // P0: tới lượt mục này khi nghe = đã "mở" mục → ghi đọc.
+      // (expand() không phải lúc nào cũng bắn onExpansionChanged nên ghi
+      // thẳng ở đây — idempotent nên trùng với onExpansionChanged cũng vô hại.)
+      ref.read(progressProvider.notifier).markSectionRead(
+            widget.module.id,
+            sectionId,
+            sectionTotal: widget.lesson.sections.length,
+          );
       // Chờ animation ExpansionTile xong rồi mới cuộn để không giật.
       Future<void>.delayed(const Duration(milliseconds: 280), () {
         if (mounted) _scrollCueIntoView(next);
@@ -505,6 +527,12 @@ class _StudyTabState extends ConsumerState<_StudyTab> {
               color: color,
               tileController: _controllerFor(section.id),
               initiallyExpanded: section.id == widget.initialSectionId,
+              onMarkRead: () => ref.read(progressProvider.notifier)
+                  .markSectionRead(
+                    module.id,
+                    section.id,
+                    sectionTotal: sections.length,
+                  ),
               keyFor: (cueRef) => _keyFor(section.id, cueRef),
             ),
           ),
@@ -657,6 +685,18 @@ class _StudyTabState extends ConsumerState<_StudyTab> {
     if (sectionId == null) return;
     _initialSectionHandled = true;
     if (!sections.any((s) => s.id == sectionId)) return;
+
+    // P0: mở thẳng tới mục từ cây học tập = đã đọc mục đó.
+    // Dời ra microtask: _handleInitialSection chạy trong build() — đổi state
+    // của provider ngay tại đó có thể chạm "markNeedsBuild during build".
+    Future<void>.microtask(() {
+      if (!mounted) return;
+      ref.read(progressProvider.notifier).markSectionRead(
+            widget.module.id,
+            sectionId,
+            sectionTotal: sections.length,
+          );
+    });
 
     if (widget.autoPlaySection) {
       Future<void>.microtask(() {
@@ -826,8 +866,16 @@ class _BlurRevealTab extends StatelessWidget {
   final List<RupaModel> rupas;
   final List<VithiModel> vithis;
   final Set<String> revealedItems;
+
+  /// Đã tự chấm xong lần ôn này chưa (P0 — nạp SM-2).
+  final bool graded;
+
   final void Function(String) onReveal;
   final VoidCallback onResetAll;
+
+  /// Tự chấm sau khi lật hết thẻ: 40 = chưa nhớ (về lịch 1 ngày),
+  /// 90 = đã nhớ (lên lịch kế tiếp). Ghi qua `recordReview`.
+  final void Function(double score) onGrade;
 
   const _BlurRevealTab({
     required this.module,
@@ -839,8 +887,10 @@ class _BlurRevealTab extends StatelessWidget {
     required this.rupas,
     required this.vithis,
     required this.revealedItems,
+    required this.graded,
     required this.onReveal,
     required this.onResetAll,
+    required this.onGrade,
   });
 
   @override
@@ -1010,7 +1060,7 @@ class _BlurRevealTab extends StatelessWidget {
           ),
         ),
 
-        // ── Completion banner ─────────────────────────────────────────────
+        // ── Completion banner + tự chấm ôn tập (P0 → SM-2) ──────────────
         if (allRevealed)
           Container(
             margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -1020,16 +1070,71 @@ class _BlurRevealTab extends StatelessWidget {
               borderRadius: BorderRadius.circular(10),
               border: Border.all(color: Colors.green.shade200),
             ),
-            child: Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('🏆', style: TextStyle(fontSize: 20)),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    context.l10n.reviewComplete,
-                    style: const TextStyle(fontSize: 13, color: Colors.green),
-                  ),
+                Row(
+                  children: [
+                    const Text('🏆', style: TextStyle(fontSize: 20)),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        context.l10n.reviewComplete,
+                        style:
+                            const TextStyle(fontSize: 13, color: Colors.green),
+                      ),
+                    ),
+                    if (graded)
+                      const Icon(Icons.check_circle_rounded,
+                          size: 20, color: Colors.green),
+                  ],
                 ),
+                // Tự chấm: 1 lần chấm = 1 lần ghi lịch SM-2 cho module.
+                if (!graded) ...[
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () => onGrade(40),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: Colors.orange.shade800,
+                            side: BorderSide(
+                                color: Colors.orange.shade300),
+                            padding:
+                                const EdgeInsets.symmetric(vertical: 8),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                          ),
+                          child: Text(
+                            context.l10n.reviewGradeForgot,
+                            style: const TextStyle(fontSize: 12),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: () => onGrade(90),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.green.shade600,
+                            foregroundColor: Colors.white,
+                            padding:
+                                const EdgeInsets.symmetric(vertical: 8),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                          ),
+                          child: Text(
+                            context.l10n.reviewGradeRemembered,
+                            style: const TextStyle(fontSize: 12),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ],
             ),
           ),
@@ -1497,12 +1602,17 @@ class _LessonSectionCard extends ConsumerWidget {
   /// dựng vì nằm ngoài khung nhìn (ListView dựng con theo nhu cầu).
   final bool initiallyExpanded;
 
+  /// Gọi khi thẻ mục được mở ra — P0: ghi "đã đọc" vào tiến độ thực học
+  /// (40% mục đã đọc) và hiện dấu ✓ trên cây học tập.
+  final VoidCallback onMarkRead;
+
   const _LessonSectionCard({
     super.key,
     required this.section,
     required this.color,
     required this.tileController,
     required this.keyFor,
+    required this.onMarkRead,
     this.initiallyExpanded = false,
   });
 
@@ -1533,6 +1643,10 @@ class _LessonSectionCard extends ConsumerWidget {
         child: ExpansionTile(
           controller: tileController,
           initiallyExpanded: initiallyExpanded,
+          onExpansionChanged: (open) {
+            // P0: mở ra = đã đọc mục này → nạp tiến độ thực học (40%).
+            if (open) onMarkRead();
+          },
           tilePadding: const EdgeInsets.symmetric(horizontal: 13),
           childrenPadding:
               const EdgeInsets.fromLTRB(13, 0, 13, 13),

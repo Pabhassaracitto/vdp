@@ -1596,5 +1596,13 @@
   "studyTreeCollapseAll": "සියල්ල හකුළන්න",
   "@studyTreeCollapseAll": {
     "description": "studyTreeCollapseAll"
+  },
+  "reviewGradeForgot": "මතක නැත",
+  "@reviewGradeForgot": {
+    "description": "reviewGradeForgot"
+  },
+  "reviewGradeRemembered": "මතකයි",
+  "@reviewGradeRemembered": {
+    "description": "reviewGradeRemembered"
   }
 }

@@ -1671,5 +1671,13 @@
   "linkCopied": "Link copied",
   "@linkCopied": {
     "description": "linkCopied"
+  },
+  "reviewGradeForgot": "Forgot",
+  "@reviewGradeForgot": {
+    "description": "reviewGradeForgot"
+  },
+  "reviewGradeRemembered": "Remembered",
+  "@reviewGradeRemembered": {
+    "description": "reviewGradeRemembered"
   }
 }

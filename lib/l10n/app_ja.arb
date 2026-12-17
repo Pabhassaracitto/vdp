@@ -1596,5 +1596,13 @@
   "studyTreeCollapseAll": "すべて折りたたむ",
   "@studyTreeCollapseAll": {
     "description": "studyTreeCollapseAll"
+  },
+  "reviewGradeForgot": "覚えていない",
+  "@reviewGradeForgot": {
+    "description": "reviewGradeForgot"
+  },
+  "reviewGradeRemembered": "覚えている",
+  "@reviewGradeRemembered": {
+    "description": "reviewGradeRemembered"
   }
 }

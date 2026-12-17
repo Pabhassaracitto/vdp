@@ -1215,4 +1215,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get studyTreeCollapseAll => 'Recolher tudo';
+
+  @override
+  String get reviewGradeForgot => 'Esquecido';
+
+  @override
+  String get reviewGradeRemembered => 'Lembrado';
 }

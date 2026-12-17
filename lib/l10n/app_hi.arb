@@ -1596,5 +1596,13 @@
   "studyTreeCollapseAll": "सभी समेटें",
   "@studyTreeCollapseAll": {
     "description": "studyTreeCollapseAll"
+  },
+  "reviewGradeForgot": "अभी याद नहीं",
+  "@reviewGradeForgot": {
+    "description": "reviewGradeForgot"
+  },
+  "reviewGradeRemembered": "याद है",
+  "@reviewGradeRemembered": {
+    "description": "reviewGradeRemembered"
   }
 }

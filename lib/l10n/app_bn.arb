@@ -1596,5 +1596,13 @@
   "studyTreeCollapseAll": "সব গুটিয়ে নিন",
   "@studyTreeCollapseAll": {
     "description": "studyTreeCollapseAll"
+  },
+  "reviewGradeForgot": "মনে নেই",
+  "@reviewGradeForgot": {
+    "description": "reviewGradeForgot"
+  },
+  "reviewGradeRemembered": "মনে আছে",
+  "@reviewGradeRemembered": {
+    "description": "reviewGradeRemembered"
   }
 }

@@ -1596,5 +1596,13 @@
   "studyTreeCollapseAll": "모두 접기",
   "@studyTreeCollapseAll": {
     "description": "studyTreeCollapseAll"
+  },
+  "reviewGradeForgot": "아직 못 기억",
+  "@reviewGradeForgot": {
+    "description": "reviewGradeForgot"
+  },
+  "reviewGradeRemembered": "기억함",
+  "@reviewGradeRemembered": {
+    "description": "reviewGradeRemembered"
   }
 }

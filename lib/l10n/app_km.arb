@@ -1596,5 +1596,13 @@
   "studyTreeCollapseAll": "បង្រួមទាំងអស់",
   "@studyTreeCollapseAll": {
     "description": "studyTreeCollapseAll"
+  },
+  "reviewGradeForgot": "មិនចាំ",
+  "@reviewGradeForgot": {
+    "description": "reviewGradeForgot"
+  },
+  "reviewGradeRemembered": "ចាំ",
+  "@reviewGradeRemembered": {
+    "description": "reviewGradeRemembered"
   }
 }

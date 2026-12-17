@@ -1198,4 +1198,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get studyTreeCollapseAll => 'すべて折りたたむ';
+
+  @override
+  String get reviewGradeForgot => '覚えていない';
+
+  @override
+  String get reviewGradeRemembered => '覚えている';
 }

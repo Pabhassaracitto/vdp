@@ -1596,5 +1596,13 @@
   "studyTreeCollapseAll": "အားလုံး ခေါက်သိမ်းရန်",
   "@studyTreeCollapseAll": {
     "description": "studyTreeCollapseAll"
+  },
+  "reviewGradeForgot": "မမှတ်မိသေးဘူး",
+  "@reviewGradeForgot": {
+    "description": "reviewGradeForgot"
+  },
+  "reviewGradeRemembered": "မှတ်မိပြီ",
+  "@reviewGradeRemembered": {
+    "description": "reviewGradeRemembered"
   }
 }

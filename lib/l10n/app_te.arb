@@ -1596,5 +1596,13 @@
   "studyTreeCollapseAll": "అన్నీ కుదించు",
   "@studyTreeCollapseAll": {
     "description": "studyTreeCollapseAll"
+  },
+  "reviewGradeForgot": "గుర్తు లేదు",
+  "@reviewGradeForgot": {
+    "description": "reviewGradeForgot"
+  },
+  "reviewGradeRemembered": "గుర్తుంది",
+  "@reviewGradeRemembered": {
+    "description": "reviewGradeRemembered"
   }
 }

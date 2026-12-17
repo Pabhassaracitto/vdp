@@ -1210,4 +1210,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get studyTreeCollapseAll => 'Thu gọn toàn bộ';
+
+  @override
+  String get reviewGradeForgot => 'Chưa nhớ';
+
+  @override
+  String get reviewGradeRemembered => 'Đã nhớ';
 }

@@ -1596,5 +1596,13 @@
   "studyTreeCollapseAll": "அனைத்தையும் சுருக்கு",
   "@studyTreeCollapseAll": {
     "description": "studyTreeCollapseAll"
+  },
+  "reviewGradeForgot": "நினைவில் இல்லை",
+  "@reviewGradeForgot": {
+    "description": "reviewGradeForgot"
+  },
+  "reviewGradeRemembered": "நினைவில் உள்ளது",
+  "@reviewGradeRemembered": {
+    "description": "reviewGradeRemembered"
   }
 }

@@ -1215,4 +1215,10 @@ class AppLocalizationsMn extends AppLocalizations {
 
   @override
   String get studyTreeCollapseAll => 'Бүгдийг хураах';
+
+  @override
+  String get reviewGradeForgot => 'Санахгүй байна';
+
+  @override
+  String get reviewGradeRemembered => 'Санаж байна';
 }

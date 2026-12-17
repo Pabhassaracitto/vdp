@@ -1596,5 +1596,13 @@
   "studyTreeCollapseAll": "Бүгдийг хураах",
   "@studyTreeCollapseAll": {
     "description": "studyTreeCollapseAll"
+  },
+  "reviewGradeForgot": "Санахгүй байна",
+  "@reviewGradeForgot": {
+    "description": "reviewGradeForgot"
+  },
+  "reviewGradeRemembered": "Санаж байна",
+  "@reviewGradeRemembered": {
+    "description": "reviewGradeRemembered"
   }
 }

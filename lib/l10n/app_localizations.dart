@@ -2248,6 +2248,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Collapse all'**
   String get studyTreeCollapseAll;
+
+  /// reviewGradeForgot
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot'**
+  String get reviewGradeForgot;
+
+  /// reviewGradeRemembered
+  ///
+  /// In en, this message translates to:
+  /// **'Remembered'**
+  String get reviewGradeRemembered;
 }
 
 class _AppLocalizationsDelegate

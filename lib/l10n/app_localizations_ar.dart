@@ -1209,4 +1209,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studyTreeCollapseAll => 'طي الكل';
+
+  @override
+  String get reviewGradeForgot => 'لم أتذكر';
+
+  @override
+  String get reviewGradeRemembered => 'تذكرت';
 }

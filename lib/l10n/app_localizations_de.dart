@@ -1216,4 +1216,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get studyTreeCollapseAll => 'Alle einklappen';
+
+  @override
+  String get reviewGradeForgot => 'Vergessen';
+
+  @override
+  String get reviewGradeRemembered => 'Erinnert';
 }

@@ -1214,4 +1214,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get studyTreeCollapseAll => 'Lipat semua';
+
+  @override
+  String get reviewGradeForgot => 'Lupa';
+
+  @override
+  String get reviewGradeRemembered => 'Ingat';
 }

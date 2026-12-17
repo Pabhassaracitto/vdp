@@ -1596,5 +1596,13 @@
   "studyTreeCollapseAll": "Contraer todo",
   "@studyTreeCollapseAll": {
     "description": "studyTreeCollapseAll"
+  },
+  "reviewGradeForgot": "Olvidado",
+  "@reviewGradeForgot": {
+    "description": "reviewGradeForgot"
+  },
+  "reviewGradeRemembered": "Recordado",
+  "@reviewGradeRemembered": {
+    "description": "reviewGradeRemembered"
   }
 }

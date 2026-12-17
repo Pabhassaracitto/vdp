@@ -76,10 +76,10 @@ class ProgressNotifier extends StateNotifier<UserProgress> {
       : super(UserProgress(
           moduleProgress: const {},
           lastStudied: DateTime.now(),
-          // FIX: Mở khóa tất cả module ngay từ đầu để tránh lỗi
-          // "đã thêm đầy đủ tài liệu nhưng module vẫn báo chưa đủ dữ liệu"
-          // do bị khóa bởi prereq.
-          allModulesUnlocked: true,
+          // P0: mặc định LỘ TRÌNH TUẦN TỰ — người mới thấy đúng "thứ lớp"
+          // của cây (M1 mở, các module sau khóa theo prereq). Ai đã có kiến
+          // thức nền bật công tắc "Mở khóa toàn bộ bài học" trong Cài đặt.
+          allModulesUnlocked: false,
         )) {
     _load();
   }
@@ -100,13 +100,18 @@ class ProgressNotifier extends StateNotifier<UserProgress> {
 
       mpRaw.forEach((id, value) {
         final m = value as Map<String, dynamic>;
+        final quizScore = (m['quizScore'] as num?)?.toInt() ?? 0;
         mp[id] = ModuleProgress(
           moduleId: id,
           // ── BUG FIX NOTE: completionPercentage được lưu ở thang 0–100.
           // overallProgress sẽ chia cho 100 để trả về 0.0–1.0.
-          completionPercentage:
-              (m['completionPercentage'] as num?)?.toDouble() ?? 0.0,
-          quizScore: (m['quizScore'] as num?)?.toInt() ?? 0,
+          // P0: completionPercentage giờ là GETTER (studyProgress) — đọc từ
+          // các trường thô; bản ghi cũ thiếu bestQuizScore → lấy quizScore.
+          quizScore: quizScore,
+          bestQuizScore: (m['bestQuizScore'] as num?)?.toInt() ?? quizScore,
+          readSectionIds:
+              List<String>.from(m['readSectionIds'] as List? ?? const []),
+          sectionTotal: (m['sectionTotal'] as num?)?.toInt() ?? 0,
           viewedCittaIds: List<String>.from(m['viewedCittaIds'] as List? ?? []),
           completedAt: _tryParseDate(m['completedAt']),
           reviewCount: (m['reviewCount'] as num?)?.toInt() ?? 0,
@@ -153,6 +158,9 @@ class ProgressNotifier extends StateNotifier<UserProgress> {
         mpJson[id] = {
           'completionPercentage': v.completionPercentage,
           'quizScore': v.quizScore,
+          'bestQuizScore': v.bestQuizScore,
+          'readSectionIds': v.readSectionIds,
+          'sectionTotal': v.sectionTotal,
           'viewedCittaIds': v.viewedCittaIds,
           'completedAt': v.completedAt?.toIso8601String(),
           'reviewCount': v.reviewCount,
@@ -186,7 +194,10 @@ class ProgressNotifier extends StateNotifier<UserProgress> {
 
   /// Ghi điểm quiz và cập nhật SM-2.
   /// [score]: 0.0–100.0
-  void recordQuizScore(String moduleId, double score) {
+  /// [sectionTotal]: tổng số mục bài học của module — nạp vào tiến độ thực
+  /// học (40% mục đã đọc + 60% điểm quiz tốt nhất). Không truyền thì giữ
+  /// tổng đã biết (bản ghi cũ → tiến độ vẫn chỉ theo quiz như trước).
+  void recordQuizScore(String moduleId, double score, {int? sectionTotal}) {
     assert(
       score >= 0 && score <= 100,
       'score phải trong khoảng 0–100, nhận được: $score',
@@ -203,15 +214,99 @@ class ProgressNotifier extends StateNotifier<UserProgress> {
     final passed = score >= _kPassThreshold;
     final completedAt =
         passed ? (existing?.completedAt ?? now) : existing?.completedAt;
+    final best = math.max(existing?.bestQuizScore ?? 0, score.round());
+    final total = (sectionTotal != null && sectionTotal > 0)
+        ? sectionTotal
+        : (existing?.sectionTotal ?? 0);
 
-    // completionPercentage lưu ở thang 0–100
-    // overallProgress provider sẽ normalize về 0.0–1.0 khi cần
+    // completionPercentage giờ là GETTER (studyProgress) — tiến độ thực học
+    // tự tính từ bestQuizScore + readSectionIds; không còn "điểm quiz ghi đè".
     final updated = ModuleProgress(
       moduleId: moduleId,
-      completionPercentage: score, // 0–100, KHÔNG nhân thêm
       quizScore: score.round(),
-      viewedCittaIds: List<String>.from(existing?.viewedCittaIds ?? []),
+      bestQuizScore: best,
+      readSectionIds: List<String>.from(existing?.readSectionIds ?? const []),
+      sectionTotal: total,
+      viewedCittaIds: List<String>.from(existing?.viewedCittaIds ?? const []),
       completedAt: completedAt,
+      reviewCount: (existing?.reviewCount ?? 0) + 1,
+      consecutivePasses: sm2.newConsecutivePasses,
+      easinessFactor: sm2.newEf,
+      lastReviewedAt: now,
+      nextReviewDue: now.add(Duration(days: sm2.nextIntervalDays)),
+    );
+
+    state = _copyStateWith(
+      moduleProgress: {...state.moduleProgress, moduleId: updated},
+      lastStudied: now,
+      lastModuleId: moduleId,
+    );
+    _save();
+  }
+
+  /// Đánh dấu một mục bài học đã mở (đọc) — nguồn đóng góp 40% vào tiến độ
+  /// thực học của module. Idempotent: mở lại mục đã đọc không ghi trùng.
+  void markSectionRead(
+    String moduleId,
+    String sectionId, {
+    int? sectionTotal,
+  }) {
+    final existing = state.moduleProgress[moduleId];
+    final alreadyRead = existing?.readSectionIds.contains(sectionId) ?? false;
+    final total = (sectionTotal != null && sectionTotal > 0)
+        ? sectionTotal
+        : (existing?.sectionTotal ?? 0);
+    if (alreadyRead && total == (existing?.sectionTotal ?? 0)) return;
+
+    final now = DateTime.now();
+    final updated = ModuleProgress(
+      moduleId: moduleId,
+      quizScore: existing?.quizScore ?? 0,
+      bestQuizScore: existing?.bestQuizScore ?? 0,
+      readSectionIds: {...?existing?.readSectionIds, sectionId}.toList(),
+      sectionTotal: total,
+      viewedCittaIds: List<String>.from(existing?.viewedCittaIds ?? const []),
+      completedAt: existing?.completedAt,
+      reviewCount: existing?.reviewCount ?? 0,
+      consecutivePasses: existing?.consecutivePasses ?? 0,
+      easinessFactor: existing?.easinessFactor ?? 2.5,
+      lastReviewedAt: existing?.lastReviewedAt,
+      nextReviewDue: existing?.nextReviewDue,
+    );
+
+    state = _copyStateWith(
+      moduleProgress: {...state.moduleProgress, moduleId: updated},
+      lastStudied: now,
+      lastModuleId: moduleId,
+    );
+    _save();
+  }
+
+  /// Ghi một lần ÔN TẬP (tab Blur/Reveal tự chấm) vào SM-2 — KHÔNG đụng
+  /// điểm quiz hay tiến độ đọc. [score]: 0.0–100
+  /// (ví dụ: chưa nhớ → 40, đã nhớ → 90).
+  void recordReview(String moduleId, double score) {
+    assert(
+      score >= 0 && score <= 100,
+      'score phải trong khoảng 0–100, nhận được: $score',
+    );
+
+    final existing = state.moduleProgress[moduleId];
+    final sm2 = _computeSm2(
+      score: score,
+      consecutivePasses: existing?.consecutivePasses ?? 0,
+      previousEf: existing?.easinessFactor ?? 2.5,
+    );
+
+    final now = DateTime.now();
+    final updated = ModuleProgress(
+      moduleId: moduleId,
+      quizScore: existing?.quizScore ?? 0,
+      bestQuizScore: existing?.bestQuizScore ?? 0,
+      readSectionIds: List<String>.from(existing?.readSectionIds ?? const []),
+      sectionTotal: existing?.sectionTotal ?? 0,
+      viewedCittaIds: List<String>.from(existing?.viewedCittaIds ?? const []),
+      completedAt: existing?.completedAt,
       reviewCount: (existing?.reviewCount ?? 0) + 1,
       consecutivePasses: sm2.newConsecutivePasses,
       easinessFactor: sm2.newEf,
@@ -235,8 +330,10 @@ class ProgressNotifier extends StateNotifier<UserProgress> {
 
     final updated = ModuleProgress(
       moduleId: moduleId,
-      completionPercentage: existing?.completionPercentage ?? 0,
       quizScore: existing?.quizScore ?? 0,
+      bestQuizScore: existing?.bestQuizScore ?? 0,
+      readSectionIds: List<String>.from(existing?.readSectionIds ?? const []),
+      sectionTotal: existing?.sectionTotal ?? 0,
       viewedCittaIds: viewed.toList(),
       completedAt: existing?.completedAt,
       reviewCount: existing?.reviewCount ?? 0,
@@ -381,24 +478,28 @@ final progressProvider = StateNotifierProvider<ProgressNotifier, UserProgress>(
 /// KHÔNG được nhân thêm lần nào khác.
 ///
 /// **Quy ước dữ liệu:**
-/// - `ModuleProgress.completionPercentage` : 0.0–100.0 (thang quiz)
-/// - `overallProgressProvider`             : 0.0–1.0   (ratio chuẩn)
+/// - `ModuleProgress.completionPercentage` : 0.0–100.0 (tiến độ thực học:
+///   40% mục đã đọc + 60% điểm quiz tốt nhất; bản ghi cũ = điểm quiz)
+/// - `overallProgressProvider`             : 0.0–1.0   (ratio chuẩn, /
+///   tổng module của lộ trình)
 /// - UI display                            : `(ratio * 100).round()` → "92%"
 final overallProgressProvider = Provider<double>((ref) {
   final progress = ref.watch(progressProvider);
-  final modules = progress.moduleProgress;
 
-  if (modules.isEmpty) return 0.0;
+  // P0 fix (denominator): tính trên TẤT CẢ module của lộ trình — module
+  // chưa chạm tới góp 0% — thay vì trung bình trên các module đã chạm
+  // (trước đây: học xong 1 module là banner báo "Tiến độ học tập: 100%").
+  if (kStudyModules.isEmpty) return 0.0;
 
-  // completionPercentage ∈ [0, 100] → chia 100 → [0.0, 1.0]
-  final totalRatio = modules.values.fold<double>(
-    0.0,
-    (sum, m) => sum + (m.completionPercentage / 100.0).clamp(0.0, 1.0),
-  );
+  final totalRatio = kStudyModules.fold<double>(0.0, (sum, m) {
+    final pct =
+        progress.moduleProgress[m['id'] as String]?.completionPercentage ?? 0.0;
+    return sum + (pct / 100.0).clamp(0.0, 1.0);
+  });
 
   // Trả về tỷ lệ trung bình trong khoảng 0.0–1.0
   // UI: (overallProgress * 100).round() để hiển thị "%"
-  return (totalRatio / modules.length).clamp(0.0, 1.0);
+  return (totalRatio / kStudyModules.length).clamp(0.0, 1.0);
 });
 
 /// Tổng số bookmark (citta + cetasika).
@@ -407,23 +508,13 @@ final bookmarkCountProvider = Provider<int>((ref) {
   return p.bookmarkedCittaIds.length + p.bookmarkedCetasikaIds.length;
 });
 
-/// Số module đã hoàn thành (quizScore >= 80).
+/// Số module đã hoàn thành (tiến độ thực học >= 80).
+///
+/// P0: "đến hạn ôn" không còn một provider riêng — MỘT nguồn duy nhất là
+/// lịch SM-2 `nextReviewDue`, đọc qua `UserProgress.isModuleDueForReview`.
 final completedModuleCountProvider = Provider<int>((ref) {
   final p = ref.watch(progressProvider);
   return p.moduleProgress.values
       .where((m) => m.completionPercentage >= 80.0)
       .length;
-});
-
-/// Danh sách moduleId cần ôn tập hôm nay (SM-2).
-final dueForReviewProvider = Provider<List<String>>((ref) {
-  final p = ref.watch(progressProvider);
-  final now = DateTime.now();
-  return p.moduleProgress.entries
-      .where((e) {
-        final due = e.value.nextReviewDue;
-        return due != null && !due.isAfter(now);
-      })
-      .map((e) => e.key)
-      .toList();
 });
