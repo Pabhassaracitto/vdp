@@ -8,6 +8,11 @@ name: Analyze & Test
 
 on:
   workflow_dispatch:
+  # Event push dùng file workflow từ chính commit được push — không cần
+  # file có mặt trên default branch (khác workflow_dispatch/list API).
+  push:
+    branches:
+      - 'arena/**'
 
 permissions:
   contents: read
