@@ -1408,6 +1408,43 @@ class _CornerHeader extends ConsumerWidget {
 
 /// Một hàng tiêu đề Tâm bên trái (logic y hệt itemBuilder cũ, nay là
 /// widget tự watch — ListView.builder chỉ build ~15 hàng đang thấy).
+// ── A1 — menu ngữ cảnh khi nhấn giữ hàng/cột ─────────────────────────
+// Trước đây long-press nghe "âm thầm" hoàn toàn (chỉ có tấm hướng dẫn
+// một lần). Nay gesture mở ra một menu THẤY ĐƯỢC với hành động chính
+// "Nghe từ đây" (chuỗi l10n có sẵn listenFromHere — không thêm key).
+// Dùng showMenu cho MỌI nền tảng: tin cậy được, không chiếm gesture của
+// onTap chọn/chi tiết (CupertinoContextMenu tự gắn recognizer vào child
+// — rủi ro nuốt tap khi chưa test được trên máy thật).
+Future<void> _showListenMenu(BuildContext context, VoidCallback onListen) async {
+  HapticFeedback.selectionImpact().ignore();
+  final box = context.findRenderObject() as RenderBox;
+  final offset = box.localToGlobal(Offset.zero);
+  final selected = await showMenu<String>(
+    context: context,
+    // Góc trên-trái của item — showMenu tự kẹp trong màn hình.
+    position: RelativeRect.fromLTRB(
+      offset.dx,
+      offset.dy,
+      MediaQuery.sizeOf(context).width - offset.dx - box.size.width,
+      MediaQuery.sizeOf(context).height - offset.dy - box.size.height,
+    ),
+    items: [
+      PopupMenuItem<String>(
+        value: 'listen',
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.headphones_rounded, size: 20),
+            const SizedBox(width: 8),
+            Text(context.l10n.listenFromHere),
+          ],
+        ),
+      ),
+    ],
+  );
+  if (selected == 'listen') onListen();
+}
+
 class _CittaRowTile extends ConsumerWidget {
   const _CittaRowTile({
     required this.citta,
@@ -1448,8 +1485,8 @@ class _CittaRowTile extends ConsumerWidget {
         ref.read(selectedCittaProvider.notifier).state = isSel ? null : citta.id;
         if (!isSel) onOpenDetail();
       },
-      // Nhấn giữ hàng Tâm → nghe từ Tâm này (VDP 0.10.2).
-      onLongPress: onListen,
+      // A1: nhấn giữ → menu ngữ cảnh "Nghe từ đây" (thay cho nghe âm thầm).
+      onLongPress: () => _showListenMenu(context, onListen),
       child: CittaRowHeader(
         citta: citta,
         isSelected: isSel,
@@ -1525,8 +1562,8 @@ class _CetasikaHeaderTile extends ConsumerWidget {
             isSel ? null : cetasika.id;
         if (!isSel) onOpenDetail();
       },
-      // Nhấn giữ cột Tâm Sở → nghe từ Tâm Sở này.
-      onLongPress: onListen,
+      // A1: nhấn giữ → menu ngữ cảnh "Nghe từ đây" (thay cho nghe âm thầm).
+      onLongPress: () => _showListenMenu(context, onListen),
       child: CetasikaHeader(
         cetasika: cetasika,
         isSelected: isSel,

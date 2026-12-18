@@ -2,12 +2,12 @@
 //
 // VDP | Issue Web — hồi quy cho bug desktop-web của thanh nghe nổi toàn app
 // (GlobalAudioBubble):
-//   1. Tooltip ở 2 đầu thanh nằm NGOÀI Navigator (không có Overlay ancestor)
-//      → hover chuột trên web ném exception / treo input app. Fix: dỡ sạch
-//      Tooltip khỏi bubble (giữ Semantics). Test này hover bằng chuột qua
-//      từng nút ở 2 đầu thanh và kỳ vọng không exception — cùng một cơ chế
-//      với bug thật (trước fix, bơm chuột lên nút play/pause sẽ ném lỗi sau
-//      waitDuration của Tooltip).
+//   1. Tooltip cũ nằm NGOÀI Navigator (không có Overlay ancestor) → hover
+//      chuột trên web ném exception / treo input. Fix gốc (A3): bubble TỰ
+//      tạo Overlay riêng (_BubbleOverlay) và TRẢ LẠI tooltip cho các nút.
+//      Test này hover > waitDuration (500ms) để Tooltip thực sự dựng entry
+//      overlay — nếu overlay thiếu, đây chính là nơi ném lỗi (cùng cơ chế
+//      bug thật, flutter/flutter#142465).
 //   2. Bubble (ngoài Navigator nên không được Scaffold bảo vệ) đè vùng bấm
 //      của NavigationBar 5 tab → không đổi được tab. Fix (Cách A): khi route
 //      đáy (HomeScreen) đang ở trên cùng, bubble nâng đáy lên trên cả chiều
@@ -254,44 +254,45 @@ void main() {
 
   testWidgets(
     'hover chuột qua 2 đầu thanh nghe không ném exception '
-    '(tooltip overlay ngoài Navigator đã bị dỡ)',
+    '(tooltip nay có overlay riêng trong _BubbleOverlay)',
     (tester) async {
       await pumpApp(tester);
       expect(find.byKey(kGlobalAudioBubbleBarKey), findsOneWidget);
 
-      // Không còn Tooltip nào khả dĩ bên dưới bubble — khử hẳn con đường
-      // overlay ngoài Navigator thay vì vá từng nút.
+      // A3: tooltip đã trở lại — widget Tooltip tồn tại ngay dưới thanh
+      // (chưa hiện vì còn chờ waitDuration; entry overlay do _BubbleOverlay
+      // cung cấp khi hiện).
       expect(
         find.descendant(
           of: find.byKey(kGlobalAudioBubbleBarKey),
           matching: find.byType(Tooltip),
         ),
-        findsNothing,
+        findsWidgets,
       );
 
       final gesture =
           await tester.createGesture(kind: PointerDeviceKind.mouse);
       await gesture.addPointer();
 
-      // Đầu trái: nút play/pause (trước đây có tooltip trong IconButton.filled).
+      // Đầu trái: nút play/pause (tooltip đã trở lại trong IconButton.filled).
       await gesture.moveTo(tester.getCenter(
         find.byIcon(Icons.play_arrow_rounded),
       ));
-      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 800));
 
-      // Đầu phải: nút Ẩn rồi nút Đóng (trước đây bọc Tooltip).
+      // Đầu phải: nút Ẩn rồi nút Đóng (đã bọc Tooltip trở lại).
       await gesture.moveTo(tester.getCenter(
         find.byIcon(Icons.keyboard_arrow_down_rounded),
       ));
-      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 800));
       await gesture.moveTo(tester.getCenter(find.byIcon(Icons.close_rounded)));
-      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 800));
 
       // Giữa thanh — control của bug report: vùng vốn đã ổn.
       await gesture.moveTo(tester.getCenter(
         find.byKey(kGlobalAudioBubbleBarKey),
       ));
-      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 800));
 
       expect(tester.takeException(), isNull);
       await gesture.removePointer();
@@ -386,7 +387,7 @@ void main() {
 
   testWidgets(
     'cấp 2 của thanh nghe: mở ra chọn chế độ nghe (1 mục / tịnh tiến / lặp), '
-    'không Tooltip, và vẫn không đè NavigationBar',
+    'tooltip hoạt động, và vẫn không đè NavigationBar',
     (tester) async {
       tester.view.physicalSize = const Size(1366, 625);
       tester.view.devicePixelRatio = 1.0;
@@ -411,14 +412,13 @@ void main() {
       expect(find.text('Tịnh tiến'), findsOneWidget);
       expect(find.text('Lặp cả danh sách'), findsOneWidget);
 
-      // VDP | Issue Web: mở rộng KHÔNG được kéo Tooltip trở lại thanh
-      // (bubble nằm ngoài Navigator — không có Overlay).
+      // A3: cấp 2 có Tooltip (Bài trước/Bài kế, mục trước/sau…).
       expect(
         find.descendant(
           of: find.byKey(kGlobalAudioBubbleBarKey),
           matching: find.byType(Tooltip),
         ),
-        findsNothing,
+        findsWidgets,
       );
 
       // Chọn "Chỉ mục này" → state đổi ngay tại chỗ.
@@ -447,7 +447,7 @@ void main() {
   );
 
   testWidgets(
-    'dạng Ẩn: restore handle cũng nằm trên NavigationBar, không Tooltip, '
+    'dạng Ẩn: restore handle cũng nằm trên NavigationBar, có Tooltip, '
     'hover không exception và bấm hiện lại thanh được',
     (tester) async {
       await pumpApp(tester);
@@ -458,12 +458,13 @@ void main() {
 
       expect(find.byKey(kGlobalAudioBubbleRestoreKey), findsOneWidget);
       expect(find.byKey(kGlobalAudioBubbleBarKey), findsNothing);
+      // A3: handle có Tooltip (audioFloatingRestore).
       expect(
         find.descendant(
           of: find.byKey(kGlobalAudioBubbleRestoreKey),
           matching: find.byType(Tooltip),
         ),
-        findsNothing,
+        findsWidgets,
       );
 
       // Handle (neo góc dưới-phải) cũng không được đè vùng bấm của các tab.
@@ -480,7 +481,7 @@ void main() {
       await gesture.moveTo(tester.getCenter(
         find.byKey(kGlobalAudioBubbleRestoreKey),
       ));
-      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 800));
       expect(tester.takeException(), isNull);
 
       // Bấm handle → hiện lại thanh đầy đủ.

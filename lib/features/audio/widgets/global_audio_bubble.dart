@@ -24,7 +24,9 @@
 //   1. Bubble nâng đáy lên `navBarHeight + kAudioBubbleBottomMargin` khi các
 //      tab home đang hiển thị (homeTabsVisibleProvider), neo đáy như cũ trên
 //      các route đẩy lên — xem `features/home/home_tab_index.dart`;
-//   2. KHÔNG dùng Tooltip ở đây — accessibility vẫn đầy đủ qua Semantics.
+//   2. A3: TRẢ LẠI Tooltip cho chuột (desktop/web) — bubble TỰ có overlay
+//      riêng (_BubbleOverlay) nên tooltip không còn treo input ngoài
+//      Navigator; Semantics vẫn đầy đủ cho mobile/screen reader.
 //
 // VDP | Issue đa nền tảng (mobile/Android): provider ở trên được đồng bộ
 // qua RouteAware + ghi TRÌ HOÃN ra microtask — trên desktop-web mọi thứ
@@ -156,6 +158,11 @@ class _GlobalAudioBubbleState extends ConsumerState<GlobalAudioBubble> {
 
   @override
   Widget build(BuildContext context) {
+    // A3: mọi nội dung đi qua overlay riêng để Tooltip có chỗ vẽ.
+    return _BubbleOverlay(child: _buildContent(context));
+  }
+
+  Widget _buildContent(BuildContext context) {
     final state = ref.watch(audioPlayerProvider);
     if (!state.hasSession) return const SizedBox.shrink();
 
@@ -175,7 +182,12 @@ class _GlobalAudioBubbleState extends ConsumerState<GlobalAudioBubble> {
     // home đang ở trên cùng). Lớp thứ hai tự chữa được trường hợp provider
     // kẹt false trên mobile — khi đó thanh vẫn nhường NavigationBar thay vì
     // che vùng bấm của các tab.
-    final navBarHeight = theme.navigationBarTheme.height ?? 80.0;
+    // A2 — iOS/macOS: CupertinoTabBar cao 49pt (HIG) → neo đúng đáy thay
+    // vì lệch ~31pt so với NavigationBar M3 (80pt).
+    final navBarHeight = defaultTargetPlatform == TargetPlatform.iOS ||
+            defaultTargetPlatform == TargetPlatform.macOS
+        ? 49.0
+        : theme.navigationBarTheme.height ?? 80.0;
     // watch UNCONDITIONAL trước — nếu để ref.watch nằm sau `||` thì short-
     // circuit sẽ bỏ qua nó khi homeRouteIsTop = true → mất subscription →
     // bubble không rebuild khi provider đổi (route đẩy lên bị trễ layout).
@@ -233,10 +245,12 @@ class _GlobalAudioBubbleState extends ConsumerState<GlobalAudioBubble> {
                   Semantics(
                     button: true,
                     label: state.isPlaying ? context.l10n.pauseAudio : context.l10n.playAudio,
-                    // VDP | Issue Web: KHÔNG thêm lại tham số `tooltip:` —
-                    // bubble nằm ngoài Navigator nên không có Overlay cho nó;
-                    // Semantics phía trên đã đủ cho accessibility.
+                    // A3: `tooltip:` TRỞ LẠI — gốc lỗi cũ (bubble ngoài
+                    // Navigator) đã được _BubbleOverlay giải quyết.
                     child: IconButton.filled(
+                      tooltip: state.isPlaying
+                          ? context.l10n.pauseAudio
+                          : context.l10n.playAudio,
                       // B2: rung khi play/pause; B1: fg = onPrimary — trên
                       // dark (primary nâu-sáng) màu trắng sẽ không đủ tương
                       // phản, HC (primary vàng) cũng vậy.
@@ -294,6 +308,9 @@ class _GlobalAudioBubbleState extends ConsumerState<GlobalAudioBubble> {
                         ? context.l10n.audioBubbleCollapse
                         : context.l10n.audioBubbleExpand,
                     child: IconButton(
+                      tooltip: _expanded
+                          ? context.l10n.audioBubbleCollapse
+                          : context.l10n.audioBubbleExpand,
                       onPressed: () {
                         // B2: rung khi mở/đóng cấp 2.
                         HapticFeedback.selectionImpact().ignore();
@@ -309,13 +326,14 @@ class _GlobalAudioBubbleState extends ConsumerState<GlobalAudioBubble> {
                       ),
                     ),
                   ),
-                  // VDP | Issue Web: các nút ở 2 đầu thanh KHÔNG bọc Tooltip
-                  // (hover chuột trên web kích tooltip overlay ngoài Navigator
-                  // → treo toàn bộ input app). Semantics giữ nguyên.
+                  // A3: các nút ở 2 đầu thanh TRỞ LẠI Tooltip — bubble tự
+                  // có overlay riêng (_BubbleOverlay), không còn treo input.
+                  // Semantics giữ nguyên cho mobile.
                   Semantics(
                     button: true,
                     label: context.l10n.audioFloatingHide,
                     child: IconButton(
+                      tooltip: context.l10n.audioFloatingHide,
                       onPressed: notifier.hideBubble,
                       // P0-C: vùng bấm ≥44 (HIG).
                       constraints:
@@ -327,6 +345,7 @@ class _GlobalAudioBubbleState extends ConsumerState<GlobalAudioBubble> {
                     button: true,
                     label: context.l10n.audioFloatingClose,
                     child: IconButton(
+                      tooltip: context.l10n.audioFloatingClose,
                       onPressed: notifier.closeSession,
                       // P0-C: vùng bấm ≥44 (HIG).
                       constraints:
@@ -413,12 +432,13 @@ class _ExpandedControls extends StatelessWidget {
         Row(
           children: [
             // Bài trước (module) — chỉ cho phiên study, disable khi ở đầu lộ trình
-            // VDP | Issue Web: KHÔNG dùng Tooltip (bubble ngoài Navigator)
+            // A3: Tooltip trở lại — overlay riêng trong _BubbleOverlay.
             Semantics(
               button: true,
               enabled: hasPreviousLesson,
               label: 'Bài trước',
               child: IconButton(
+                tooltip: 'Bài trước',
                 onPressed: onPreviousLesson,
                 iconSize: 20,
                 // P0-C: vùng bấm ≥44 (HIG).
@@ -432,6 +452,7 @@ class _ExpandedControls extends StatelessWidget {
               button: true,
               label: context.l10n.previousTrack,
               child: IconButton(
+                tooltip: context.l10n.previousTrack,
                 onPressed: onPrevious,
                 iconSize: 22,
                 // P0-C: vùng bấm ≥44 (HIG).
@@ -445,6 +466,7 @@ class _ExpandedControls extends StatelessWidget {
               button: true,
               label: context.l10n.next,
               child: IconButton(
+                tooltip: context.l10n.next,
                 onPressed: onNext,
                 iconSize: 22,
                 // P0-C: vùng bấm ≥44 (HIG).
@@ -459,6 +481,7 @@ class _ExpandedControls extends StatelessWidget {
               enabled: hasNextLesson,
               label: 'Bài kế',
               child: IconButton(
+                tooltip: 'Bài kế',
                 onPressed: onNextLesson,
                 iconSize: 20,
                 // P0-C: vùng bấm ≥44 (HIG).
@@ -562,11 +585,12 @@ class _RestoreHandle extends StatelessWidget {
         child: Padding(
           // +4 so với thanh đầy đủ: giữ đúng nhịp thụt của bản gốc (14 = 10+4).
           padding: EdgeInsets.fromLTRB(0, 0, 14, bottomGap + 4),
-          child: Semantics(
-            button: true,
-            label: context.l10n.audioFloatingRestore,
-            // VDP | Issue Web: không Tooltip (cùng một lý do với thanh đầy đủ —
-            // không có Overlay ancestor ngoài Navigator).
+          // A3: Tooltip trở lại — _BubbleOverlay cho bubble overlay riêng.
+          child: Tooltip(
+            message: context.l10n.audioFloatingRestore,
+            child: Semantics(
+              button: true,
+              label: context.l10n.audioFloatingRestore,
               child: Material(
                 key: kGlobalAudioBubbleRestoreKey,
                 color: color,
@@ -587,9 +611,49 @@ class _RestoreHandle extends StatelessWidget {
                   ),
                 ),
               ),
+            ),
           ),
         ),
       ),
     );
   }
+}
+
+// ── A3 — overlay riêng cho Tooltip của bubble ─────────────────────────
+// Bubble nằm NGOÀI subtree của Navigator nên Tooltip cũ không có overlay
+// ancestor → hover chuột treo input (flutter/flutter#142465). Đây là
+// Overlay CỦA BUBBLE: Tooltip tìm thấy nó qua Overlay.of(context) và
+// vẽ entry tooltip vào đây (entry do Tooltip tự dọn khi unmount).
+// Overlay trong suốt, nén theo constraint full-screen của Align → tooltip
+// vẫn vào đúng vị trí; nội dung đi qua entry nên mọi rebuild của bubble
+// đều được đẩy vào overlay bằng markNeedsBuild.
+class _BubbleOverlay extends StatefulWidget {
+  const _BubbleOverlay({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_BubbleOverlay> createState() => _BubbleOverlayState();
+}
+
+class _BubbleOverlayState extends State<_BubbleOverlay> {
+  late final OverlayEntry _entry;
+  Widget? _latest;
+
+  @override
+  void initState() {
+    super.initState();
+    _latest = widget.child;
+    _entry = OverlayEntry(builder: (_) => _latest!);
+  }
+
+  @override
+  void didUpdateWidget(covariant _BubbleOverlay oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _latest = widget.child;
+    _entry.markNeedsBuild();
+  }
+
+  @override
+  Widget build(BuildContext context) => Overlay(initialEntries: [_entry]);
 }

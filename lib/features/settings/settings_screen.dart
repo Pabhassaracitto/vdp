@@ -60,7 +60,9 @@ class SettingsScreen extends ConsumerWidget {
           _SectionDivider('🌐 ${context.l10n.languageSection}'),
           const LanguageSettingsSection(),
           _SectionDivider('♿ ${context.l10n.settingsAccessibility}'),
-          SwitchListTile(
+          // A2: .adaptive — iOS/macOS tự渲染 CupertinoSwitch, Android giữ
+          // Switch Material như cũ (một code path, không nhánh platform).
+          SwitchListTile.adaptive(
             title: Text(context.l10n.highContrastMode),
             subtitle: Text(context.l10n.highContrastSubtitle),
             value: settings.highContrastMode,
@@ -70,7 +72,7 @@ class SettingsScreen extends ConsumerWidget {
             },
             secondary: const Icon(Icons.contrast),
           ),
-          SwitchListTile(
+          SwitchListTile.adaptive(
             title: Text(context.l10n.screenReaderHints),
             subtitle: Text(context.l10n.screenReaderHintsSubtitle),
             value: settings.screenReaderHints,
@@ -138,7 +140,7 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           _SectionDivider('📊 ${context.l10n.studyProgress}'),
-          SwitchListTile(
+          SwitchListTile.adaptive(
             title: Text(context.l10n.unlockAllLessons),
             subtitle: Text(context.l10n.unlockAllLessonsSubtitle),
             value: progress.allModulesUnlocked,
@@ -330,14 +332,14 @@ class _KaraokeSettingsSection extends ConsumerWidget {
 
     return Column(
       children: [
-        SwitchListTile(
+        SwitchListTile.adaptive(
           title: Text(context.l10n.karaokeModeTitle),
           subtitle: Text(context.l10n.karaokeModeSubtitle),
           value: karaoke.karaokeEnabled,
           onChanged: notifier.setKaraokeEnabled,
           secondary: const Icon(Icons.lyrics_outlined),
         ),
-        SwitchListTile(
+        SwitchListTile.adaptive(
           title: Text(context.l10n.karaokeLineHighlightTitle),
           subtitle: Text(context.l10n.karaokeLineHighlightSubtitle),
           value: karaoke.lineHighlightEnabled,
@@ -346,7 +348,7 @@ class _KaraokeSettingsSection extends ConsumerWidget {
           onChanged: karaoke.karaokeEnabled ? notifier.setLineHighlightEnabled : null,
           secondary: const Icon(Icons.horizontal_rule_rounded),
         ),
-        SwitchListTile(
+        SwitchListTile.adaptive(
           title: Text(context.l10n.karaokeWordHighlightTitle),
           subtitle: Text(context.l10n.karaokeWordHighlightSubtitle),
           value: karaoke.wordHighlightEnabled,

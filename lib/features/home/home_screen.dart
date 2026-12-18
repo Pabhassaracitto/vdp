@@ -3,6 +3,7 @@
 
 import 'dart:async';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -102,38 +103,59 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       return _ErrorScreen(message: context.l10n.invalidDataDescription);
     }
 
+    // A2 — thanh tab ADAPTIVE: iOS/macOS dùng CupertinoTabBar (HIG: cao
+    // 49pt, icon + nhãn, không pill indicator); các nền tảng khác giữ
+    // NavigationBar M3. Cùng một handler cho cả hai: bấm lại tab hiện
+    // tại = go-to-top (P0-C).
+    void onSelect(int i) {
+      // B2: rung chọn nhẹ khi đổi tab / bấm lại tab (feedback tức thì).
+      HapticFeedback.selectionImpact().ignore();
+      if (i == tab) {
+        // P0-C: bấm lại đúng tab đang mở → go-to-top (quy ước chuẩn,
+        // thay mini-FAB cũ). Chỉ tick; màn hình tự lắng nghe.
+        ref.read(homeTabReTapTickProvider.notifier).state++;
+      } else {
+        ref.read(homeTabIndexProvider.notifier).state = i;
+      }
+    }
+
+    final scheme = Theme.of(context).colorScheme;
+    final bool cupertinoBar = defaultTargetPlatform == TargetPlatform.iOS ||
+        defaultTargetPlatform == TargetPlatform.macOS;
+
     return Scaffold(
       body: IndexedStack(
         index: tab,
         children: tabs.map((t) => t.widget).toList(),
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: tab,
-        onDestinationSelected: (i) {
-          // B2: rung chọn nhẹ khi đổi tab / bấm lại tab (feedback tức thì).
-          HapticFeedback.selectionImpact().ignore();
-          if (i == tab) {
-            // P0-C: bấm lại đúng tab đang mở → go-to-top (quy ước chuẩn,
-            // thay mini-FAB cũ). Chỉ tick; màn hình tự lắng nghe.
-            ref.read(homeTabReTapTickProvider.notifier).state++;
-          } else {
-            ref.read(homeTabIndexProvider.notifier).state = i;
-          }
-        },
-        // B1: để colorScheme quyết định cho CẢ BA theme — trắng (sáng),
-        // đen (HC), nâu-tối (dark); indicator/icon chọn tự theo primary
-        // của từng theme (sáng=nâu, HC=vàng, tối= nâu sáng).
-        backgroundColor: Theme.of(context).colorScheme.surface,
-        indicatorColor:
-            Theme.of(context).colorScheme.primary.withOpacity(0.12),
-        destinations: tabs
-            .map((t) => NavigationDestination(
-                  icon: Icon(t.icon),
-                  label: t.label,
-                  selectedIcon: Icon(t.icon),
-                ))
-            .toList(),
-      ),
+      bottomNavigationBar: cupertinoBar
+          ? CupertinoTabBar(
+              currentIndex: tab,
+              onTap: onSelect,
+              backgroundColor: scheme.surface,
+              activeColor: scheme.primary,
+              inactiveColor: scheme.onSurfaceVariant,
+              items: [
+                for (final t in tabs)
+                  BottomNavigationBarItem(icon: Icon(t.icon), label: t.label),
+              ],
+            )
+          : NavigationBar(
+              selectedIndex: tab,
+              onDestinationSelected: onSelect,
+              // B1: để colorScheme quyết định cho CẢ BA theme — trắng
+              // (sáng), đen (HC), nâu-tối (dark); indicator/icon chọn tự
+              // theo primary của từng theme.
+              backgroundColor: scheme.surface,
+              indicatorColor: scheme.primary.withOpacity(0.12),
+              destinations: tabs
+                  .map((t) => NavigationDestination(
+                        icon: Icon(t.icon),
+                        label: t.label,
+                        selectedIcon: Icon(t.icon),
+                      ))
+                  .toList(),
+            ),
     );
   }
 }
