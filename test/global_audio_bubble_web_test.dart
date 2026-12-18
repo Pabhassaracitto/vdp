@@ -458,9 +458,10 @@ void main() {
 
       expect(find.byKey(kGlobalAudioBubbleRestoreKey), findsOneWidget);
       expect(find.byKey(kGlobalAudioBubbleBarKey), findsNothing);
-      // A3: handle có Tooltip (audioFloatingRestore).
+      // A3: handle có Tooltip (audioFloatingRestore) — key nằm TRÊN Material
+      // bên trong Semantics nên Tooltip là ANCESTOR, không phải descendant.
       expect(
-        find.descendant(
+        find.ancestor(
           of: find.byKey(kGlobalAudioBubbleRestoreKey),
           matching: find.byType(Tooltip),
         ),
