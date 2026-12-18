@@ -1452,12 +1452,20 @@ Widget _wrapListenContextMenu(BuildContext context, Widget child, VoidCallback o
   return CupertinoContextMenu(
     actions: [
       CupertinoContextMenuAction(
-        leadingIcon: const Icon(Icons.headphones_rounded),
         onPressed: () {
           Navigator.pop(context);
           onListen();
         },
-        child: Text(context.l10n.listenFromHere),
+        // iOS không có leadingIcon trong CupertinoContextMenuAction (stable
+        // hiện tại) → đặt icon ngay trong child.
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.headphones_rounded, size: 20),
+            const SizedBox(width: 8),
+            Text(context.l10n.listenFromHere),
+          ],
+        ),
       ),
     ],
     child: child,

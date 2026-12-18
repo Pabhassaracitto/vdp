@@ -206,56 +206,6 @@ class SettingsScreen extends ConsumerWidget {
         subtitle: Text(_SettingsUiText.editorialPrinciplesSummary(context)),
       ),
       const SizedBox(height: 40),
-    ],
-  ),
-);
-  }
-
-  Widget _buildAppHeader(BuildContext context) {
-return Container(
-  padding: const EdgeInsets.all(24),
-  decoration: const BoxDecoration(
-    gradient: LinearGradient(
-      colors: [VdpColors.primary, VdpColors.primaryLight],
-      begin: AlignmentDirectional.topStart,
-      end: AlignmentDirectional.bottomEnd,
-    ),
-  ),
-  child: Row(
-    children: [
-      Container(
-        width: 64,
-        height: 64,
-        decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.15),
-          shape: BoxShape.circle,
-        ),
-        alignment: Alignment.center,
-        child: const Text('☸', style: TextStyle(fontSize: 36)),
-      ),
-      const SizedBox(width: 16),
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              context.l10n.appName,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 22,
-                fontWeight: FontWeight.w900,
-              ),
-            ),
-            Text(
-              context.l10n.appTagline,
-              style: const TextStyle(
-                color: Colors.white70,
-                fontSize: 13,
-              ),
-            ),
-          ],
-        ),
-      ),
     ];
 
     if (cupertinoNav) {
@@ -280,6 +230,56 @@ return Container(
         ),
       ),
       body: ListView(children: bodyChildren),
+    );
+  }
+
+  Widget _buildAppHeader(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          colors: [VdpColors.primary, VdpColors.primaryLight],
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
+        ),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 64,
+            height: 64,
+            decoration: BoxDecoration(
+              color: Colors.white.withOpacity(0.15),
+              shape: BoxShape.circle,
+            ),
+            alignment: Alignment.center,
+            child: const Text('☸', style: TextStyle(fontSize: 36)),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  context.l10n.appName,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                Text(
+                  context.l10n.appTagline,
+                  style: const TextStyle(
+                    color: Colors.white70,
+                    fontSize: 13,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 
