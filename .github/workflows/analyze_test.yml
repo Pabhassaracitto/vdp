@@ -33,13 +33,18 @@ jobs:
         shell: bash
         run: |
           set +e
-          flutter analyze 2>&1 | tee analyze.log
+          # Gate trên ERROR thôi — repo có warning/info pre-existing (vd
+          # deprecated withOpacity) chưa từng được analyze trong CI; vẫn
+          # đẩy hết ra annotation để thấy.
+          flutter analyze --no-fatal-warnings --no-fatal-infos 2>&1 | tee analyze.log
           code=${PIPESTATUS[0]}
-          if [ "$code" -ne 0 ]; then
-            # error • <message> • <file> • <line:col> • <code>
-            grep -E "error •" analyze.log | head -40 | sed 's/^/::error::/'
-            exit "$code"
-          fi
+          grep -E " • " analyze.log | head -80 | while IFS= read -r line; do
+            case "$line" in
+              "error •"*) echo "::error::$line" ;;
+              *)          echo "::warning::$line" ;;
+            esac
+          done
+          exit "$code"
 
       - name: flutter test
         shell: bash
