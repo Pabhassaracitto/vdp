@@ -1,0 +1,48 @@
+name: Analyze & Test
+
+# Chạy flutter analyze + flutter test và ĐẨY LỖI ra GitHub annotations
+# (::error:: — đọc được qua api.github.com) thay vì chỉ giữ trong log trên
+# blob storage ngoài. Dùng tay (workflow_dispatch) để kiểm chứng một nhánh
+# trước khi release — sandbox không có Flutter SDK nên CI là nơi duy nhất
+# chạy được analyze/test.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze-test:
+    name: flutter analyze + flutter test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+      - run: flutter pub get
+
+      - name: flutter analyze
+        shell: bash
+        run: |
+          set +e
+          flutter analyze 2>&1 | tee analyze.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            # error • <message> • <file> • <line:col> • <code>
+            grep -E "error •" analyze.log | head -40 | sed 's/^/::error::/'
+            exit "$code"
+          fi
+
+      - name: flutter test
+        shell: bash
+        run: |
+          set +e
+          flutter test --reporter compact 2>&1 | tee test.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            head -120 test.log | sed 's/^/::error::/'
+            exit "$code"
+          fi
