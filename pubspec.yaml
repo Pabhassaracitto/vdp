@@ -1,6 +1,6 @@
 name: vdp_app
 description: AbhiDhamma - an interactive Abhidhamma study app based on the King Milanda A curriculum
-version: 0.10.4+8
+version: 0.11.0-beta.1+9
 publish_to: 'none'
 
 environment:

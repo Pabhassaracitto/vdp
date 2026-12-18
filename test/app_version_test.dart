@@ -15,10 +15,10 @@ void main() {
   test('appVersionName khớp version name trong pubspec.yaml', () {
     final pubspec = File('pubspec.yaml').readAsStringSync();
     final match =
-        RegExp(r'^version:\s*(\d+\.\d+\.\d+)\+(\d+)', multiLine: true)
+        RegExp(r'^version:\s*(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)\+(\d+)', multiLine: true)
             .firstMatch(pubspec);
     expect(match, isNotNull,
-        reason: 'pubspec.yaml phải khai báo version: x.y.z+n');
+        reason: 'pubspec.yaml phải khai báo version: x.y.z+n (beta: x.y.z-beta.n+m)');
     expect(appVersionName, match!.group(1),
         reason:
             'Cài đặt hiển thị $appVersionName nhưng pubspec build ${match.group(1)}');
@@ -27,7 +27,7 @@ void main() {
   test('build number là số nguyên dương tăng dần', () {
     final pubspec = File('pubspec.yaml').readAsStringSync();
     final match =
-        RegExp(r'^version:\s*(\d+\.\d+\.\d+)\+(\d+)', multiLine: true)
+        RegExp(r'^version:\s*(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)\+(\d+)', multiLine: true)
             .firstMatch(pubspec);
     final build = int.parse(match!.group(2)!);
     expect(build, greaterThan(0));
