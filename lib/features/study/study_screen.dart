@@ -12,6 +12,7 @@ import '../../data/models/study_module.dart';
 import '../../data/repositories/vdp_repository.dart';
 import '../../l10n/l10n.dart';
 import '../../shared/providers/progress_provider.dart';
+import '../../shared/widgets/adaptive_dialog.dart';
 import 'module_detail_screen.dart';
 import '../audio/widgets/continue_listening_card.dart';
 
@@ -510,39 +511,22 @@ class _NotesList extends StatelessWidget {
   }
 
   void _confirmDelete(BuildContext context, String key) {
-    showDialog(
+    // A2 — hộp thoại thích ứng: CupertinoAlertDialog trên iOS/macOS.
+    showAdaptiveDialog<void>(
       context: context,
-      builder: (_) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text(
-          context.l10n.deleteNoteQuestion,
-          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+      title: context.l10n.deleteNoteQuestion,
+      content: Text(context.l10n.deleteNoteWarning),
+      actions: [
+        AdaptiveDialogAction.pop(context.l10n.cancel, null),
+        AdaptiveDialogAction.run(
+          context.l10n.delete,
+          (dialogContext) {
+            Navigator.pop(dialogContext);
+            onDelete(key);
+          },
+          destructive: true,
         ),
-        content: Text(
-          context.l10n.deleteNoteWarning,
-          style: TextStyle(fontSize: 14),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(context.l10n.cancel),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.pop(context);
-              onDelete(key);
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.red.shade400,
-              foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
-            child: Text(context.l10n.delete),
-          ),
-        ],
-      ),
+      ],
     );
   }
 }
@@ -758,7 +742,7 @@ void _showNoteEditor(
   required String label,
   String? existingNote,
 }) {
-  showDialog(
+  showPlatformDialog(
     context: context,
     barrierDismissible: false,
     builder: (_) => _NoteEditorDialog(

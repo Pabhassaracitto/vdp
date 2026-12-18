@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import '../../shared/widgets/adaptive_dialog.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
@@ -133,39 +135,38 @@ Future<void> showSafeLanguagePicker(
   final displayName = selection.systemDefault
       ? context.l10n.systemDefault
       : selection.language!.safeDisplayName;
-  final accepted = await showDialog<bool>(
+  final accepted = await showAdaptiveDialog<bool>(
         context: context,
-        builder: (dialogContext) => AlertDialog(
-          icon: const Icon(Icons.language_rounded),
-          title: Text(context.l10n.languageChangePreviewTitle),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(context.l10n.languageChangePreviewBody(displayName)),
-              const SizedBox(height: 12),
-              Directionality(
-                textDirection: TextDirection.ltr,
-                child: Text(
-                  displayName,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
+        title: context.l10n.languageChangePreviewTitle,
+        icon: const Icon(Icons.language_rounded),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(context.l10n.languageChangePreviewBody(displayName)),
+            const SizedBox(height: 12),
+            Directionality(
+              textDirection: TextDirection.ltr,
+              child: Text(
+                displayName,
+                style: Theme.of(context).textTheme.titleMedium,
               ),
-            ],
-          ),
-          actions: [
-            TextButton.icon(
-              onPressed: () => Navigator.pop(dialogContext, false),
-              icon: const Icon(Icons.arrow_back),
-              label: Text(context.l10n.cancel),
-            ),
-            FilledButton.icon(
-              onPressed: () => Navigator.pop(dialogContext, true),
-              icon: const Icon(Icons.check),
-              label: Text(context.l10n.apply),
             ),
           ],
         ),
+        actions: [
+          AdaptiveDialogAction.pop(
+            context.l10n.cancel,
+            false,
+            icon: const Icon(Icons.arrow_back, size: 18),
+          ),
+          AdaptiveDialogAction.pop(
+            context.l10n.apply,
+            true,
+            icon: const Icon(Icons.check, size: 18),
+            prominent: true,
+          ),
+        ],
       ) ??
       false;
   if (!accepted || !context.mounted) return;

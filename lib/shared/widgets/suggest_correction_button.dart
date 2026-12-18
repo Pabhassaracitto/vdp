@@ -5,6 +5,8 @@
 // Link duyệt cho vị lớn: https://pabhassaracitto.github.io/vdp/#/review?locale=<tag>&key=<paliKey>
 
 import 'package:flutter/material.dart';
+
+import 'adaptive_dialog.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/localization/content_languages.dart';
@@ -78,12 +80,11 @@ _Gửi từ nút "Đề xuất hiệu đính" trong app (web). Người duyệt 
     final suggestionCtrl = TextEditingController();
     final reasonCtrl = TextEditingController();
 
-    await showDialog<void>(
+    await showAdaptiveDialog<void>(
       context: context,
       barrierDismissible: false,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Đề xuất hiệu đính'),
-        content: SingleChildScrollView(
+      title: 'Đề xuất hiệu đính',
+      content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -140,20 +141,20 @@ _Gửi từ nút "Đề xuất hiệu đính" trong app (web). Người duyệt 
             ],
           ),
         ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Hủy')),
-          FilledButton.icon(
-            onPressed: () {
-              final suggestion = suggestionCtrl.text.trim();
-              if (suggestion.isEmpty) return;
-              Navigator.pop(ctx);
-              _handleSubmit(context, suggestion, reasonCtrl.text.trim());
-            },
-            icon: const Icon(Icons.send_rounded, size: 16),
-            label: const Text('Gửi'),
-          ),
-        ],
-      ),
+      actions: [
+        AdaptiveDialogAction.pop('Hủy', null),
+        AdaptiveDialogAction.run(
+          'Gửi',
+          (dialogContext) {
+            final suggestion = suggestionCtrl.text.trim();
+            if (suggestion.isEmpty) return;
+            Navigator.pop(dialogContext);
+            _handleSubmit(context, suggestion, reasonCtrl.text.trim());
+          },
+          icon: const Icon(Icons.send_rounded, size: 16),
+          prominent: true,
+        ),
+      ],
     );
   }
 
@@ -182,27 +183,25 @@ _Gửi từ nút "Đề xuất hiệu đính" trong app (web). Người duyệt 
     } catch (_) {}
 
     if (!context.mounted) return;
-    showDialog<void>(
+    showAdaptiveDialog<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Cảm ơn — đã ghi nhận đề xuất'),
-        content: SelectableText(
+      title: 'Cảm ơn — đã ghi nhận đề xuất',
+      content: SelectableText(
           'Đề xuất cho ${_linearIssue()} đã được chuẩn bị.\n\nLink cho vị duyệt: ${_reviewUrl()}\n\nĐã copy nội dung. Hãy dán vào GitHub issue vừa mở (hoặc gửi link cho vị duyệt $localeTag).',
           style: const TextStyle(fontSize: 13),
         ),
-        actions: [
-          TextButton(
-            onPressed: () async {
-              await Clipboard.setData(ClipboardData(text: _reviewUrl()));
-              if (ctx.mounted) {
-                ScaffoldMessenger.of(ctx).showSnackBar(const SnackBar(content: Text('Đã copy link')));
-              }
-            },
-            child: const Text('Copy link'),
-          ),
-          FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('Xong')),
-        ],
-      ),
+      actions: [
+        AdaptiveDialogAction.run(
+          'Copy link',
+          (dialogContext) async {
+            await Clipboard.setData(ClipboardData(text: _reviewUrl()));
+            if (dialogContext.mounted) {
+              ScaffoldMessenger.of(dialogContext).showSnackBar(const SnackBar(content: Text('Đã copy link')));
+            }
+          },
+        ),
+        AdaptiveDialogAction.pop('Xong', null, prominent: true),
+      ],
     );
   }
 

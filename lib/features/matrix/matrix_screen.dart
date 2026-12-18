@@ -3,6 +3,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,6 +17,7 @@ import '../../data/models/cetasika_model.dart';
 import '../../data/models/citta_model.dart';
 import '../../data/repositories/vdp_repository.dart';
 import '../../shared/providers/progress_provider.dart';
+import '../../shared/widgets/adaptive_dialog.dart';
 import '../../shared/widgets/association_cell.dart';
 import '../../shared/widgets/cetasika_header.dart';
 import '../../shared/widgets/citta_row_header.dart';
@@ -1009,11 +1011,11 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
   }
 
   void _showHelp(BuildContext ctx) {
-    showDialog<void>(
+    // A2 — hộp thoại thích ứng: CupertinoAlertDialog trên iOS/macOS.
+    showAdaptiveDialog<void>(
       context: ctx,
-      builder: (_) => AlertDialog(
-        title: Text(ctx.l10n.matrixHelpTitle),
-        content: SingleChildScrollView(
+      title: ctx.l10n.matrixHelpTitle,
+      content: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
@@ -1048,31 +1050,26 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
             ],
           ),
         ),
-        actions: [
-          TextButton.icon(
-            onPressed: () {
-              Navigator.pop(ctx);
-              _showPlayModeSheet();
-            },
-            icon: const Icon(Icons.hearing_rounded, size: 18),
-            label: Text(ctx.l10n.playModeTitle),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(ctx.l10n.understood),
-          ),
-        ],
-      ),
+      actions: [
+        AdaptiveDialogAction.run(
+          ctx.l10n.playModeTitle,
+          (dialogContext) {
+            Navigator.pop(dialogContext);
+            _showPlayModeSheet();
+          },
+          icon: const Icon(Icons.hearing_rounded, size: 18),
+        ),
+        AdaptiveDialogAction.pop(ctx.l10n.understood, null),
+      ],
     );
   }
 
   void _showWarnings(VdpDataState dataState) {
-
-    showDialog(
+    // A2 — hộp thoại thích ứng: CupertinoAlertDialog trên iOS/macOS.
+    showAdaptiveDialog<void>(
       context: context,
-      builder: (_) => AlertDialog(
-        title: Text(context.l10n.dataWarningTitle),
-        content: SingleChildScrollView(
+      title: context.l10n.dataWarningTitle,
+      content: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
@@ -1097,13 +1094,9 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
                 .toList(),
           ),
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(context.l10n.close),
-          ),
-        ],
-      ),
+      actions: [
+        AdaptiveDialogAction.pop(context.l10n.close, null),
+      ],
     );
   }
 }
@@ -1445,6 +1438,31 @@ Future<void> _showListenMenu(BuildContext context, VoidCallback onListen) async 
   if (selected == 'listen') onListen();
 }
 
+/// A1 — nền tảng dùng CupertinoContextMenu cho nhấn giữ hàng/cột.
+bool get _isCupertinoMenuPlatform =>
+    defaultTargetPlatform == TargetPlatform.iOS ||
+    defaultTargetPlatform == TargetPlatform.macOS;
+
+/// A1 — bọc tile bằng CupertinoContextMenu trên iOS/macOS (menu sheet
+/// native, haptic có sẵn); các nền tảng khác giữ showMenu trong InkWell.
+/// CupertinoContextMenuAction KHÔNG tự đóng menu → tự pop rồi mới nghe.
+Widget _wrapListenContextMenu(BuildContext context, Widget child, VoidCallback onListen) {
+  if (!_isCupertinoMenuPlatform) return child;
+  return CupertinoContextMenu(
+    actions: [
+      CupertinoContextMenuAction(
+        leadingIcon: const Icon(Icons.headphones_rounded),
+        onPressed: () {
+          Navigator.pop(context);
+          onListen();
+        },
+        child: Text(context.l10n.listenFromHere),
+      ),
+    ],
+    child: child,
+  );
+}
+
 class _CittaRowTile extends ConsumerWidget {
   const _CittaRowTile({
     required this.citta,
@@ -1486,7 +1504,10 @@ class _CittaRowTile extends ConsumerWidget {
         if (!isSel) onOpenDetail();
       },
       // A1: nhấn giữ → menu ngữ cảnh "Nghe từ đây" (thay cho nghe âm thầm).
-      onLongPress: () => _showListenMenu(context, onListen),
+      // iOS/macOS: CupertinoContextMenu bọc ngoài (xem _wrapListenContextMenu).
+      onLongPress: _isCupertinoMenuPlatform
+          ? null
+          : () => _showListenMenu(context, onListen),
       child: CittaRowHeader(
         citta: citta,
         isSelected: isSel,
@@ -1513,7 +1534,7 @@ class _CittaRowTile extends ConsumerWidget {
     }
 
     if (isDimmed) child = Opacity(opacity: 0.35, child: child);
-    return child;
+    return _wrapListenContextMenu(context, child, onListen);
   }
 }
 
@@ -1563,7 +1584,10 @@ class _CetasikaHeaderTile extends ConsumerWidget {
         if (!isSel) onOpenDetail();
       },
       // A1: nhấn giữ → menu ngữ cảnh "Nghe từ đây" (thay cho nghe âm thầm).
-      onLongPress: () => _showListenMenu(context, onListen),
+      // iOS/macOS: CupertinoContextMenu bọc ngoài (xem _wrapListenContextMenu).
+      onLongPress: _isCupertinoMenuPlatform
+          ? null
+          : () => _showListenMenu(context, onListen),
       child: CetasikaHeader(
         cetasika: cetasika,
         isSelected: isSel,
@@ -1591,7 +1615,7 @@ class _CetasikaHeaderTile extends ConsumerWidget {
     }
 
     if (isSearchDim) child = Opacity(opacity: 0.35, child: child);
-    return child;
+    return _wrapListenContextMenu(context, child, onListen);
   }
 }
 

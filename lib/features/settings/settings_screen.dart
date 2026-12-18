@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,6 +10,7 @@ import '../../core/theme/vdp_theme.dart';
 import '../../data/models/study_module.dart';
 import '../../l10n/l10n.dart';
 import '../../shared/providers/progress_provider.dart';
+import '../../shared/widgets/adaptive_dialog.dart';
 import '../audio/providers/karaoke_settings_provider.dart';
 import '../audio/widgets/web_tts_voice_settings_section.dart';
 
@@ -47,6 +49,229 @@ class SettingsScreen extends ConsumerWidget {
     final settings = ref.watch(settingsProvider);
     final progress = ref.watch(progressProvider);
 
+    // A2 — large title kiểu iOS: CupertinoSliverNavigationBar (largeTitle)
+    // trên iOS/macOS; Android/desktop giữ AppBar gọn như cũ.
+    final bool cupertinoNav = defaultTargetPlatform == TargetPlatform.iOS ||
+        defaultTargetPlatform == TargetPlatform.macOS;
+    final List<Widget> bodyChildren = [
+      _buildAppHeader(context),
+      _SectionDivider('🌐 ${context.l10n.languageSection}'),
+      const LanguageSettingsSection(),
+      _SectionDivider('♿ ${context.l10n.settingsAccessibility}'),
+      // A2: .adaptive — iOS/macOS tự渲染 CupertinoSwitch, Android giữ
+      // Switch Material như cũ (một code path, không nhánh platform).
+      SwitchListTile.adaptive(
+        title: Text(context.l10n.highContrastMode),
+        subtitle: Text(context.l10n.highContrastSubtitle),
+        value: settings.highContrastMode,
+        onChanged: (value) {
+          ref.read(settingsProvider.notifier).state =
+              settings.copyWith(highContrastMode: value);
+        },
+        secondary: const Icon(Icons.contrast),
+      ),
+      SwitchListTile.adaptive(
+        title: Text(context.l10n.screenReaderHints),
+        subtitle: Text(context.l10n.screenReaderHintsSubtitle),
+        value: settings.screenReaderHints,
+        onChanged: (value) {
+          ref.read(settingsProvider.notifier).state =
+              settings.copyWith(screenReaderHints: value);
+        },
+        secondary: const Icon(Icons.record_voice_over),
+      ),
+      _SectionDivider('🎧 ${context.l10n.karaokeSettingsTitle}'),
+      if (kIsWeb) const WebTtsVoiceSettingsSection(),
+      const _KaraokeSettingsSection(),
+      _SectionDivider('🔤 ${context.l10n.textSize}'),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  context.l10n.textScale,
+                  style: const TextStyle(fontSize: 15),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: VdpColors.primary.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Text(
+                    '${(settings.textScaleFactor * 100).round()}%',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: VdpColors.primary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            Slider(
+              value: settings.textScaleFactor,
+              min: 0.8,
+              max: 1.5,
+              divisions: 7,
+              label: '${(settings.textScaleFactor * 100).round()}%',
+              activeColor: VdpColors.primary,
+              onChanged: (value) {
+                ref.read(settingsProvider.notifier).state =
+                    settings.copyWith(textScaleFactor: value);
+              },
+            ),
+            const Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('A', style: TextStyle(fontSize: 12)),
+                Text('A', style: TextStyle(fontSize: 22)),
+              ],
+            ),
+          ],
+        ),
+      ),
+      _SectionDivider('📊 ${context.l10n.studyProgress}'),
+      SwitchListTile.adaptive(
+        title: Text(context.l10n.unlockAllLessons),
+        subtitle: Text(context.l10n.unlockAllLessonsSubtitle),
+        value: progress.allModulesUnlocked,
+        onChanged: (value) {
+          if (value) {
+            _confirmUnlockAll(context, ref);
+          } else {
+            ref
+                .read(progressProvider.notifier)
+                .toggleAllModulesUnlocked(false);
+          }
+        },
+        secondary: const Icon(
+          Icons.lock_open,
+          color: VdpColors.secondary,
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+        child: _ProgressSummary(progress: progress),
+      ),
+      ListTile(
+        leading: const Icon(Icons.refresh, color: Colors.orange),
+        title: Text(context.l10n.resetProgress),
+        subtitle: Text(context.l10n.resetProgressSubtitle),
+        onTap: () => _confirmReset(context, ref),
+      ),
+      if (ref.watch(
+        progressProvider.notifier.select((notifier) => notifier.warningDismissed),
+      ))
+        ListTile(
+          leading: const Icon(
+            Icons.notifications_active,
+            color: Colors.orange,
+          ),
+          title: Text(context.l10n.showDataWarningAgain),
+          subtitle: Text(context.l10n.showDataWarningAgainSubtitle),
+          onTap: () {
+            ref.read(progressProvider.notifier).resetWarningDismissed();
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(context.l10n.dataWarningEnabled)),
+            );
+          },
+        ),
+      _SectionDivider('ℹ️ ${context.l10n.aboutApp}'),
+      ListTile(
+        leading: const Icon(Icons.info_outline),
+        title: Text(context.l10n.version),
+        // VDP 0.10.2: đọc từ app_version.dart — một nguồn sự thật duy
+        // nhất thay vì hardcode lệch phiên bản (trước đây hiển thị
+        // '0.2.0' trong khi release đã tới v0.10.x).
+        trailing: const Text(
+          appVersionName,
+          style: TextStyle(color: Colors.grey),
+        ),
+      ),
+      ListTile(
+        leading: const Icon(Icons.book_outlined),
+        title: Text(context.l10n.sourceMaterial),
+        subtitle: Text(context.l10n.sourceMaterialValue),
+      ),
+      ListTile(
+        leading: const Icon(Icons.gavel),
+        title: Text(context.l10n.editorialPrinciples),
+        subtitle: Text(_SettingsUiText.editorialPrinciplesSummary(context)),
+      ),
+      const SizedBox(height: 40),
+    ],
+  ),
+);
+  }
+
+  Widget _buildAppHeader(BuildContext context) {
+return Container(
+  padding: const EdgeInsets.all(24),
+  decoration: const BoxDecoration(
+    gradient: LinearGradient(
+      colors: [VdpColors.primary, VdpColors.primaryLight],
+      begin: AlignmentDirectional.topStart,
+      end: AlignmentDirectional.bottomEnd,
+    ),
+  ),
+  child: Row(
+    children: [
+      Container(
+        width: 64,
+        height: 64,
+        decoration: BoxDecoration(
+          color: Colors.white.withOpacity(0.15),
+          shape: BoxShape.circle,
+        ),
+        alignment: Alignment.center,
+        child: const Text('☸', style: TextStyle(fontSize: 36)),
+      ),
+      const SizedBox(width: 16),
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              context.l10n.appName,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 22,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+            Text(
+              context.l10n.appTagline,
+              style: const TextStyle(
+                color: Colors.white70,
+                fontSize: 13,
+              ),
+            ),
+          ],
+        ),
+      ),
+    ];
+
+    if (cupertinoNav) {
+      return Scaffold(
+        body: CustomScrollView(
+          slivers: [
+            CupertinoSliverNavigationBar(
+              largeTitle: Text(context.l10n.navSettings),
+            ),
+            SliverList(
+              delegate: SliverChildListDelegate(bodyChildren),
+            ),
+          ],
+        ),
+      );
+    }
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -54,266 +279,55 @@ class SettingsScreen extends ConsumerWidget {
           style: const TextStyle(fontSize: 18),
         ),
       ),
-      body: ListView(
-        children: [
-          _buildAppHeader(context),
-          _SectionDivider('🌐 ${context.l10n.languageSection}'),
-          const LanguageSettingsSection(),
-          _SectionDivider('♿ ${context.l10n.settingsAccessibility}'),
-          // A2: .adaptive — iOS/macOS tự渲染 CupertinoSwitch, Android giữ
-          // Switch Material như cũ (một code path, không nhánh platform).
-          SwitchListTile.adaptive(
-            title: Text(context.l10n.highContrastMode),
-            subtitle: Text(context.l10n.highContrastSubtitle),
-            value: settings.highContrastMode,
-            onChanged: (value) {
-              ref.read(settingsProvider.notifier).state =
-                  settings.copyWith(highContrastMode: value);
-            },
-            secondary: const Icon(Icons.contrast),
-          ),
-          SwitchListTile.adaptive(
-            title: Text(context.l10n.screenReaderHints),
-            subtitle: Text(context.l10n.screenReaderHintsSubtitle),
-            value: settings.screenReaderHints,
-            onChanged: (value) {
-              ref.read(settingsProvider.notifier).state =
-                  settings.copyWith(screenReaderHints: value);
-            },
-            secondary: const Icon(Icons.record_voice_over),
-          ),
-          _SectionDivider('🎧 ${context.l10n.karaokeSettingsTitle}'),
-          if (kIsWeb) const WebTtsVoiceSettingsSection(),
-          const _KaraokeSettingsSection(),
-          _SectionDivider('🔤 ${context.l10n.textSize}'),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      context.l10n.textScale,
-                      style: const TextStyle(fontSize: 15),
-                    ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: VdpColors.primary.withOpacity(0.1),
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: Text(
-                        '${(settings.textScaleFactor * 100).round()}%',
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w700,
-                          color: VdpColors.primary,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                Slider(
-                  value: settings.textScaleFactor,
-                  min: 0.8,
-                  max: 1.5,
-                  divisions: 7,
-                  label: '${(settings.textScaleFactor * 100).round()}%',
-                  activeColor: VdpColors.primary,
-                  onChanged: (value) {
-                    ref.read(settingsProvider.notifier).state =
-                        settings.copyWith(textScaleFactor: value);
-                  },
-                ),
-                const Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('A', style: TextStyle(fontSize: 12)),
-                    Text('A', style: TextStyle(fontSize: 22)),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          _SectionDivider('📊 ${context.l10n.studyProgress}'),
-          SwitchListTile.adaptive(
-            title: Text(context.l10n.unlockAllLessons),
-            subtitle: Text(context.l10n.unlockAllLessonsSubtitle),
-            value: progress.allModulesUnlocked,
-            onChanged: (value) {
-              if (value) {
-                _confirmUnlockAll(context, ref);
-              } else {
-                ref
-                    .read(progressProvider.notifier)
-                    .toggleAllModulesUnlocked(false);
-              }
-            },
-            secondary: const Icon(
-              Icons.lock_open,
-              color: VdpColors.secondary,
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-            child: _ProgressSummary(progress: progress),
-          ),
-          ListTile(
-            leading: const Icon(Icons.refresh, color: Colors.orange),
-            title: Text(context.l10n.resetProgress),
-            subtitle: Text(context.l10n.resetProgressSubtitle),
-            onTap: () => _confirmReset(context, ref),
-          ),
-          if (ref.watch(
-            progressProvider.notifier.select((notifier) => notifier.warningDismissed),
-          ))
-            ListTile(
-              leading: const Icon(
-                Icons.notifications_active,
-                color: Colors.orange,
-              ),
-              title: Text(context.l10n.showDataWarningAgain),
-              subtitle: Text(context.l10n.showDataWarningAgainSubtitle),
-              onTap: () {
-                ref.read(progressProvider.notifier).resetWarningDismissed();
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(context.l10n.dataWarningEnabled)),
-                );
-              },
-            ),
-          _SectionDivider('ℹ️ ${context.l10n.aboutApp}'),
-          ListTile(
-            leading: const Icon(Icons.info_outline),
-            title: Text(context.l10n.version),
-            // VDP 0.10.2: đọc từ app_version.dart — một nguồn sự thật duy
-            // nhất thay vì hardcode lệch phiên bản (trước đây hiển thị
-            // '0.2.0' trong khi release đã tới v0.10.x).
-            trailing: const Text(
-              appVersionName,
-              style: TextStyle(color: Colors.grey),
-            ),
-          ),
-          ListTile(
-            leading: const Icon(Icons.book_outlined),
-            title: Text(context.l10n.sourceMaterial),
-            subtitle: Text(context.l10n.sourceMaterialValue),
-          ),
-          ListTile(
-            leading: const Icon(Icons.gavel),
-            title: Text(context.l10n.editorialPrinciples),
-            subtitle: Text(_SettingsUiText.editorialPrinciplesSummary(context)),
-          ),
-          const SizedBox(height: 40),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildAppHeader(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(24),
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [VdpColors.primary, VdpColors.primaryLight],
-          begin: AlignmentDirectional.topStart,
-          end: AlignmentDirectional.bottomEnd,
-        ),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 64,
-            height: 64,
-            decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.15),
-              shape: BoxShape.circle,
-            ),
-            alignment: Alignment.center,
-            child: const Text('☸', style: TextStyle(fontSize: 36)),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  context.l10n.appName,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-                Text(
-                  context.l10n.appTagline,
-                  style: const TextStyle(
-                    color: Colors.white70,
-                    fontSize: 13,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+      body: ListView(children: bodyChildren),
     );
   }
 
   void _confirmReset(BuildContext context, WidgetRef ref) {
-    showDialog<void>(
+    // A2 — hộp thoại thích ứng: CupertinoAlertDialog trên iOS/macOS.
+    showAdaptiveDialog<void>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(context.l10n.resetProgressQuestion),
-        content: Text(context.l10n.resetProgressWarning),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: Text(context.l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () async {
-              Navigator.pop(dialogContext);
-              await ref.read(progressProvider.notifier).resetAll();
-              if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(context.l10n.progressResetSuccess)),
-                );
-              }
-            },
-            style: FilledButton.styleFrom(backgroundColor: Colors.red),
-            child: Text(context.l10n.reset),
-          ),
-        ],
-      ),
+      title: context.l10n.resetProgressQuestion,
+      content: Text(context.l10n.resetProgressWarning),
+      actions: [
+        AdaptiveDialogAction.pop(context.l10n.cancel, null),
+        AdaptiveDialogAction.run(
+          context.l10n.reset,
+          (dialogContext) async {
+            Navigator.pop(dialogContext);
+            await ref.read(progressProvider.notifier).resetAll();
+            if (context.mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(context.l10n.progressResetSuccess)),
+              );
+            }
+          },
+          destructive: true,
+          prominent: true,
+        ),
+      ],
     );
   }
 
   void _confirmUnlockAll(BuildContext context, WidgetRef ref) {
-    showDialog<void>(
+    // A2 — hộp thoại thích ứng: CupertinoAlertDialog trên iOS/macOS.
+    showAdaptiveDialog<void>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(context.l10n.unlockLessonsQuestion),
-        content: Text(context.l10n.unlockLessonsWarning),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: Text(context.l10n.keepGuidedPath),
-          ),
-          FilledButton(
-            onPressed: () {
-              Navigator.pop(dialogContext);
-              ref
-                  .read(progressProvider.notifier)
-                  .toggleAllModulesUnlocked(true);
-            },
-            child: Text(context.l10n.unlock),
-          ),
-        ],
-      ),
+      title: context.l10n.unlockLessonsQuestion,
+      content: Text(context.l10n.unlockLessonsWarning),
+      actions: [
+        AdaptiveDialogAction.pop(context.l10n.keepGuidedPath, null),
+        AdaptiveDialogAction.run(
+          context.l10n.unlock,
+          (dialogContext) {
+            Navigator.pop(dialogContext);
+            ref
+                .read(progressProvider.notifier)
+                .toggleAllModulesUnlocked(true);
+          },
+          prominent: true,
+        ),
+      ],
     );
   }
 }

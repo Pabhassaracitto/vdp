@@ -13,6 +13,7 @@ import '../../core/utils/pali_tts_helper.dart';
 import '../../data/models/citta_model.dart';
 import '../../data/repositories/vdp_repository.dart';
 import '../../l10n/l10n.dart';
+import '../../shared/widgets/adaptive_dialog.dart';
 import '../../shared/widgets/suggest_correction_button.dart';
 import 'widgets/pali_name_card.dart';
 
@@ -315,34 +316,31 @@ class _CittaDetailSheetState extends ConsumerState<CittaDetailSheet> {
     final noteKey = 'citta_${citta.id}';
     final noteController = TextEditingController(
         text: ref.read(progressProvider).personalNotes[noteKey] ?? '');
-    showDialog(
+    // A2 — hộp thoại thích ứng: CupertinoAlertDialog trên iOS/macOS.
+    showAdaptiveDialog<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(context.l10n.personalNote),
-        content: TextField(
-          controller: noteController,
-          maxLines: 5,
-          decoration: InputDecoration(
-            hintText: context.l10n.personalNoteHint,
-            border: const OutlineInputBorder(),
-          ),
+      title: context.l10n.personalNote,
+      content: TextField(
+        controller: noteController,
+        maxLines: 5,
+        decoration: InputDecoration(
+          hintText: context.l10n.personalNoteHint,
+          border: const OutlineInputBorder(),
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(context.l10n.cancel),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              ref
-                  .read(progressProvider.notifier)
-                  .saveNote(noteKey, noteController.text);
-              Navigator.pop(ctx);
-            },
-            child: Text(context.l10n.save),
-          ),
-        ],
       ),
+      actions: [
+        AdaptiveDialogAction.pop(context.l10n.cancel, null),
+        AdaptiveDialogAction.run(
+          context.l10n.save,
+          (dialogContext) {
+            ref
+                .read(progressProvider.notifier)
+                .saveNote(noteKey, noteController.text);
+            Navigator.pop(dialogContext);
+          },
+          prominent: true,
+        ),
+      ],
     );
   }
 

@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+
+import '../../shared/widgets/adaptive_dialog.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -66,19 +68,21 @@ class _LocalSuggestionsScreenState extends State<LocalSuggestionsScreen> {
   Future<void> _add() async {
     final text = TextEditingController();
     final reason = TextEditingController();
-    final result = await showDialog<List<String>>(
+    final result = await showAdaptiveDialog<List<String>>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Đề xuất bản dịch'),
-        content: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
-          TextField(controller: text, minLines: 2, maxLines: 5, decoration: const InputDecoration(labelText: 'Bản đề xuất')),
-          TextField(controller: reason, maxLines: 3, decoration: const InputDecoration(labelText: 'Lý do / nguồn (tùy chọn)')),
-        ])),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Hủy')),
-          FilledButton(onPressed: () { if (text.text.trim().isNotEmpty) Navigator.pop(dialogContext, [text.text.trim(), reason.text.trim()]); }, child: const Text('Lưu')),
-        ],
-      ),
+      title: 'Đề xuất bản dịch',
+      content: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
+        TextField(controller: text, minLines: 2, maxLines: 5, decoration: const InputDecoration(labelText: 'Bản đề xuất')),
+        TextField(controller: reason, maxLines: 3, decoration: const InputDecoration(labelText: 'Lý do / nguồn (tùy chọn)')),
+      ])),
+      actions: [
+        AdaptiveDialogAction.pop('Hủy', null),
+        AdaptiveDialogAction.run('Lưu', (dialogContext) {
+          if (text.text.trim().isNotEmpty) {
+            Navigator.pop(dialogContext, <String>[text.text.trim(), reason.text.trim()]);
+          }
+        }, prominent: true),
+      ],
     );
     text.dispose();
     reason.dispose();
@@ -105,12 +109,15 @@ class _LocalSuggestionsScreenState extends State<LocalSuggestionsScreen> {
 
   Future<void> _import() async {
     final controller = TextEditingController();
-    final raw = await showDialog<String>(context: context, builder: (ctx) => AlertDialog(
-      title: const Text('Nhập đề xuất JSON'),
+    final raw = await showAdaptiveDialog<String>(
+      context: context,
+      title: 'Nhập đề xuất JSON',
       content: TextField(controller: controller, minLines: 4, maxLines: 10, decoration: const InputDecoration(hintText: 'Dán JSON đã xuất')),
-      actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Hủy')),
-        FilledButton(onPressed: () => Navigator.pop(ctx, controller.text), child: const Text('Nhập'))],
-    ));
+      actions: [
+        AdaptiveDialogAction.pop('Hủy', null),
+        AdaptiveDialogAction.run('Nhập', (dialogContext) => Navigator.pop(dialogContext, controller.text), prominent: true),
+      ],
+    );
     controller.dispose();
     if (raw == null) return;
     try {

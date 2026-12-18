@@ -28,6 +28,7 @@ import '../../data/models/vithi_model.dart';
 import '../../data/repositories/vdp_repository.dart';
 import '../../l10n/l10n.dart';
 import '../../shared/providers/progress_provider.dart';
+import '../../shared/widgets/adaptive_dialog.dart';
 import '../audio/data/entity_playlist_builder.dart';
 import '../audio/data/playlist_builder.dart';
 import '../audio/models/audio_track.dart';
@@ -2051,35 +2052,32 @@ class _CittaStudyCard extends ConsumerWidget {
         ref.read(progressProvider).personalNotes[citta.id] ?? '';
     final controller = TextEditingController(text: existingNote);
 
-    showDialog<void>(
+    // A2 — hộp thoại thích ứng: CupertinoAlertDialog trên iOS/macOS.
+    showAdaptiveDialog<void>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(context.l10n.noteForItem(citta.localizedName(context))),
-        content: TextField(
-          controller: controller,
-          maxLines: 5,
-          decoration: InputDecoration(
-            hintText: context.l10n.personalNoteHint,
-            border: const OutlineInputBorder(),
-          ),
-          autofocus: true,
+      title: context.l10n.noteForItem(citta.localizedName(context)),
+      content: TextField(
+        controller: controller,
+        maxLines: 5,
+        decoration: InputDecoration(
+          hintText: context.l10n.personalNoteHint,
+          border: const OutlineInputBorder(),
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(context.l10n.cancel),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              ref
-                  .read(progressProvider.notifier)
-                  .saveNote(citta.id, controller.text);
-              Navigator.pop(context);
-            },
-            child: Text(context.l10n.save),
-          ),
-        ],
+        autofocus: true,
       ),
+      actions: [
+        AdaptiveDialogAction.pop(context.l10n.cancel, null),
+        AdaptiveDialogAction.run(
+          context.l10n.save,
+          (dialogContext) {
+            ref
+                .read(progressProvider.notifier)
+                .saveNote(citta.id, controller.text);
+            Navigator.pop(dialogContext);
+          },
+          prominent: true,
+        ),
+      ],
     );
   }
 
@@ -2220,35 +2218,32 @@ class _CetasikaStudyCard extends ConsumerWidget {
         ref.read(progressProvider).personalNotes[cetasika.id] ?? '';
     final controller = TextEditingController(text: existingNote);
 
-    showDialog<void>(
+    // A2 — hộp thoại thích ứng: CupertinoAlertDialog trên iOS/macOS.
+    showAdaptiveDialog<void>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(context.l10n.noteForItem(cetasika.localizedName(context))),
-        content: TextField(
-          controller: controller,
-          maxLines: 5,
-          decoration: InputDecoration(
-            hintText: context.l10n.personalNoteHint,
-            border: const OutlineInputBorder(),
-          ),
-          autofocus: true,
+      title: context.l10n.noteForItem(cetasika.localizedName(context)),
+      content: TextField(
+        controller: controller,
+        maxLines: 5,
+        decoration: InputDecoration(
+          hintText: context.l10n.personalNoteHint,
+          border: const OutlineInputBorder(),
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(context.l10n.cancel),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              ref
-                  .read(progressProvider.notifier)
-                  .saveNote(cetasika.id, controller.text);
-              Navigator.pop(context);
-            },
-            child: Text(context.l10n.save),
-          ),
-        ],
+        autofocus: true,
       ),
+      actions: [
+        AdaptiveDialogAction.pop(context.l10n.cancel, null),
+        AdaptiveDialogAction.run(
+          context.l10n.save,
+          (dialogContext) {
+            ref
+                .read(progressProvider.notifier)
+                .saveNote(cetasika.id, controller.text);
+            Navigator.pop(dialogContext);
+          },
+          prominent: true,
+        ),
+      ],
     );
   }
 
