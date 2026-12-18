@@ -13,7 +13,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-/// Một nút hành động của [showAdaptiveDialog].
+/// Một nút hành động của [showAdaptiveAlertDialog].
 class AdaptiveDialogAction {
   const AdaptiveDialogAction({
     required this.label,
@@ -76,7 +76,7 @@ bool get _isCupertinoPlatform =>
 
 /// Hiển thị hộp thoại thích ứng với [title] / [icon] / [content] /
 /// [actions]. Trả về giá trị mà nút đã pop (null nếu đóng thuần).
-Future<T?> showAdaptiveDialog<T>({
+Future<T?> showAdaptiveAlertDialog<T>({
   required BuildContext context,
   required String title,
   Widget? icon,

@@ -135,7 +135,7 @@ Future<void> showSafeLanguagePicker(
   final displayName = selection.systemDefault
       ? context.l10n.systemDefault
       : selection.language!.safeDisplayName;
-  final accepted = await showAdaptiveDialog<bool>(
+  final accepted = await showAdaptiveAlertDialog<bool>(
         context: context,
         title: context.l10n.languageChangePreviewTitle,
         icon: const Icon(Icons.language_rounded),

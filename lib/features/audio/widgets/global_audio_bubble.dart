@@ -40,6 +40,7 @@
 // thuộc bất kỳ sự kiện/microtask nào. Khi có route đẩy lên thì fallback
 // về provider như cũ (route đẩy có thể không có NavigationBar).
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -255,7 +256,7 @@ class _GlobalAudioBubbleState extends ConsumerState<GlobalAudioBubble> {
                       // dark (primary nâu-sáng) màu trắng sẽ không đủ tương
                       // phản, HC (primary vàng) cũng vậy.
                       onPressed: () {
-                        HapticFeedback.selectionImpact().ignore();
+                        HapticFeedback.selectionClick().ignore();
                         notifier.togglePlayPause();
                       },
                       style: IconButton.styleFrom(
@@ -313,7 +314,7 @@ class _GlobalAudioBubbleState extends ConsumerState<GlobalAudioBubble> {
                           : context.l10n.audioBubbleExpand,
                       onPressed: () {
                         // B2: rung khi mở/đóng cấp 2.
-                        HapticFeedback.selectionImpact().ignore();
+                        HapticFeedback.selectionClick().ignore();
                         setState(() => _expanded = !_expanded);
                       },
                       // P0-C: vùng bấm ≥44 (HIG).
@@ -514,7 +515,7 @@ class _ExpandedControls extends StatelessWidget {
                         selectedColor: color.withOpacity(0.2),
                         onSelected: (_) {
                           // B2: rung khi chọn tốc độ.
-                          HapticFeedback.selectionImpact().ignore();
+                          HapticFeedback.selectionClick().ignore();
                           onSpeed(preset);
                         },
                       ),

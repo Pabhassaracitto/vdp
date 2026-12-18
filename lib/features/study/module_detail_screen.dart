@@ -2053,7 +2053,7 @@ class _CittaStudyCard extends ConsumerWidget {
     final controller = TextEditingController(text: existingNote);
 
     // A2 — hộp thoại thích ứng: CupertinoAlertDialog trên iOS/macOS.
-    showAdaptiveDialog<void>(
+    showAdaptiveAlertDialog<void>(
       context: context,
       title: context.l10n.noteForItem(citta.localizedName(context)),
       content: TextField(
@@ -2219,7 +2219,7 @@ class _CetasikaStudyCard extends ConsumerWidget {
     final controller = TextEditingController(text: existingNote);
 
     // A2 — hộp thoại thích ứng: CupertinoAlertDialog trên iOS/macOS.
-    showAdaptiveDialog<void>(
+    showAdaptiveAlertDialog<void>(
       context: context,
       title: context.l10n.noteForItem(cetasika.localizedName(context)),
       content: TextField(

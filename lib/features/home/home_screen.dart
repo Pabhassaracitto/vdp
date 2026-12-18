@@ -4,6 +4,7 @@
 import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -109,7 +110,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     // tại = go-to-top (P0-C).
     void onSelect(int i) {
       // B2: rung chọn nhẹ khi đổi tab / bấm lại tab (feedback tức thì).
-      HapticFeedback.selectionImpact().ignore();
+      HapticFeedback.selectionClick().ignore();
       if (i == tab) {
         // P0-C: bấm lại đúng tab đang mở → go-to-top (quy ước chuẩn,
         // thay mini-FAB cũ). Chỉ tick; màn hình tự lắng nghe.

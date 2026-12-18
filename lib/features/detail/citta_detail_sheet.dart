@@ -317,7 +317,7 @@ class _CittaDetailSheetState extends ConsumerState<CittaDetailSheet> {
     final noteController = TextEditingController(
         text: ref.read(progressProvider).personalNotes[noteKey] ?? '');
     // A2 — hộp thoại thích ứng: CupertinoAlertDialog trên iOS/macOS.
-    showAdaptiveDialog<void>(
+    showAdaptiveAlertDialog<void>(
       context: context,
       title: context.l10n.personalNote,
       content: TextField(

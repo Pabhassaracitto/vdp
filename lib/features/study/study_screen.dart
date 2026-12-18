@@ -512,7 +512,7 @@ class _NotesList extends StatelessWidget {
 
   void _confirmDelete(BuildContext context, String key) {
     // A2 — hộp thoại thích ứng: CupertinoAlertDialog trên iOS/macOS.
-    showAdaptiveDialog<void>(
+    showAdaptiveAlertDialog<void>(
       context: context,
       title: context.l10n.deleteNoteQuestion,
       content: Text(context.l10n.deleteNoteWarning),

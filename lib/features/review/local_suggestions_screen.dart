@@ -68,7 +68,7 @@ class _LocalSuggestionsScreenState extends State<LocalSuggestionsScreen> {
   Future<void> _add() async {
     final text = TextEditingController();
     final reason = TextEditingController();
-    final result = await showAdaptiveDialog<List<String>>(
+    final result = await showAdaptiveAlertDialog<List<String>>(
       context: context,
       title: 'Đề xuất bản dịch',
       content: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -109,7 +109,7 @@ class _LocalSuggestionsScreenState extends State<LocalSuggestionsScreen> {
 
   Future<void> _import() async {
     final controller = TextEditingController();
-    final raw = await showAdaptiveDialog<String>(
+    final raw = await showAdaptiveAlertDialog<String>(
       context: context,
       title: 'Nhập đề xuất JSON',
       content: TextField(controller: controller, minLines: 4, maxLines: 10, decoration: const InputDecoration(hintText: 'Dán JSON đã xuất')),

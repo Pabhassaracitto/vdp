@@ -80,7 +80,7 @@ _Gửi từ nút "Đề xuất hiệu đính" trong app (web). Người duyệt 
     final suggestionCtrl = TextEditingController();
     final reasonCtrl = TextEditingController();
 
-    await showAdaptiveDialog<void>(
+    await showAdaptiveAlertDialog<void>(
       context: context,
       barrierDismissible: false,
       title: 'Đề xuất hiệu đính',
@@ -183,7 +183,7 @@ _Gửi từ nút "Đề xuất hiệu đính" trong app (web). Người duyệt 
     } catch (_) {}
 
     if (!context.mounted) return;
-    showAdaptiveDialog<void>(
+    showAdaptiveAlertDialog<void>(
       context: context,
       title: 'Cảm ơn — đã ghi nhận đề xuất',
       content: SelectableText(

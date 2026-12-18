@@ -4,6 +4,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -395,7 +396,7 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
     // xúc giác tức thời cho cử chỉ vốn "vô hình" (HIG: feedback must be felt).
     // .ignore(): môi trường test thiếu plugin rung — không được để lỗi
     // async làm hỏng phiên nghe hay test.
-    HapticFeedback.selectionImpact().ignore();
+    HapticFeedback.selectionClick().ignore();
     await MatrixAudioSession.prepare(context, ref,
         axis: MatrixAudioAxis.citta);
     if (!mounted) return;
@@ -409,7 +410,7 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
   /// Phát từ một Tâm Sở cụ thể (nhấn giữ cột Tâm Sở).
   Future<void> _listenFromCetasika(CetasikaModel cetasika) async {
     // P0-C: rung chọn nhẹ khi cử chỉ nhấn giữ-để-nghe kích hoạt.
-    HapticFeedback.selectionImpact().ignore();
+    HapticFeedback.selectionClick().ignore();
     await MatrixAudioSession.prepare(context, ref,
         axis: MatrixAudioAxis.cetasika);
     if (!mounted) return;
@@ -423,7 +424,7 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
   /// đang phát thì mở sheet danh sách phát để xem/tua.
   Future<void> _toggleAxisListening(MatrixAudioAxis axis) async {
     // P0-C: rung chọn nhẹ — cùng tín hiệu với nhấn giữ hàng/cột.
-    HapticFeedback.selectionImpact().ignore();
+    HapticFeedback.selectionClick().ignore();
     final audio = ref.read(audioPlayerProvider);
     final sid = MatrixAudioSession.sessionId(axis);
     final isThisSession = audio.moduleId == sid && audio.hasSession;
@@ -1012,7 +1013,7 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
 
   void _showHelp(BuildContext ctx) {
     // A2 — hộp thoại thích ứng: CupertinoAlertDialog trên iOS/macOS.
-    showAdaptiveDialog<void>(
+    showAdaptiveAlertDialog<void>(
       context: ctx,
       title: ctx.l10n.matrixHelpTitle,
       content: SingleChildScrollView(
@@ -1066,7 +1067,7 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
 
   void _showWarnings(VdpDataState dataState) {
     // A2 — hộp thoại thích ứng: CupertinoAlertDialog trên iOS/macOS.
-    showAdaptiveDialog<void>(
+    showAdaptiveAlertDialog<void>(
       context: context,
       title: context.l10n.dataWarningTitle,
       content: SingleChildScrollView(
@@ -1409,7 +1410,7 @@ class _CornerHeader extends ConsumerWidget {
 // onTap chọn/chi tiết (CupertinoContextMenu tự gắn recognizer vào child
 // — rủi ro nuốt tap khi chưa test được trên máy thật).
 Future<void> _showListenMenu(BuildContext context, VoidCallback onListen) async {
-  HapticFeedback.selectionImpact().ignore();
+  HapticFeedback.selectionClick().ignore();
   final box = context.findRenderObject() as RenderBox;
   final offset = box.localToGlobal(Offset.zero);
   final selected = await showMenu<String>(

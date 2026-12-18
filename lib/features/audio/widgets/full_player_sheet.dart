@@ -341,7 +341,7 @@ class FullPlayerSheet extends ConsumerWidget {
                     selectedColor: color.withOpacity(0.2),
                     onSelected: (_) {
                       // B2: rung khi chọn tốc độ.
-                      HapticFeedback.selectionImpact().ignore();
+                      HapticFeedback.selectionClick().ignore();
                       notifier.setSpeed(preset);
                     },
                   ),

@@ -285,7 +285,7 @@ return Container(
 
   void _confirmReset(BuildContext context, WidgetRef ref) {
     // A2 — hộp thoại thích ứng: CupertinoAlertDialog trên iOS/macOS.
-    showAdaptiveDialog<void>(
+    showAdaptiveAlertDialog<void>(
       context: context,
       title: context.l10n.resetProgressQuestion,
       content: Text(context.l10n.resetProgressWarning),
@@ -311,7 +311,7 @@ return Container(
 
   void _confirmUnlockAll(BuildContext context, WidgetRef ref) {
     // A2 — hộp thoại thích ứng: CupertinoAlertDialog trên iOS/macOS.
-    showAdaptiveDialog<void>(
+    showAdaptiveAlertDialog<void>(
       context: context,
       title: context.l10n.unlockLessonsQuestion,
       content: Text(context.l10n.unlockLessonsWarning),

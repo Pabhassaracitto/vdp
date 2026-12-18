@@ -126,7 +126,7 @@ class PlayModeSelector extends ConsumerWidget {
                 selectedColor: color.withOpacity(0.2),
                 onSelected: (_) {
                   // B2: rung khi đổi chế độ nghe.
-                  HapticFeedback.selectionImpact().ignore();
+                  HapticFeedback.selectionClick().ignore();
                   notifier.setPlayMode(option);
                 },
               ),
