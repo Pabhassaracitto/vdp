@@ -1,0 +1,57 @@
+name: Analyze & Test
+
+# Chạy flutter analyze + flutter test và ĐẨY LỖI ra GitHub annotations
+# (::error:: — đọc được qua api.github.com) thay vì chỉ giữ trong log trên
+# blob storage ngoài whitelist. Dùng tay (workflow_dispatch) để kiểm chứng
+# main/nhánh trước khi release.
+
+on:
+  workflow_dispatch:
+  # Event push dùng file workflow từ chính commit được push — không cần
+  # file có mặt trên default branch (khác workflow_dispatch/list API).
+  push:
+    branches:
+      - 'arena/**'
+
+permissions:
+  contents: read
+
+jobs:
+  analyze-test:
+    name: flutter analyze + flutter test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+      - run: flutter pub get
+
+      - name: flutter analyze
+        shell: bash
+        run: |
+          set +e
+          # Gate trên ERROR thôi — repo có warning/info pre-existing (vd
+          # deprecated withOpacity) chưa từng được analyze trong CI; vẫn
+          # đẩy hết ra annotation để thấy.
+          flutter analyze --no-fatal-warnings --no-fatal-infos 2>&1 | tee analyze.log
+          code=${PIPESTATUS[0]}
+          grep -E " • " analyze.log | head -80 | while IFS= read -r line; do
+            case "$line" in
+              "error •"*) echo "::error::$line" ;;
+              *)          echo "::warning::$line" ;;
+            esac
+          done
+          exit "$code"
+
+      - name: flutter test
+        shell: bash
+        run: |
+          set +e
+          flutter test --reporter compact 2>&1 | tee test.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            head -120 test.log | sed 's/^/::error::/'
+            exit "$code"
+          fi
