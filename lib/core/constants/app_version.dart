@@ -1,6 +1,6 @@
 // lib/core/constants/app_version.dart
 //
-// VDP 0.10.4 — nguồn sự thật DUY NHẤT cho phiên bản hiển thị trong app.
+// VDP 0.10.5 — nguồn sự thật DUY NHẤT cho phiên bản hiển thị trong app.
 // Trước đây màn Cài đặt hardcode '0.2.0' trong khi pubspec là một số khác
 // và tag release lại là số khác nữa (v0.10.1) — ba chỗ, ba con số.
 //
@@ -12,4 +12,4 @@
 // bản sao được QA đối chiếu bằng test (test/app_version_test.dart).
 
 /// Version name hiển thị trong Cài đặt — PHẢI khớp `version:` ở pubspec.yaml.
-const String appVersionName = '0.10.4';
+const String appVersionName = '0.10.5';
