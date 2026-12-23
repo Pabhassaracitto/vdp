@@ -1,0 +1,226 @@
+{
+  "zh_TW": {
+    "lessonSections": [
+      {
+        "id": "M7_S01",
+        "title": "什麼是出世間心？",
+        "summary": "出世間心是以無為的涅槃為所緣的有為心；略說有四道心與四果心。",
+        "body": [
+          "出世間心（Lokuttara citta）是了知超越世間之所緣的心。",
+          "出世間心本身是有為法，但它以無為法為所緣；有為法生滅，無為法則是無生無死的涅槃。",
+          "出世間心略說為四道心與四果心，共八種；依五禪廣說則為四十種。",
+          "兩組分別是四出世間道心（Lokuttara Magga Cittāni）和四出世間果心（Lokuttara Phala Cittāni）。"
+        ],
+        "keyTerms": [
+          {
+            "id": "TERM_LOKUTTARA",
+            "term": "出世間",
+            "meaning": "出世間（Lokuttara）指超越三種世間界的道心、果心與涅槃。"
+          },
+          {
+            "id": "TERM_MAGGACITTA",
+            "term": "道心",
+            "meaning": "道心（Magga citta）是四聖道階段斷除相應煩惱的出世間心。"
+          },
+          {
+            "id": "TERM_PHALACITTA",
+            "term": "果心",
+            "meaning": "果心（Phala citta）是緊接相應道心生起的出世間異熟心，其後也可於果定中再度生起。"
+          }
+        ]
+      },
+      {
+        "id": "M7_S02",
+        "title": "四道心與四果心",
+        "summary": "預流、一來、不來和阿羅漢四道各有相應的果；每一剎那道心具足八正道支。",
+        "body": [
+          "四道心依次為須陀洹道心（Sotāpattimaggacittaṃ）、斯陀含道心（Sakadāgāmimaggacittaṃ）、阿那含道心（Anāgāmimaggacittaṃ）和阿羅漢道心（Arahattamaggacittaṃ）。",
+          "四果心依次為須陀洹果心（Sotāpattiphalacittaṃ）、斯陀含果心（Sakadāgāmiphalacittaṃ）、阿那含果心（Anāgāmiphalacittaṃ）和阿羅漢果心（Arahattaphalacittaṃ）。",
+          "Sotāpattimagga 可分為 sota（流）、āpatti（進入）和 magga（道），意指進入聖道之流的道。",
+          "每一剎那道心都與八正道支同時生起：正見、正思惟、正語、正業、正命、正精進、正念與正定。"
+        ],
+        "keyTerms": [
+          {
+            "id": "TERM_SOTAPATTI",
+            "term": "須陀洹（預流）",
+            "meaning": "須陀洹（Sotāpatti）是第一聖果的階段，斷除身見、疑及戒禁取。"
+          },
+          {
+            "id": "TERM_SAKADAGAMI",
+            "term": "斯陀含（一來）",
+            "meaning": "斯陀含（Sakadāgāmi）是第二聖果的階段，粗重的欲貪與瞋恚減輕，但尚未完全斷除。"
+          },
+          {
+            "id": "TERM_ANAGAMI",
+            "term": "阿那含（不來）",
+            "meaning": "阿那含（Anāgāmi）是第三聖果的階段，欲貪與瞋恚已斷除。"
+          },
+          {
+            "id": "TERM_ARAHATTA",
+            "term": "阿羅漢果",
+            "meaning": "阿羅漢果（Arahatta）是第四、最後的聖果，所有剩餘煩惱已斷除，不再受生。"
+          }
+        ]
+      }
+    ],
+    "reviewCards": [
+      {
+        "id": "M7_R01",
+        "front": "什麼是出世間心（Lokuttara citta）？",
+        "back": "它是超越世間、以無為的涅槃為所緣的有為心。"
+      },
+      {
+        "id": "M7_R02",
+        "front": "出世間心有多少種？",
+        "back": "略說八種：四道心、四果心；依五禪廣說為四十種。"
+      },
+      {
+        "id": "M7_R03",
+        "front": "四出世間道心是哪些？",
+        "back": "須陀洹道、斯陀含道、阿那含道與阿羅漢道。"
+      },
+      {
+        "id": "M7_R04",
+        "front": "四出世間果心是哪些？",
+        "back": "須陀洹果、斯陀含果、阿那含果與阿羅漢果。"
+      },
+      {
+        "id": "M7_R05",
+        "front": "Sotāpatti 的字義如何分析？",
+        "back": "Sota 是「流」，āpatti 是「進入」，即進入聖道之流。"
+      },
+      {
+        "id": "M7_R06",
+        "front": "每一剎那道心同時生起多少道支？",
+        "back": "八支，即八正道。"
+      },
+      {
+        "id": "M7_R07",
+        "front": "須陀洹道斷除哪些結？",
+        "back": "三結：身見（sakkāyadiṭṭhi）、疑（vicikicchā）和戒禁取（sīlabbataparāmāsa）。"
+      },
+      {
+        "id": "M7_R09",
+        "front": "預流的四種條件是什麼？",
+        "back": "親近善士、聽聞正法、如理作意、法隨法行。"
+      },
+      {
+        "id": "M7_R11",
+        "front": "什麼是阿羅漢道（Arahattamagga）？",
+        "back": "第四聖道，斷除一切剩餘煩惱。"
+      }
+    ],
+    "quizSeeds": [
+      {
+        "id": "M7_Q01",
+        "question": "出世間心的特徵是什麼？",
+        "correctAnswer": "有為心以無為的涅槃為所緣",
+        "distractors": [
+          "無為心以有為法為所緣",
+          "無為心以無為法為所緣",
+          "有為心以有為法為所緣"
+        ],
+        "explanation": "出世間心是有為法，而其所緣涅槃是無為法。"
+      },
+      {
+        "id": "M7_Q02",
+        "question": "依五禪廣說，出世間心有多少種？",
+        "correctAnswer": "40",
+        "distractors": [
+          "8",
+          "24",
+          "121"
+        ],
+        "explanation": "八出世間心乘以五禪，共四十種。"
+      },
+      {
+        "id": "M7_Q03",
+        "question": "Sotāpattimagga 又稱什麼？",
+        "correctAnswer": "須陀洹道心，第一道",
+        "distractors": [
+          "斯陀含道心，第二道",
+          "阿那含道心，第三道",
+          "阿羅漢道心，第四道"
+        ],
+        "explanation": "須陀洹道是第一聖道。"
+      },
+      {
+        "id": "M7_Q04",
+        "question": "須陀洹道斷除哪三結？",
+        "correctAnswer": "身見、疑、戒禁取",
+        "distractors": [
+          "貪與瞋兩者",
+          "五蓋",
+          "十結"
+        ],
+        "explanation": "須陀洹道斷除身見、疑與戒禁取三結。"
+      },
+      {
+        "id": "M7_Q05",
+        "question": "每一剎那道心同時生起多少道支？",
+        "correctAnswer": "八支，即八正道",
+        "distractors": [
+          "四支",
+          "五支",
+          "七支"
+        ],
+        "explanation": "八正道支於出世間道心同時生起。"
+      },
+      {
+        "id": "M7_Q06",
+        "question": "Sota 加 Āpatti 是什麼意思？",
+        "correctAnswer": "進入聖道之流",
+        "distractors": [
+          "到達彼岸",
+          "斷除一切煩惱",
+          "永遠不再返回"
+        ],
+        "explanation": "Sota 是流，āpatti 是進入。"
+      },
+      {
+        "id": "M7_Q07",
+        "question": "須陀洹有什麼特徵？",
+        "correctAnswer": "不再墮入四惡趣",
+        "distractors": [
+          "一切煩惱完全斷除",
+          "不再返回欲界",
+          "只再返回一次"
+        ],
+        "explanation": "須陀洹已免除墮入惡趣之險。"
+      },
+      {
+        "id": "M7_Q08",
+        "question": "下列何者不屬於預流的四種條件？",
+        "correctAnswer": "證得全部五個色界禪那",
+        "distractors": [
+          "親近善士",
+          "聽聞正法",
+          "如理作意"
+        ],
+        "explanation": "四種條件為親近善士、聽聞正法、如理作意和法隨法行。"
+      },
+      {
+        "id": "M7_Q10",
+        "question": "Arahattaphalacitta 是什麼？",
+        "correctAnswer": "阿羅漢果心，第四果",
+        "distractors": [
+          "阿羅漢道心，第四道",
+          "阿那含果心，第三果",
+          "須陀洹果心，第一果"
+        ],
+        "explanation": "阿羅漢果是第四出世間果。"
+      },
+      {
+        "id": "M7_Q11",
+        "question": "略說有多少種出世間道心？",
+        "correctAnswer": "4",
+        "distractors": [
+          "8",
+          "40",
+          "2"
+        ],
+        "explanation": "略說為須陀洹、斯陀含、阿那含與阿羅漢四道心。"
+      }
+    ]
+  }
+}
