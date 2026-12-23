@@ -1620,5 +1620,6 @@
   "suggestCorrectionSuccessBody": "您针对 {issue} 的修改建议已准备就绪。供法师审阅链接：{link}",
   "suggestCorrectionSuccessTitle": "感谢——已记录您的建议",
   "suggestCorrectionSuggestionHint": "请输入修改后的译文…",
-  "suggestCorrectionSuggestionLabel": "您的建议"
+  "suggestCorrectionSuggestionLabel": "您的建议",
+  "suggestCorrectionTitle": "建议修改"
 }
