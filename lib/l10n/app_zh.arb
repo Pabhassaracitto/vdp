@@ -1604,5 +1604,21 @@
   "reviewGradeRemembered": "已记住",
   "@reviewGradeRemembered": {
     "description": "reviewGradeRemembered"
-  }
+  },
+  "copyLink": "复制链接",
+  "linkCopied": "已复制链接",
+  "suggestCorrection": "建议修改",
+  "suggestCorrectionCopied": "已复制到剪贴板——请粘贴至 GitHub issue",
+  "suggestCorrectionCurrentText": "当前文本",
+  "suggestCorrectionFailed": "提交建议失败，请重试。",
+  "suggestCorrectionHint": "为此条目建议更准确的译文",
+  "suggestCorrectionIntro": "巴利语 {paliKey} — 语言 {locale}",
+  "suggestCorrectionReasonHint": "例如：Rewata Dhamma 第 42 页；某寺院常用译法…",
+  "suggestCorrectionReasonLabel": "理由 / 出处（可选）",
+  "suggestCorrectionReviewLink": "供法师审阅链接：{link}",
+  "suggestCorrectionSubmit": "提交",
+  "suggestCorrectionSuccessBody": "您针对 {issue} 的修改建议已准备就绪。供法师审阅链接：{link}",
+  "suggestCorrectionSuccessTitle": "感谢——已记录您的建议",
+  "suggestCorrectionSuggestionHint": "请输入修改后的译文…",
+  "suggestCorrectionSuggestionLabel": "您的建议"
 }
