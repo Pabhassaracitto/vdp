@@ -86,8 +86,7 @@ void main() {
       }
     });
 
-    test('real five-door data: Bhavaṅga → Pañcadvārāvajjana changes the set',
-        () {
+    test('real five-door data: forward transitions change the set', () {
       final raw = File('assets/data/vithis.json').readAsStringSync();
       final decoded = jsonDecode(raw) as Map<String, dynamic>;
       final source = (decoded['vithis'] as List)
@@ -95,22 +94,30 @@ void main() {
           .firstWhere((item) => item['id'] == 'VT_NGU_MON_RATLON');
       final vithi = VithiModel.fromJson(source);
 
-      final bhavanga = cetasikaSetForStep(
-        vithi.steps.first.allowedCittaIds,
-        cittaById,
-      );
-      final dvaravajjana = cetasikaSetForStep(
-        vithi.steps[3].allowedCittaIds,
-        cittaById,
+      CetasikaSet setAt(int stepIndex) => cetasikaSetForStep(
+            vithi.steps[stepIndex].allowedCittaIds,
+            cittaById,
+          );
+
+      // Bhavaṅga → Khán ngũ môn: dàn tâm sở thu hẹp (mất dần tịnh hảo /
+      // biệt cảnh của các tâm hộ kiếp) — chiều "-".
+      final shrink = diffCetasikaSets(current: setAt(3), previous: setAt(0));
+      expect(shrink.hasChanges, isTrue);
+      expect(
+        shrink.removedFixed.union(shrink.removedOptional),
+        isNotEmpty,
+        reason: 'rời hộ kiếp phải có tâm sở tắt',
       );
 
-      final diff = diffCetasikaSets(
-        current: dvaravajjana,
-        previous: bhavanga,
+      // Voṭṭhapana → Javana: dàn tâm sở mở rộng (thêm nhóm thiện/bất thiện
+      // theo tâm quả thật) — chiều "+".
+      final grow = diffCetasikaSets(current: setAt(8), previous: setAt(7));
+      expect(grow.hasChanges, isTrue);
+      expect(
+        grow.addedFixed.union(grow.addedOptional),
+        isNotEmpty,
+        reason: 'vào Javana phải có tâm sở khởi',
       );
-      expect(diff.hasChanges, isTrue);
-      expect(diff.addedFixed.union(diff.addedOptional), isNotEmpty);
-      expect(diff.removedFixed.union(diff.removedOptional), isNotEmpty);
     });
   });
 
