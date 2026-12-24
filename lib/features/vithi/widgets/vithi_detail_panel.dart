@@ -253,7 +253,12 @@ class _PossibleCittas extends StatelessWidget {
 
     return Theme(
       data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-      child: ExpansionTile(
+      // Material trong suốt: ExpansionTile (ListTile) nằm trong Container có
+      // màu của panel — thiếu Material riêng thì assert splash ListTiles mới
+      // của Flutter chặn (wrap ListTile in its own Material).
+      child: Material(
+        type: MaterialType.transparency,
+        child: ExpansionTile(
         tilePadding: EdgeInsets.zero,
         childrenPadding: const EdgeInsets.only(bottom: 2),
         leading: Icon(
@@ -287,6 +292,7 @@ class _PossibleCittas extends StatelessWidget {
             ),
           ),
         ],
+        ),
       ),
     );
   }
