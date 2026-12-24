@@ -15,6 +15,13 @@ import '../../core/navigation/app_navigator.dart';
 /// Index tab Bảng Tương Ưng — tab đầu tiên trong BottomNavigationBar.
 const int kHomeTabMatrix = 0;
 
+/// Index tab Lộ Trình Tâm — tab thứ tư trong BottomNavigationBar ([VithiScreen]).
+///
+/// Các tiện ích ngoài cây HomeScreen (VD: VithiScreen) dùng hằng này để biết
+/// mình có đang được người dùng nhìn thấy hay không — ví dụ tự tạm dừng
+/// autoplay khi chuyển sang tab khác mà không cần RouteObserver.
+const int kHomeTabMindProcess = 3;
+
 /// StateProvider công khai cho tab đang chọn ở HomeScreen.
 final homeTabIndexProvider = StateProvider<int>((ref) => kHomeTabMatrix);
 

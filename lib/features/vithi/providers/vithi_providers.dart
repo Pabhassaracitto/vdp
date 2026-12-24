@@ -2,8 +2,11 @@
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../data/models/citta_model.dart';
 import '../../../data/models/vithi_model.dart';
+import '../../../data/repositories/vdp_repository.dart';
 import '../../../data/repositories/vithi_repository.dart';
+import '../utils/vithi_cetasika_diff.dart';
 import '../utils/vithi_moment.dart';
 
 /// ID of the cognitive process currently shown by the player.
@@ -70,3 +73,51 @@ final activeVithiMomentProvider = Provider<VithiMoment?>((ref) {
 final activeStepProvider = Provider<VithiStep?>((ref) {
   return ref.watch(activeVithiMomentProvider)?.step;
 });
+
+// ── Tâm sở theo sát-na ──────────────────────────────────────────────────────
+//
+// Toàn bộ phép tính tập tâm sở + diff nằm ở utils/vithi_cetasika_diff.dart
+// (pure Dart, unit-test bằng dữ liệu cittas.json thật); providers ở đây chỉ
+// nối dữ liệu repository với moment đang chọn.
+
+/// Lookup nhanh CittaModel theo id — dữ liệu lấy từ tab Bảng Tương Ưng
+/// (cittasProvider), không nhân bản dữ liệu.
+final vithiCittaByIdProvider = Provider<Map<String, CittaModel>>((ref) {
+  return {for (final citta in ref.watch(cittasProvider)) citta.id: citta};
+});
+
+/// Tập tâm sở (cố định / tùy chọn) của sát-na hiện hành.
+final activeMomentCetasikaSetProvider = Provider<CetasikaSet>((ref) {
+  final moment = ref.watch(activeVithiMomentProvider);
+  if (moment == null) return CetasikaSet.empty;
+  return cetasikaSetForStep(
+    moment.step.allowedCittaIds,
+    ref.watch(vithiCittaByIdProvider),
+  );
+});
+
+/// So sánh +/- của sát-na hiện hành với sát-na liền trước (null ở sát-na đầu).
+final cetasikaDiffProvider = Provider<CetasikaMomentDiff>((ref) {
+  final current = ref.watch(activeMomentCetasikaSetProvider);
+  final moments = ref.watch(currentVithiMomentsProvider);
+  if (moments.isEmpty) {
+    return diffCetasikaSets(current: current, previous: null);
+  }
+  final index =
+      safeStepIndex(ref.watch(activeStepIndexProvider), moments.length);
+  if (index <= 0) {
+    return diffCetasikaSets(current: current, previous: null);
+  }
+  final previous = cetasikaSetForStep(
+    moments[index - 1].step.allowedCittaIds,
+    ref.watch(vithiCittaByIdProvider),
+  );
+  return diffCetasikaSets(current: current, previous: previous);
+});
+
+/// Bật/tắt chế độ so sánh +/- với sát-na trước (mặc định tắt — giữ màn hình
+/// ban đầu gọn).
+final cetasikaCompareModeProvider = StateProvider<bool>((ref) => false);
+
+/// Mở rộng/thu gọn lưới 52 tâm sở (mặc định thu gọn thành thanh tóm tắt).
+final cetasikaStripExpandedProvider = StateProvider<bool>((ref) => false);

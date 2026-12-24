@@ -43,6 +43,18 @@ class VithiMoment {
   String get key => '${sourceStepIndex}_$occurrence';
 }
 
+/// Clamps [index] into the valid range of a sequence holding [total] entries.
+///
+/// Returns 0 when the sequence is empty or [index] is not positive, and the
+/// last valid index when [index] overshoots. Shared by the player screen and
+/// the cetasika-diff providers so playback, widgets, and tests all agree on
+/// the same boundary behaviour.
+int safeStepIndex(int index, int total) {
+  if (total <= 0 || index <= 0) return 0;
+  if (index >= total) return total - 1;
+  return index;
+}
+
 /// Expands the compact Vithi dataset into the sequence used by the player.
 class VithiMomentSequence {
   const VithiMomentSequence._();
