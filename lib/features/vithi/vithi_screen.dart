@@ -258,7 +258,13 @@ class _VithiContextCard extends StatelessWidget {
           final arisingCondition = vithi.localizedArisingCondition(context);
           final significance = vithi.localizedSignificance(context);
           final doctrinalNote = vithi.localizedDoctrinalNote(context);
-          return ExpansionTile(
+          // Material trong suốt giữa Container có màu và ExpansionTile
+          // (ListTile): nếu không, assert mới của Flutter chặn splash/nền
+          // ListTile bị DecoratedBox che (debug) — "wrap ListTile in its own
+          // Material".
+          return Material(
+            type: MaterialType.transparency,
+            child: ExpansionTile(
             tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 3),
             childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
             leading: Icon(Icons.menu_book_outlined, color: accent, semanticLabel: ''),
@@ -295,6 +301,7 @@ class _VithiContextCard extends StatelessWidget {
                   color: accent,
                 ),
             ],
+            ),
           );
         }),
       ),
