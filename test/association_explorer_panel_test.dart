@@ -122,6 +122,12 @@ void main() {
   testWidgets('picker search selects SAMMAVACA and reverse shows 48 Citta',
       (tester) async {
     await pumpPanel(tester);
+    await tester.tap(
+      find.byKey(
+        const Key('association-direction-cetasikaToCitta'),
+      ),
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('association-selector')));
     await tester.pumpAndSettle();
     await tester.enterText(
@@ -134,12 +140,6 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(
-      find.byKey(
-        const Key('association-direction-cetasikaToCitta'),
-      ),
-    );
-    await tester.pumpAndSettle();
     expect(resultCount(tester), '48 / 48');
     expect(tester.takeException(), isNull);
   });
