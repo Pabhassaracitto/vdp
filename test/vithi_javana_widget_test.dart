@@ -55,7 +55,7 @@ void main() {
     final link = AppDeepLink.parse('#/vithi?javana=009');
     final container = ProviderContainer(
       overrides: [
-        requestedVithiDeepLinkProvider.overrideWithValue(link),
+        requestedVithiDeepLinkProvider.overrideWith((ref) => link),
       ],
     );
     addTearDown(container.dispose);
