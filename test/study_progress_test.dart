@@ -145,6 +145,32 @@ void main() {
       );
       expect(free.isModuleUnlocked(m11, [m1, m11]), isTrue);
     });
+
+    test('lock explanation lists only unfinished prerequisites', () {
+      final below = UserProgress(
+        moduleProgress: {'M1_BASICS': progress(quiz: 50)},
+        lastStudied: DateTime.now(),
+      );
+      expect(
+        below
+            .incompletePrerequisites(m11, [m1, m11])
+            .map((item) => item.id),
+        ['M1_BASICS'],
+      );
+
+      final atLeast = UserProgress(
+        moduleProgress: {'M1_BASICS': progress(quiz: 80)},
+        lastStudied: DateTime.now(),
+      );
+      expect(atLeast.incompletePrerequisites(m11, [m1, m11]), isEmpty);
+
+      final free = UserProgress(
+        moduleProgress: const {},
+        lastStudied: DateTime.now(),
+        allModulesUnlocked: true,
+      );
+      expect(free.incompletePrerequisites(m11, [m1, m11]), isEmpty);
+    });
   });
 
   group('Đến hạn ôn — một nguồn SM-2 (nextReviewDue)', () {
