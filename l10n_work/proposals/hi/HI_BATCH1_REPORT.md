@@ -126,7 +126,7 @@ Validator (read-only): `check_content_locale.py hi --glossary` on shipped `conte
 
 ## 5. Corrections and issues found in existing content / English bridge (for owners)
 
-1. **CJK leak in shipped `content_hi.json`:** `vithis.VT_NGU_MON_RATLON.steps.4.doctrinalNote = "अहेतुक क्रिया意界।"`. Corrected in the proposal to `CI_028 — उपेक्षा वेदना, 11 चैतसिक। कोई कर्म नहीं बनता।`. The builder currently re-reads this file for steps, so the fix must be applied through the table (§6).
+1. **CJK leak in shipped `content_hi.json`:** `vithis.VT_NGU_MON_RATLON.steps.4.doctrinalNote = "अहेतुक क्रिया意界।"`. Corrected in the proposal to `CI_028 — उपेक्षा वेदना, 10 चैतसिक। कोई कर्म नहीं बनता।`. The builder currently re-reads this file for steps, so the fix must be applied through the table (§6).
 2. **Unsupported Hindi additions removed:** `VT_NGU_MON_RATLON.steps.2.doctrinalNote = "बाह्य विषय के प्रभाव का आरंभ।"` and `steps.11.doctrinalNote = "जीवन-सातत्य।"` have no EN/VI counterpart; not carried forward.
 3. **EN bridge vs. VI source (paccayas):** `PC_02` EN says ārammaṇa list includes "meditative attainments"; VI says "gồm cả Niết-bàn và chế định" (paññatti). Hindi follows VI (प्रज्ञप्ति). **EN owner should correct.**
 4. **EN bridge count claim:** `VT_NGU_MON_RATLON` description says "2 vibrating and 1 arresting bhavaṅga", but the source step table has one `Bhavaṅga-calana` step (repeatCount 1). Hindi keeps the description as-is and does not invent a step. **Source/EN owner to reconcile.**
