@@ -108,6 +108,28 @@ void main() {
     });
   });
 
+  group('localized vithi notes', () {
+    for (final locale in ['en', 'ja', 'zh']) {
+      test('$locale does not retain the old CI_028 count', () {
+        final content = _readJson('assets/content/content_$locale.json');
+        final vithis = content['vithis'] as Map<String, dynamic>;
+        var found = 0;
+        for (final vithi in vithis.values) {
+          final steps = vithi['steps'] as Map<String, dynamic>;
+          for (final step in steps.values) {
+            final note = step['doctrinalNote'];
+            if (note is String && note.contains('CI_028')) {
+              found++;
+              expect(note, contains('10'), reason: '$locale: $note');
+              expect(note, isNot(contains('11')), reason: '$locale: $note');
+            }
+          }
+        }
+        expect(found, greaterThan(0), reason: '$locale overlay is missing');
+      });
+    }
+  });
+
   group('M15 adverting factors', () {
     for (final locale in ['vi', 'en', 'si', 'zh']) {
       test('$locale separates five-door 10 from mind-door 11', () {
