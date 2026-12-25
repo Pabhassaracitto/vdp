@@ -92,12 +92,10 @@ void main() {
       orderedEquals(['KM_T_01', 'KM_T_03', 'KM_T_02']),
     );
     expect(
-      javana.kammaResults.map((result) => result.javanaNumbers),
-      orderedEquals([
-        [1],
-        [2, 3, 4, 5, 6],
-        [7],
-      ]),
+      javana.kammaResults
+          .map((result) => result.javanaNumbers.join(', '))
+          .toList(),
+      orderedEquals(['1', '2, 3, 4, 5, 6', '7']),
     );
     expect(
       javana.kammaResults.map((result) => result.nameShort).toSet(),
