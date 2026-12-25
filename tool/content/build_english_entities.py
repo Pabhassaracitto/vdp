@@ -1230,7 +1230,7 @@ VITHIS = {
                     "determining which door the object has struck."
                 ),
                 "doctrinalNote": (
-                    "CI_028 — equanimity feeling, 11 mental factors. Creates "
+                    "CI_028 — equanimity feeling, 10 mental factors (without energy). Creates "
                     "no kamma."
                 ),
             },
