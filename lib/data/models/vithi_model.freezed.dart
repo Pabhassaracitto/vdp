@@ -35,6 +35,8 @@ mixin _$VithiStep {
       throw _privateConstructorUsedError; // Sát-na này có thể vắng mặt không (vd: Tadārammaṇa)
   bool get isOptional => throw _privateConstructorUsedError; // Ghi chú
   String? get doctrinalNote => throw _privateConstructorUsedError;
+  List<VithiKammaResult> get kammaResults =>
+      throw _privateConstructorUsedError;
 
   /// Serializes this VithiStep to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -60,7 +62,8 @@ abstract class $VithiStepCopyWith<$Res> {
       List<String> allowedCittaIds,
       int repeatCount,
       bool isOptional,
-      String? doctrinalNote});
+      String? doctrinalNote,
+      List<VithiKammaResult> kammaResults});
 }
 
 /// @nodoc
@@ -87,6 +90,7 @@ class _$VithiStepCopyWithImpl<$Res, $Val extends VithiStep>
     Object? repeatCount = null,
     Object? isOptional = null,
     Object? doctrinalNote = freezed,
+    Object? kammaResults = null,
   }) {
     return _then(_value.copyWith(
       stepNumber: null == stepNumber
@@ -125,6 +129,10 @@ class _$VithiStepCopyWithImpl<$Res, $Val extends VithiStep>
           ? _value.doctrinalNote
           : doctrinalNote // ignore: cast_nullable_to_non_nullable
               as String?,
+      kammaResults: null == kammaResults
+          ? _value.kammaResults
+          : kammaResults // ignore: cast_nullable_to_non_nullable
+              as List<VithiKammaResult>,
     ) as $Val);
   }
 }
@@ -146,7 +154,8 @@ abstract class _$$VithiStepImplCopyWith<$Res>
       List<String> allowedCittaIds,
       int repeatCount,
       bool isOptional,
-      String? doctrinalNote});
+      String? doctrinalNote,
+      List<VithiKammaResult> kammaResults});
 }
 
 /// @nodoc
@@ -171,6 +180,7 @@ class __$$VithiStepImplCopyWithImpl<$Res>
     Object? repeatCount = null,
     Object? isOptional = null,
     Object? doctrinalNote = freezed,
+    Object? kammaResults = null,
   }) {
     return _then(_$VithiStepImpl(
       stepNumber: null == stepNumber
@@ -209,6 +219,10 @@ class __$$VithiStepImplCopyWithImpl<$Res>
           ? _value.doctrinalNote
           : doctrinalNote // ignore: cast_nullable_to_non_nullable
               as String?,
+      kammaResults: null == kammaResults
+          ? _value._kammaResults
+          : kammaResults // ignore: cast_nullable_to_non_nullable
+              as List<VithiKammaResult>,
     ));
   }
 }
@@ -225,8 +239,10 @@ class _$VithiStepImpl implements _VithiStep {
       final List<String> allowedCittaIds = const [],
       this.repeatCount = 1,
       this.isOptional = false,
-      this.doctrinalNote})
-      : _allowedCittaIds = allowedCittaIds;
+      this.doctrinalNote,
+      final List<VithiKammaResult> kammaResults = const []})
+      : _allowedCittaIds = allowedCittaIds,
+        _kammaResults = kammaResults;
 
   factory _$VithiStepImpl.fromJson(Map<String, dynamic> json) =>
       _$$VithiStepImplFromJson(json);
@@ -268,10 +284,18 @@ class _$VithiStepImpl implements _VithiStep {
 // Ghi chú
   @override
   final String? doctrinalNote;
+  final List<VithiKammaResult> _kammaResults;
+  @override
+  @JsonKey()
+  List<VithiKammaResult> get kammaResults {
+    if (_kammaResults is EqualUnmodifiableListView) return _kammaResults;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_kammaResults);
+  }
 
   @override
   String toString() {
-    return 'VithiStep(stepNumber: $stepNumber, role: $role, namePali: $namePali, nameVietnamese: $nameVietnamese, description: $description, allowedCittaIds: $allowedCittaIds, repeatCount: $repeatCount, isOptional: $isOptional, doctrinalNote: $doctrinalNote)';
+    return 'VithiStep(stepNumber: $stepNumber, role: $role, namePali: $namePali, nameVietnamese: $nameVietnamese, description: $description, allowedCittaIds: $allowedCittaIds, repeatCount: $repeatCount, isOptional: $isOptional, doctrinalNote: $doctrinalNote, kammaResults: $kammaResults)';
   }
 
   @override
@@ -295,7 +319,9 @@ class _$VithiStepImpl implements _VithiStep {
             (identical(other.isOptional, isOptional) ||
                 other.isOptional == isOptional) &&
             (identical(other.doctrinalNote, doctrinalNote) ||
-                other.doctrinalNote == doctrinalNote));
+                other.doctrinalNote == doctrinalNote) &&
+            const DeepCollectionEquality()
+                .equals(other._kammaResults, _kammaResults));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -310,7 +336,8 @@ class _$VithiStepImpl implements _VithiStep {
       const DeepCollectionEquality().hash(_allowedCittaIds),
       repeatCount,
       isOptional,
-      doctrinalNote);
+      doctrinalNote,
+      const DeepCollectionEquality().hash(_kammaResults));
 
   /// Create a copy of VithiStep
   /// with the given fields replaced by the non-null parameter values.
@@ -338,7 +365,8 @@ abstract class _VithiStep implements VithiStep {
       final List<String> allowedCittaIds,
       final int repeatCount,
       final bool isOptional,
-      final String? doctrinalNote}) = _$VithiStepImpl;
+      final String? doctrinalNote,
+      final List<VithiKammaResult> kammaResults}) = _$VithiStepImpl;
 
   factory _VithiStep.fromJson(Map<String, dynamic> json) =
       _$VithiStepImpl.fromJson;
@@ -363,6 +391,8 @@ abstract class _VithiStep implements VithiStep {
   bool get isOptional; // Ghi chú
   @override
   String? get doctrinalNote;
+  @override
+  List<VithiKammaResult> get kammaResults;
 
   /// Create a copy of VithiStep
   /// with the given fields replaced by the non-null parameter values.
