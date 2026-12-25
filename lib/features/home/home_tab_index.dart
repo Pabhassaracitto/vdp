@@ -7,16 +7,32 @@
 // về đúng tab gốc của phiên nghe, ví dụ tab Bảng Tương Ưng khi đang nghe
 // playlist 121 Tâm / 52 Tâm Sở.
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/navigation/app_deep_link.dart';
 import '../../core/navigation/app_navigator.dart';
 
 /// Index tab Bảng Tương Ưng — tab đầu tiên trong BottomNavigationBar.
 const int kHomeTabMatrix = 0;
 
+/// Index tab Lộ Trình Tâm — tab thứ tư trong BottomNavigationBar ([VithiScreen]).
+///
+/// Các tiện ích ngoài cây HomeScreen (VD: VithiScreen) dùng hằng này để biết
+/// mình có đang được người dùng nhìn thấy hay không — ví dụ tự tạm dừng
+/// autoplay khi chuyển sang tab khác mà không cần RouteObserver.
+const int kHomeTabMindProcess = 3;
+
 /// StateProvider công khai cho tab đang chọn ở HomeScreen.
-final homeTabIndexProvider = StateProvider<int>((ref) => kHomeTabMatrix);
+///
+/// Web deep link `#/vithi` mở thẳng Lộ Trình Tâm; các route khác giữ tab
+/// Bảng Tương Ưng như trước. Parser là pure Dart nên có thể kiểm tra mà không
+/// cần browser, và `Uri.base.fragment` rỗng trên mobile/test.
+final homeTabIndexProvider = StateProvider<int>((ref) {
+  final link = kIsWeb ? AppDeepLink.parse(Uri.base.fragment) : null;
+  return link?.isVithi == true ? kHomeTabMindProcess : kHomeTabMatrix;
+});
 
 /// VDP | Issue Web — route đáy (HomeScreen, chứa NavigationBar 5 tab) có đang
 /// ở TRÊN CÙNG của root Navigator hay không, tức các tab đang thật sự hiển

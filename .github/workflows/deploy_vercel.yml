@@ -1,0 +1,115 @@
+name: Deploy Web to Vercel (Beta / Preview)
+
+# Thử bản beta của VDP trên Vercel miễn phí (Hobby) trước khi tích hợp chính thức.
+# - PR  -> Preview deployment: https://vdp-<hash>-<team>.vercel.app
+# - push lên main -> Production: https://vdp.vercel.app (hoặc domain bạn gán)
+#
+# Vì Vercel không có sẵn Flutter SDK, workflow này build Flutter web bằng
+# GitHub Actions rồi deploy bản build sẵn (prebuilt) lên Vercel bằng CLI.
+# KHÔNG thay thế workflow deploy_web.yml (GitHub Pages) — hai kênh chạy song song.
+#
+# Cài đặt 1 lần (xem docs/vercel-beta.md):
+#   1. Tạo project trên vercel.com (Import repo này, Framework: Other,
+#      Output: build/web, Build/Install Command: để trống vì CI đã build).
+#   2. Lấy VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID rồi thêm vào
+#      GitHub repo Settings -> Secrets and variables -> Actions.
+#   Nếu chưa có secrets, job vẫn build để kiểm tra nhưng bỏ qua bước deploy.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: vercel-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    name: Build Flutter Web + Deploy Vercel
+    runs-on: ubuntu-latest
+    # Không dùng block `environment:` — môi trường Production/Preview chưa được
+    # tạo trong repo settings và job sẽ fail đỏ khi tham chiếu môi trường thiếu.
+    # URL deployment hiển thị qua comment trên PR và trong log của step deploy.
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Create empty asset directories if missing
+        run: mkdir -p assets/animations assets/audio assets/data
+
+      - name: Get dependencies
+        run: flutter pub get || (sleep 20 && flutter pub get)
+
+      - name: Build Web for Vercel (root base-href)
+        # Khác GitHub Pages (/vdp/): Vercel phục vụ ở root "/" nên dùng "/".
+        # Dùng chung build này cho cả Preview lẫn Production.
+        run: flutter build web --release --base-href "/"
+
+      - name: Check Vercel secrets
+        id: vercel_secrets
+        run: |
+          if [ -n "${{ secrets.VERCEL_TOKEN }}" ] && [ -n "${{ secrets.VERCEL_ORG_ID }}" ] && [ -n "${{ secrets.VERCEL_PROJECT_ID }}" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+            echo "Vercel secrets đã có — sẽ deploy."
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Thiếu VERCEL_TOKEN / VERCEL_ORG_ID / VERCEL_PROJECT_ID. Bỏ qua deploy, chỉ build để kiểm tra. Xem docs/vercel-beta.md."
+          fi
+
+      - name: Install Vercel CLI
+        if: steps.vercel_secrets.outputs.configured == 'true'
+        run: npm install --global vercel@latest
+
+      - name: Pull Vercel environment
+        if: steps.vercel_secrets.outputs.configured == 'true'
+        run: vercel pull --yes --environment=${{ github.ref == 'refs/heads/main' && 'production' || 'preview' }} --token=${{ secrets.VERCEL_TOKEN }}
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+      - name: Build project artifacts (Vercel)
+        if: steps.vercel_secrets.outputs.configured == 'true'
+        run: vercel build ${{ github.ref == 'refs/heads/main' && '--prod' || '' }} --token=${{ secrets.VERCEL_TOKEN }}
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+      - name: Deploy to Vercel
+        id: deploy
+        if: steps.vercel_secrets.outputs.configured == 'true'
+        run: |
+          # --yes: không bao giờ prompt tương tác trong CI
+          url=$(vercel deploy --prebuilt --yes ${{ github.ref == 'refs/heads/main' && '--prod' || '' }} --token=${{ secrets.VERCEL_TOKEN }})
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Deployed: $url"
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+      - name: Comment preview URL on PR
+        if: github.event_name == 'pull_request' && steps.vercel_secrets.outputs.configured == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const url = '${{ steps.deploy.outputs.url }}';
+            if (!url) return;
+            const body = `🚀 **VDP Beta (Vercel Preview)**\n\n${url}\n\nMở link này để thử bản beta của PR này trên trình duyệt (miễn phí, Hobby).`;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body,
+            });

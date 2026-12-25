@@ -1,0 +1,35 @@
+{
+  "name": "vdp-beta",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "VDP Beta — Bảng Nêu Vi Diệu Pháp tương tác (React + TypeScript + Vite + Tailwind)",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "test": "tsx --test src/data/*.test.ts",
+    "test:ui": "tsx --test src/app/*.test.tsx"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "jsdom": "^31.3.0",
+    "tailwindcss": "4.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "5.9.3",
+    "vite": "8.4.6"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

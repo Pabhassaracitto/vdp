@@ -10,10 +10,16 @@ import '../../core/localization/localized_content.dart';
 import '../../core/theme/vdp_theme.dart';
 import '../../data/models/vithi_model.dart';
 import '../../l10n/l10n.dart';
+import '../home/home_tab_index.dart';
+import '../matrix/association_explorer_navigation.dart';
 import 'providers/vithi_providers.dart';
+import 'utils/vithi_moment.dart';
 import 'utils/vithi_ui_text.dart';
+import 'widgets/vithi_cetasika_strip.dart';
 import 'widgets/vithi_detail_panel.dart';
 import 'widgets/vithi_header.dart';
+import 'widgets/vithi_javana_picker.dart';
+import 'widgets/vithi_javana_transition_card.dart';
 import 'widgets/vithi_playback_controls.dart';
 import 'widgets/vithi_timeline.dart';
 
@@ -29,13 +35,38 @@ class VithiScreen extends ConsumerStatefulWidget {
   ConsumerState<VithiScreen> createState() => _VithiScreenState();
 }
 
-class _VithiScreenState extends ConsumerState<VithiScreen> {
+class _VithiScreenState extends ConsumerState<VithiScreen>
+    with WidgetsBindingObserver {
   Timer? _autoPlayTimer;
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _autoPlayTimer?.cancel();
     super.dispose();
+  }
+
+  /// Tự động tạm dừng phát khi app vào nền — giữ nguyên vị trí sát-na cho
+  /// người dùng quay lại xem tiếp (không reset, không nhảy).
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) {
+      _pauseIfPlaying();
+    }
+  }
+
+  /// Tạm dừng nếu đang phát — dùng chung cho rời tab và vào nền.
+  void _pauseIfPlaying() {
+    if (!mounted) return;
+    if (ref.read(playbackStateProvider) == PlaybackState.playing) {
+      _stopPlayback(state: PlaybackState.paused);
+    }
   }
 
   void _selectVithi(VithiModel vithi) {
@@ -48,7 +79,9 @@ class _VithiScreenState extends ConsumerState<VithiScreen> {
 
   void _selectMoment(int index, int totalMoments) {
     _stopPlayback(state: PlaybackState.paused);
-    ref.read(activeStepIndexProvider.notifier).state = _safeIndex(index, totalMoments);
+    ref
+        .read(activeStepIndexProvider.notifier)
+        .state = safeStepIndex(index, totalMoments);
   }
 
   void _previous(int currentIndex, int totalMoments) {
@@ -62,6 +95,12 @@ class _VithiScreenState extends ConsumerState<VithiScreen> {
   void _reset() {
     _stopPlayback();
     ref.read(activeStepIndexProvider.notifier).state = 0;
+  }
+
+  void _compareJavanaCitta(String cittaId) {
+    ref.read(associationExplorerRequestProvider.notifier).state =
+        AssociationExplorerRequest(cittaId: cittaId);
+    ref.read(homeTabIndexProvider.notifier).state = kHomeTabMatrix;
   }
 
   void _toggleAutoPlay(int totalMoments) {
@@ -103,14 +142,15 @@ class _VithiScreenState extends ConsumerState<VithiScreen> {
     ref.read(playbackStateProvider.notifier).state = state;
   }
 
-  int _safeIndex(int index, int totalMoments) {
-    if (totalMoments <= 0 || index <= 0) return 0;
-    if (index >= totalMoments) return totalMoments - 1;
-    return index;
-  }
-
   @override
   Widget build(BuildContext context) {
+    // Tự động tạm dừng autoplay khi rời tab Lộ Trình Tâm: IndexedStack giữ
+    // widget còn sống nên Timer vẫn chạy ngầm — nghe homeTabIndex để pause
+    // (giữ nguyên vị trí sát-na) thay vì để playback âm thầm trôi đi.
+    ref.listen(homeTabIndexProvider, (previous, next) {
+      if (next != kHomeTabMindProcess) _pauseIfPlaying();
+    });
+
     final vithiAsync = ref.watch(currentVithiProvider);
     final allVithisAsync = ref.watch(allVithisProvider);
     final moments = ref.watch(currentVithiMomentsProvider);
@@ -142,14 +182,14 @@ class _VithiScreenState extends ConsumerState<VithiScreen> {
                 child: VithiTimeline(
                   vithi: vithi,
                   moments: moments,
-                  activeIndex: _safeIndex(activeIndex, moments.length),
+                  activeIndex: safeStepIndex(activeIndex, moments.length),
                   onStepTap: (index) => _selectMoment(index, moments.length),
                 ),
               ),
               const SizedBox(height: 12),
               VithiPlaybackControls(
                 playbackState: playbackState,
-                activeIndex: _safeIndex(activeIndex, moments.length),
+                activeIndex: safeStepIndex(activeIndex, moments.length),
                 totalMoments: moments.length,
                 onPrev: activeIndex > 0
                     ? () => _previous(activeIndex, moments.length)
@@ -160,6 +200,10 @@ class _VithiScreenState extends ConsumerState<VithiScreen> {
                 onAutoPlay: () => _toggleAutoPlay(moments.length),
                 onReset: _reset,
               ),
+              if (activeMoment?.step.role == VithiStepRole.javana) ...[
+                const SizedBox(height: 12),
+                const VithiJavanaPicker(),
+              ],
               if (activeMoment != null) ...[
                 const SizedBox(height: 12),
                 VithiDetailPanel(
@@ -168,6 +212,18 @@ class _VithiScreenState extends ConsumerState<VithiScreen> {
                   totalMoments: moments.length,
                 ),
               ],
+              const SizedBox(height: 12),
+              VithiJavanaTransitionCard(
+                vithi: vithi,
+                totalMoments: moments.length,
+                onOpenJavana: () {
+                  final index = ref.read(javanaTransitionProvider)?.javanaIndex;
+                  if (index != null) _selectMoment(index, moments.length);
+                },
+                onCompareCitta: _compareJavanaCitta,
+              ),
+              const SizedBox(height: 12),
+              const VithiCetasikaStrip(),
               const SizedBox(height: 12),
               _VithiContextCard(vithi: vithi),
               const SizedBox(height: 32),
@@ -225,7 +281,13 @@ class _VithiContextCard extends StatelessWidget {
           final arisingCondition = vithi.localizedArisingCondition(context);
           final significance = vithi.localizedSignificance(context);
           final doctrinalNote = vithi.localizedDoctrinalNote(context);
-          return ExpansionTile(
+          // Material trong suốt giữa Container có màu và ExpansionTile
+          // (ListTile): nếu không, assert mới của Flutter chặn splash/nền
+          // ListTile bị DecoratedBox che (debug) — "wrap ListTile in its own
+          // Material".
+          return Material(
+            type: MaterialType.transparency,
+            child: ExpansionTile(
             tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 3),
             childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
             leading: Icon(Icons.menu_book_outlined, color: accent, semanticLabel: ''),
@@ -262,6 +324,7 @@ class _VithiContextCard extends StatelessWidget {
                   color: accent,
                 ),
             ],
+            ),
           );
         }),
       ),

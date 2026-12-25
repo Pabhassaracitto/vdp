@@ -20,6 +20,10 @@ _$VithiStepImpl _$$VithiStepImplFromJson(Map<String, dynamic> json) =>
       repeatCount: (json['repeatCount'] as num?)?.toInt() ?? 1,
       isOptional: json['isOptional'] as bool? ?? false,
       doctrinalNote: json['doctrinalNote'] as String?,
+      kammaResults: (json['kammaResults'] as List<dynamic>?)
+              ?.map((e) => VithiKammaResult.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
     );
 
 Map<String, dynamic> _$$VithiStepImplToJson(_$VithiStepImpl instance) =>
@@ -33,6 +37,9 @@ Map<String, dynamic> _$$VithiStepImplToJson(_$VithiStepImpl instance) =>
       'repeatCount': instance.repeatCount,
       'isOptional': instance.isOptional,
       'doctrinalNote': instance.doctrinalNote,
+      'kammaResults': instance.kammaResults
+          .map((result) => result.toJson())
+          .toList(),
     };
 
 const _$VithiStepRoleEnumMap = {

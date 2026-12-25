@@ -105,6 +105,27 @@ class UserProgress {
     });
   }
 
+  /// Các bài trước chưa đạt ngưỡng mở khóa, để cây học giải thích lý do khóa.
+  ///
+  /// Hàm này chỉ đọc tiến độ, không thay đổi quy tắc khóa trong
+  /// [isModuleUnlocked]. Khi người dùng đã bật mở toàn bộ, danh sách rỗng vì
+  /// bài không còn bị khóa.
+  List<StudyModule> incompletePrerequisites(
+    StudyModule module,
+    List<StudyModule> allModules,
+  ) {
+    if (allModulesUnlocked) return const [];
+    final modulesById = {for (final item in allModules) item.id: item};
+    return module.prerequisiteIds
+        .map((id) => modulesById[id])
+        .whereType<StudyModule>()
+        .where((prerequisite) {
+          final progress = moduleProgress[prerequisite.id];
+          return progress == null || progress.completionPercentage < 80;
+        })
+        .toList(growable: false);
+  }
+
   /// Đến hạn ôn tập — MỘT nguồn duy nhất: lịch SM-2 (`nextReviewDue`) do
   /// `recordQuizScore` / `recordReview` ghi nhận.
   ///

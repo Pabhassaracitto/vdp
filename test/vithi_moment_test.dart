@@ -76,6 +76,37 @@ void main() {
     expect(VithiMomentSequence.postVithiContinuation(vithi), isNotNull);
   });
 
+  test('parses three separate kamma results and preserves their Javana ranges', () async {
+    final raw = await File('assets/data/vithis.json').readAsString();
+    final decoded = jsonDecode(raw) as Map<String, dynamic>;
+    final source = (decoded['vithis'] as List)
+        .cast<Map<String, dynamic>>()
+        .firstWhere((item) => item['id'] == 'VT_NGU_MON_RATLON');
+    final vithi = VithiModel.fromJson(source);
+    final javana = vithi.steps
+        .singleWhere((step) => step.role == VithiStepRole.javana);
+
+    expect(javana.kammaResults, hasLength(3));
+    expect(
+      javana.kammaResults.map((result) => result.kammaId),
+      orderedEquals(['KM_T_01', 'KM_T_03', 'KM_T_02']),
+    );
+    expect(
+      javana.kammaResults
+          .map((result) => result.javanaNumbers.join(', '))
+          .toList(),
+      orderedEquals(['1', '2, 3, 4, 5, 6', '7']),
+    );
+    expect(
+      javana.kammaResults.map((result) => result.nameShort).toSet(),
+      {'Hiện Báo', 'Sanh Báo', 'Hậu Báo'},
+    );
+
+    final roundTrip = VithiStep.fromJson(javana.toJson());
+    expect(roundTrip.kammaResults, javana.kammaResults);
+    expect(vithi.steps.first.kammaResults, isEmpty);
+  });
+
   test('keeps a continuing stream that belongs inside Vithimutta', () {
     final vithi = process([
       step(number: 1, role: VithiStepRole.patisandhi),

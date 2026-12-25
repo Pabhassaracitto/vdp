@@ -3,12 +3,14 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/localization/content_catalog.dart';
 import '../../core/localization/localized_content.dart';
+import '../../core/navigation/app_deep_link.dart';
 import '../../core/localization/locale_controller.dart';
 import '../../core/theme/vdp_theme.dart';
 import '../../l10n/l10n.dart';
@@ -17,6 +19,7 @@ import '../../data/models/citta_model.dart';
 import '../../data/repositories/vdp_repository.dart';
 import '../../shared/providers/progress_provider.dart';
 import '../../shared/widgets/association_cell.dart';
+import '../../shared/widgets/association_symbol_guide.dart';
 import '../../shared/widgets/cetasika_header.dart';
 import '../../shared/widgets/citta_row_header.dart';
 import '../../shared/widgets/matrix_corner_header.dart';
@@ -26,6 +29,8 @@ import '../audio/widgets/playlist_sheet.dart';
 import '../detail/cetasika_detail_sheet.dart';
 import '../detail/citta_detail_sheet.dart';
 import '../settings/settings_screen.dart';
+import 'association_explorer_navigation.dart';
+import 'association_explorer_panel.dart';
 import 'matrix_assoc_table.dart';
 import 'matrix_audio_session.dart';
 import 'matrix_listen_hint.dart';
@@ -123,6 +128,11 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
   bool _forceLandscape = false;
   bool _showScrollToTop = false;
   bool _searchExpanded = false;
+  bool _explorerMode = false;
+  AssociationExplorerDirection _explorerInitialDirection =
+      AssociationExplorerDirection.cittaToCetasika;
+  String? _explorerInitialCittaId;
+  String? _explorerInitialCetasikaId;
   final TextEditingController _searchController = TextEditingController();
   final FocusNode _searchFocusNode = FocusNode();
 
@@ -196,6 +206,37 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
   @override
   void initState() {
     super.initState();
+    // Web preview/deep link: both the original query form and Beta's hash
+    // routes (`#/compare?a=…`) open the same hybrid panel and shared data.
+    if (kIsWeb) {
+      final link = AppDeepLink.parse(Uri.base.toString());
+      if (link?.wantsAssociationExplorer == true) {
+        _explorerMode = true;
+        if (link!.direction == 'cetasika') {
+          _explorerInitialDirection =
+              AssociationExplorerDirection.cetasikaToCitta;
+        }
+        _explorerInitialCittaId = link.cittaId;
+        _explorerInitialCetasikaId = link.cetasikaId;
+      }
+    }
+
+    // Vithi can hand the exact Javana citta to this explorer without creating
+    // another association data source. Clear the transient request afterwards.
+    ref.listen<AssociationExplorerRequest?>(
+      associationExplorerRequestProvider,
+      (previous, next) {
+        if (next == null || !mounted) return;
+        setState(() {
+          _explorerMode = true;
+          _explorerInitialDirection = next.direction;
+          _explorerInitialCittaId = next.cittaId;
+          _explorerInitialCetasikaId = next.cetasikaId;
+        });
+        ref.read(associationExplorerRequestProvider.notifier).state = null;
+      },
+    );
+
     _verticalController1.addListener(_onLeftScroll);
     _verticalController2.addListener(_onRightScroll);
     _verticalController1.addListener(_updateScrollToTopVisibility);
@@ -428,6 +469,10 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
         .playAll(resume: canResume);
   }
 
+  void _toggleExplorer() {
+    setState(() => _explorerMode = !_explorerMode);
+  }
+
   void _closeSearch() {
     _searchFocusNode.unfocus();
     _searchController.clear();
@@ -478,7 +523,7 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: _searchExpanded
+        title: _searchExpanded && !_explorerMode
             ? _buildAppBarSearchField()
             : Semantics(
                 label: context.l10n.matrixSemantics(cittas.length),
@@ -511,7 +556,24 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
                 ),
               ),
         actions: [
-          if (_searchExpanded) ...[
+          if (_explorerMode) ...[
+            IconButton(
+              key: const Key('association-mode-toggle'),
+              icon: const Icon(Icons.grid_view_rounded),
+              onPressed: _toggleExplorer,
+              tooltip: context.l10n.navMatrix,
+            ),
+            IconButton(
+              icon: Icon(_isHC ? Icons.contrast : Icons.contrast_outlined),
+              onPressed: () {
+                final settings = ref.read(settingsProvider);
+                ref.read(settingsProvider.notifier).state = settings.copyWith(
+                  highContrastMode: !settings.highContrastMode,
+                );
+              },
+              tooltip: context.l10n.highContrast,
+            ),
+          ] else if (_searchExpanded) ...[
             // Thu gọn mọi nút khác khi đang gõ — nhường chỗ cho ô tìm kiếm.
             Padding(
               padding: const EdgeInsetsDirectional.only(end: 8),
@@ -554,6 +616,12 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
               tooltip: context.l10n.close,
             ),
           ] else ...[
+            IconButton(
+              key: const Key('association-mode-toggle'),
+              icon: const Icon(Icons.hub_outlined),
+              onPressed: _toggleExplorer,
+              tooltip: context.l10n.matrixTitle,
+            ),
             // Chấm nhỏ báo hiệu bộ lọc tìm kiếm vẫn đang hoạt động.
             if (query.isNotEmpty)
               Badge(
@@ -585,15 +653,29 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
               tooltip: context.l10n.highContrast,
             ),
             IconButton(
-              icon: const Icon(Icons.info_outline),
+              icon: const Icon(Icons.info_outline_rounded),
               onPressed: () => _showHelp(context),
               tooltip: context.l10n.help,
             ),
           ],
         ],
       ),
-      body: Column(
-        children: [
+      body: _explorerMode
+          ? AssociationExplorerPanel(
+              Cittas: dataState.cittas,
+              Cetasikas: dataState.cetasikas,
+              initialDirection: _explorerInitialDirection,
+              initialCittaId:
+                  _explorerInitialCittaId ?? ref.read(selectedCittaProvider),
+              initialCetasikaId: _explorerInitialCetasikaId ??
+                  ref.read(selectedCetasikaProvider),
+              onCittaSelected: (id) =>
+                  ref.read(selectedCittaProvider.notifier).state = id,
+              onCetasikaSelected: (id) =>
+                  ref.read(selectedCetasikaProvider.notifier).state = id,
+            )
+          : Column(
+              children: [
           // P0-④: hàng lọc là widget riêng tự watch audio — chip "chế độ
           // nghe" cập nhật độc lập, không kéo theo build lại bảng.
           _MatrixFilterBar(
@@ -619,8 +701,10 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
           ),
         ],
       ),
-      floatingActionButton: AnimatedOpacity(
-        opacity: _showScrollToTop ? 1.0 : 0.0,
+      floatingActionButton: _explorerMode
+          ? null
+          : AnimatedOpacity(
+              opacity: _showScrollToTop ? 1.0 : 0.0,
         duration: const Duration(milliseconds: 300),
         child: IgnorePointer(
           ignoring: !_showScrollToTop,
@@ -1019,11 +1103,11 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
               Text(ctx.l10n.matrixHelpRead),
               const SizedBox(height: 12),
               Text(
-                '✦ ${ctx.l10n.symbols}',
+                '${VdpSymbols.always} ${ctx.l10n.symbols}',
                 style: const TextStyle(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
-              Text(ctx.l10n.matrixHelpSymbols),
+              AssociationSymbolGuideContent(),
               const SizedBox(height: 12),
               Text(
                 '💡 ${ctx.l10n.tips}',

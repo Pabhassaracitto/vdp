@@ -9,7 +9,7 @@
       "vedana": "joy",
       "moduleId": "M4_AKUSALA",
       "orderIndex": 1,
-      "doctrinalNote": "Tâm Tham đầu tiên trong 8 tâm Tham. Thọ Hỷ: hoanhỷ trong ham muốn. Hợp Tà: tương ưng với Tà kiến (quan điểm sai lầm). Vô Trợ: khởi sanh tự nhiên không cần sự thúc đẩy. Có 19 Tâm sở đồng sanh: 13 TợTha + 4 Si phần + Tham + Tà kiến.",
+      "doctrinalNote": "Tâm Tham đầu tiên trong 8 tâm Tham. Thọ Hỷ: hoanhỷ trong ham muốn. Hợp Tà: tương ưng với Tà kiến (quan điểm sai lầm). Vô Trợ: khởi sanh tự nhiên không cần sự thúc đẩy. Có 19 Tâm sở: 13 TợTha + 4 Si phần + Tham + Tà kiến.",
       "examples": [
         "Vui thích khi lấy đồ của người khác vì nghĩ 'không sao cả'",
         "Tham lam với quan niệm sai lầm rằng của cải là trường tồn"
@@ -1892,7 +1892,7 @@
       "vedana": "unpleasant",
       "moduleId": "M4_AKUSALA",
       "orderIndex": 9,
-      "doctrinalNote": "Tâm Sân đầu tiên. Thọ Ưu (domanassa): cảm giác bực bội, khó chịu. Hợp Phẫn: tương ưng với Sân. Vô Trợ: tự nhiên khởi sanh. Không có Hỷ vì Thọ Ưu. Có 20 Tâm sở: 12 TợTha (13-Hỷ) + 4 Si phần + 4 Sân phần (Sân + Tật + Lận + Hối).",
+      "doctrinalNote": "Tâm Sân đầu tiên. Thọ Ưu (domanassa): cảm giác bực bội, khó chịu. Hợp Phẫn: tương ưng với Sân. Vô Trợ: tự nhiên khởi sanh. Không có Hỷ vì Thọ Ưu. Cách đếm trong app: 17+1 Tâm sở; giáo trình gộp các thành phần Sân phần: 20 Tâm sở. Giữ cả hai cách đếm, chưa chọn một. Nguồn PDF đối chiếu: VDP-TamSoPhoiHop.pdf tr.12 (Trang 164) ghi 20 và 22.",
       "examples": [
         "Bực bội tức giận khi bị xúc phạm",
         "Ghét bỏ người khác tự nhiên không cần ai xúi"
@@ -2126,7 +2126,7 @@
       "vedana": "unpleasant",
       "moduleId": "M4_AKUSALA",
       "orderIndex": 10,
-      "doctrinalNote": "Tâm Sân thứ hai (cuối cùng). Thọ Ưu + Hữu Trợ. Có thêm Hôn Trầm và Thụy Miên = 22 Tâm sở.",
+      "doctrinalNote": "Tâm Sân thứ hai (cuối cùng). Thọ Ưu + Hữu Trợ. Cách đếm trong app: 19+1 Tâm sở; giáo trình gộp các thành phần Sân phần: 22 Tâm sở. Giữ cả hai cách đếm, chưa chọn một. Nguồn PDF đối chiếu: VDP-TamSoPhoiHop.pdf tr.12 (Trang 164) ghi 20 và 22.",
       "examples": [
         "Tức giận khi bị người khác kích động hoặc tự nhắc nhớ mối thù"
       ],
@@ -2357,7 +2357,7 @@
       "vedana": "neutral",
       "moduleId": "M4_AKUSALA",
       "orderIndex": 11,
-      "doctrinalNote": "Tâm Si Hoài Nghi. Không có Thắng Giải (Adhimokkha) vì Hoài Nghi đối lập Thắng Giải. Không có Hỷ vì Thọ Xả. Không có Dục. Có 15 Tâm sở: 10 TợTha (13-Thắng giải-Hỷ-Dục) + 4 Si phần + Hoài Nghi.",
+      "doctrinalNote": "Tâm Si Hoài Nghi. Có đủ 4 tâm sở Si phần (Si, Vô Tàm, Vô Quý, Phóng Dật) và Hoài Nghi. Không có Thắng Giải (Adhimokkha) vì Hoài Nghi đối lập với Thắng Giải; không có Hỷ vì Thọ Xả; không có Dục. Có 15 Tâm sở: 10 TợTha (13-Thắng giải-Hỷ-Dục) + 4 Si phần + Hoài Nghi.",
       "examples": [
         "Nghi ngờ về Phật Pháp Tăng",
         "Phân vân không biết thiện ác là gì"
@@ -6165,7 +6165,7 @@
       "vedana": "neutral",
       "moduleId": "M12_VO_NHAN",
       "orderIndex": 28,
-      "doctrinalNote": "Tâm Vô Nhân Khán Môn. 11 Tâm sở (có Cần).",
+      "doctrinalNote": "Tâm Vô Nhân Khán Môn. 10 Tâm sở: 7 Biến hành + Tầm, Tứ, Thắng giải; không có Cần, Hỷ, Dục.",
       "examples": [],
       "kammaLinks": [],
       "cetasikaAssociations": [
@@ -6219,7 +6219,8 @@
         },
         {
           "cetasikaId": "CS_VIRIYA",
-          "type": "always"
+          "type": "never",
+          "note": "Không có Cần trong Khán ngũ môn (10 tâm sở)."
         },
         {
           "cetasikaId": "CS_LOBHA",
@@ -6388,7 +6389,7 @@
       "vedana": "neutral",
       "moduleId": "M12_VO_NHAN",
       "orderIndex": 29,
-      "doctrinalNote": "Tâm Vô Nhân Khán Môn. 11 Tâm sở (có Cần).",
+      "doctrinalNote": "Tâm Vô Nhân Khán Ý Môn. 11 Tâm sở: 7 Biến hành + Tầm, Tứ, Thắng giải, Cần.",
       "examples": [],
       "kammaLinks": [],
       "cetasikaAssociations": [
@@ -6442,7 +6443,8 @@
         },
         {
           "cetasikaId": "CS_VIRIYA",
-          "type": "always"
+          "type": "always",
+          "note": "Có Cần trong Khán ý môn (11 tâm sở)."
         },
         {
           "cetasikaId": "CS_LOBHA",
@@ -12179,7 +12181,7 @@
     },
     {
       "id": "CI_079",
-      "namePali": "Rūpāvacara-kusalaa-paṭhama-jhāna-cittaṃ",
+      "namePali": "Rūpāvacara-kusalā-paṭhama-jhāna-cittaṃ",
       "nameVietnamese": "Tâm Thiện Sắc Giới Sơ Thiền",
       "bhumiGroup": "rupavacara",
       "function": "kusala",
@@ -12402,7 +12404,7 @@
     },
     {
       "id": "CI_080",
-      "namePali": "Rūpāvacara-kusalaa-dutiya-jhāna-cittaṃ",
+      "namePali": "Rūpāvacara-kusalā-dutiya-jhāna-cittaṃ",
       "nameVietnamese": "Tâm Thiện Sắc Giới Nhị Thiền",
       "bhumiGroup": "rupavacara",
       "function": "kusala",
@@ -12625,7 +12627,7 @@
     },
     {
       "id": "CI_081",
-      "namePali": "Rūpāvacara-kusalaa-tatiya-jhāna-cittaṃ",
+      "namePali": "Rūpāvacara-kusalā-tatiya-jhāna-cittaṃ",
       "nameVietnamese": "Tâm Thiện Sắc Giới Tam Thiền",
       "bhumiGroup": "rupavacara",
       "function": "kusala",
@@ -12848,7 +12850,7 @@
     },
     {
       "id": "CI_082",
-      "namePali": "Rūpāvacara-kusalaa-catuttha-jhāna-cittaṃ",
+      "namePali": "Rūpāvacara-kusalā-catuttha-jhāna-cittaṃ",
       "nameVietnamese": "Tâm Thiện Sắc Giới Tứ Thiền",
       "bhumiGroup": "rupavacara",
       "function": "kusala",
@@ -13071,7 +13073,7 @@
     },
     {
       "id": "CI_083",
-      "namePali": "Rūpāvacara-kusalaa-pañcama-jhāna-cittaṃ",
+      "namePali": "Rūpāvacara-kusalā-pañcama-jhāna-cittaṃ",
       "nameVietnamese": "Tâm Thiện Sắc Giới Ngũ Thiền",
       "bhumiGroup": "rupavacara",
       "function": "kusala",
@@ -13294,7 +13296,7 @@
     },
     {
       "id": "CI_084",
-      "namePali": "Rūpāvacara-vipakaa-paṭhama-jhāna-cittaṃ",
+      "namePali": "Rūpāvacara-vipakā-paṭhama-jhāna-cittaṃ",
       "nameVietnamese": "Tâm Quả Thiện Sắc Giới Sơ Thiền",
       "bhumiGroup": "rupavacara",
       "function": "vipaka",
@@ -13517,7 +13519,7 @@
     },
     {
       "id": "CI_085",
-      "namePali": "Rūpāvacara-vipakaa-dutiya-jhāna-cittaṃ",
+      "namePali": "Rūpāvacara-vipakā-dutiya-jhāna-cittaṃ",
       "nameVietnamese": "Tâm Quả Thiện Sắc Giới Nhị Thiền",
       "bhumiGroup": "rupavacara",
       "function": "vipaka",
@@ -13740,7 +13742,7 @@
     },
     {
       "id": "CI_086",
-      "namePali": "Rūpāvacara-vipakaa-tatiya-jhāna-cittaṃ",
+      "namePali": "Rūpāvacara-vipakā-tatiya-jhāna-cittaṃ",
       "nameVietnamese": "Tâm Quả Thiện Sắc Giới Tam Thiền",
       "bhumiGroup": "rupavacara",
       "function": "vipaka",
@@ -13963,7 +13965,7 @@
     },
     {
       "id": "CI_087",
-      "namePali": "Rūpāvacara-vipakaa-catuttha-jhāna-cittaṃ",
+      "namePali": "Rūpāvacara-vipakā-catuttha-jhāna-cittaṃ",
       "nameVietnamese": "Tâm Quả Thiện Sắc Giới Tứ Thiền",
       "bhumiGroup": "rupavacara",
       "function": "vipaka",
@@ -14186,7 +14188,7 @@
     },
     {
       "id": "CI_088",
-      "namePali": "Rūpāvacara-vipakaa-pañcama-jhāna-cittaṃ",
+      "namePali": "Rūpāvacara-vipakā-pañcama-jhāna-cittaṃ",
       "nameVietnamese": "Tâm Quả Thiện Sắc Giới Ngũ Thiền",
       "bhumiGroup": "rupavacara",
       "function": "vipaka",
@@ -14409,7 +14411,7 @@
     },
     {
       "id": "CI_089",
-      "namePali": "Rūpāvacara-kiriyaa-paṭhama-jhāna-cittaṃ",
+      "namePali": "Rūpāvacara-kiriyā-paṭhama-jhāna-cittaṃ",
       "nameVietnamese": "Tâm Duy Tác Sắc Giới Sơ Thiền",
       "bhumiGroup": "rupavacara",
       "function": "kiriya",
@@ -14632,7 +14634,7 @@
     },
     {
       "id": "CI_090",
-      "namePali": "Rūpāvacara-kiriyaa-dutiya-jhāna-cittaṃ",
+      "namePali": "Rūpāvacara-kiriyā-dutiya-jhāna-cittaṃ",
       "nameVietnamese": "Tâm Duy Tác Sắc Giới Nhị Thiền",
       "bhumiGroup": "rupavacara",
       "function": "kiriya",
@@ -14855,7 +14857,7 @@
     },
     {
       "id": "CI_091",
-      "namePali": "Rūpāvacara-kiriyaa-tatiya-jhāna-cittaṃ",
+      "namePali": "Rūpāvacara-kiriyā-tatiya-jhāna-cittaṃ",
       "nameVietnamese": "Tâm Duy Tác Sắc Giới Tam Thiền",
       "bhumiGroup": "rupavacara",
       "function": "kiriya",
@@ -15078,7 +15080,7 @@
     },
     {
       "id": "CI_092",
-      "namePali": "Rūpāvacara-kiriyaa-catuttha-jhāna-cittaṃ",
+      "namePali": "Rūpāvacara-kiriyā-catuttha-jhāna-cittaṃ",
       "nameVietnamese": "Tâm Duy Tác Sắc Giới Tứ Thiền",
       "bhumiGroup": "rupavacara",
       "function": "kiriya",
@@ -15301,7 +15303,7 @@
     },
     {
       "id": "CI_093",
-      "namePali": "Rūpāvacara-kiriyaa-pañcama-jhāna-cittaṃ",
+      "namePali": "Rūpāvacara-kiriyā-pañcama-jhāna-cittaṃ",
       "nameVietnamese": "Tâm Duy Tác Sắc Giới Ngũ Thiền",
       "bhumiGroup": "rupavacara",
       "function": "kiriya",
@@ -15524,7 +15526,7 @@
     },
     {
       "id": "CI_094",
-      "namePali": "Ākāsānañcāyatana-kusalaa-cittaṃ",
+      "namePali": "Ākāsānañcāyatana-kusalā-cittaṃ",
       "nameVietnamese": "Tâm Thiện Không Vô Biên Xứ",
       "bhumiGroup": "arupavacara",
       "function": "kusala",
@@ -15747,7 +15749,7 @@
     },
     {
       "id": "CI_095",
-      "namePali": "Viññāṇañcāyatana-kusalaa-cittaṃ",
+      "namePali": "Viññāṇañcāyatana-kusalā-cittaṃ",
       "nameVietnamese": "Tâm Thiện Thức Vô Biên Xứ",
       "bhumiGroup": "arupavacara",
       "function": "kusala",
@@ -15970,7 +15972,7 @@
     },
     {
       "id": "CI_096",
-      "namePali": "Ākiñcaññāyatana-kusalaa-cittaṃ",
+      "namePali": "Ākiñcaññāyatana-kusalā-cittaṃ",
       "nameVietnamese": "Tâm Thiện Vô Sở Hữu Xứ",
       "bhumiGroup": "arupavacara",
       "function": "kusala",
@@ -16193,7 +16195,7 @@
     },
     {
       "id": "CI_097",
-      "namePali": "Nevasaññā-nāsaññāyatana-kusalaa-cittaṃ",
+      "namePali": "Nevasaññā-nāsaññāyatana-kusalā-cittaṃ",
       "nameVietnamese": "Tâm Thiện Phi Tưởng Phi Phi Tưởng Xứ",
       "bhumiGroup": "arupavacara",
       "function": "kusala",
@@ -16416,7 +16418,7 @@
     },
     {
       "id": "CI_098",
-      "namePali": "Ākāsānañcāyatana-vipakaa-cittaṃ",
+      "namePali": "Ākāsānañcāyatana-vipakā-cittaṃ",
       "nameVietnamese": "Tâm Quả Thiện Không Vô Biên Xứ",
       "bhumiGroup": "arupavacara",
       "function": "vipaka",
@@ -16639,7 +16641,7 @@
     },
     {
       "id": "CI_099",
-      "namePali": "Viññāṇañcāyatana-vipakaa-cittaṃ",
+      "namePali": "Viññāṇañcāyatana-vipakā-cittaṃ",
       "nameVietnamese": "Tâm Quả Thiện Thức Vô Biên Xứ",
       "bhumiGroup": "arupavacara",
       "function": "vipaka",
@@ -16862,7 +16864,7 @@
     },
     {
       "id": "CI_100",
-      "namePali": "Ākiñcaññāyatana-vipakaa-cittaṃ",
+      "namePali": "Ākiñcaññāyatana-vipakā-cittaṃ",
       "nameVietnamese": "Tâm Quả Thiện Vô Sở Hữu Xứ",
       "bhumiGroup": "arupavacara",
       "function": "vipaka",
@@ -17085,7 +17087,7 @@
     },
     {
       "id": "CI_101",
-      "namePali": "Nevasaññā-nāsaññāyatana-vipakaa-cittaṃ",
+      "namePali": "Nevasaññā-nāsaññāyatana-vipakā-cittaṃ",
       "nameVietnamese": "Tâm Quả Thiện Phi Tưởng Phi Phi Tưởng Xứ",
       "bhumiGroup": "arupavacara",
       "function": "vipaka",
@@ -17308,7 +17310,7 @@
     },
     {
       "id": "CI_102",
-      "namePali": "Ākāsānañcāyatana-kiriyaa-cittaṃ",
+      "namePali": "Ākāsānañcāyatana-kiriyā-cittaṃ",
       "nameVietnamese": "Tâm Duy Tác Không Vô Biên Xứ",
       "bhumiGroup": "arupavacara",
       "function": "kiriya",
@@ -17531,7 +17533,7 @@
     },
     {
       "id": "CI_103",
-      "namePali": "Viññāṇañcāyatana-kiriyaa-cittaṃ",
+      "namePali": "Viññāṇañcāyatana-kiriyā-cittaṃ",
       "nameVietnamese": "Tâm Duy Tác Thức Vô Biên Xứ",
       "bhumiGroup": "arupavacara",
       "function": "kiriya",
@@ -17754,7 +17756,7 @@
     },
     {
       "id": "CI_104",
-      "namePali": "Ākiñcaññāyatana-kiriyaa-cittaṃ",
+      "namePali": "Ākiñcaññāyatana-kiriyā-cittaṃ",
       "nameVietnamese": "Tâm Duy Tác Vô Sở Hữu Xứ",
       "bhumiGroup": "arupavacara",
       "function": "kiriya",
@@ -17977,7 +17979,7 @@
     },
     {
       "id": "CI_105",
-      "namePali": "Nevasaññā-nāsaññāyatana-kiriyaa-cittaṃ",
+      "namePali": "Nevasaññā-nāsaññāyatana-kiriyā-cittaṃ",
       "nameVietnamese": "Tâm Duy Tác Phi Tưởng Phi Phi Tưởng Xứ",
       "bhumiGroup": "arupavacara",
       "function": "kiriya",

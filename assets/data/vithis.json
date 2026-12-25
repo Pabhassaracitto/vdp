@@ -94,7 +94,7 @@
           ],
           "repeatCount": 1,
           "isOptional": false,
-          "doctrinalNote": "CI_028 — Thọ Xả, 11 Tâm sở. Không tạo nghiệp."
+          "doctrinalNote": "CI_028 — Thọ Xả, 10 Tâm sở (không có Cần). Không tạo nghiệp."
         },
         {
           "stepNumber": 5,
@@ -165,7 +165,7 @@
           "role": "javana",
           "namePali": "Javana (1–7)",
           "nameVietnamese": "Đổng Tốc (7 sát-na)",
-          "description": "7 sát-na Đổng Tốc liên tiếp — tạo nghiệp thiện hoặc bất thiện. Sát-na 1: Hiện Báo; Sát-na 7: Hậu Báo; Sát-na 2–6: Hậu Hậu Báo.",
+          "description": "7 sát-na Đổng Tốc liên tiếp — tạo nghiệp thiện hoặc bất thiện. Sát-na 1 cho quả trong chính kiếp này (Hiện Báo); sát-na 7 cho quả trong kiếp kế (Sanh Báo); sát-na 2–6 cho quả từ kiếp thứ hai trở đi (Hậu Báo). Ba loại nghiệp được tách riêng trong kammaResults.",
           "allowedCittaIds": [
             "CI_001",
             "CI_002",
@@ -209,7 +209,34 @@
           ],
           "repeatCount": 7,
           "isOptional": false,
-          "doctrinalNote": "7 lần cùng 1 loại tâm. Là phần duy nhất tạo nghiệp trong lộ trình."
+          "doctrinalNote": "7 lần cùng 1 loại tâm. Là phần duy nhất tạo nghiệp trong lộ trình.",
+          "kammaResults": [
+            {
+              "javanaNumbers": [
+                1
+              ],
+              "kammaId": "KM_T_01",
+              "nameShort": "Hiện Báo"
+            },
+            {
+              "javanaNumbers": [
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "kammaId": "KM_T_03",
+              "nameShort": "Hậu Báo"
+            },
+            {
+              "javanaNumbers": [
+                7
+              ],
+              "kammaId": "KM_T_02",
+              "nameShort": "Sanh Báo"
+            }
+          ]
         },
         {
           "stepNumber": 10,
@@ -399,7 +426,7 @@
           "role": "javana",
           "namePali": "Javana (1–7)",
           "nameVietnamese": "Đổng Tốc (7 sát-na)",
-          "description": "7 sát-na Đổng Tốc tạo nghiệp. Sau đó KHÔNG có Thập Di.",
+          "description": "7 sát-na Đổng Tốc tạo nghiệp. Sau đó KHÔNG có Thập Di. Theo quy ước hiện tại của app: Sát-na 1 cho quả trong chính kiếp này (Hiện Báo); sát-na 7 cho quả trong kiếp kế (Sanh Báo); sát-na 2–6 cho quả từ kiếp thứ hai trở đi (Hậu Báo). Ba loại nghiệp được tách riêng trong kammaResults.",
           "allowedCittaIds": [
             "CI_001",
             "CI_002",
@@ -443,7 +470,34 @@
           ],
           "repeatCount": 7,
           "isOptional": false,
-          "doctrinalNote": "Sau 7 Javana tâm rơi thẳng vào hộ kiếp."
+          "doctrinalNote": "Sau 7 Javana tâm rơi thẳng vào hộ kiếp.",
+          "kammaResults": [
+            {
+              "javanaNumbers": [
+                1
+              ],
+              "kammaId": "KM_T_01",
+              "nameShort": "Hiện Báo"
+            },
+            {
+              "javanaNumbers": [
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "kammaId": "KM_T_03",
+              "nameShort": "Hậu Báo"
+            },
+            {
+              "javanaNumbers": [
+                7
+              ],
+              "kammaId": "KM_T_02",
+              "nameShort": "Sanh Báo"
+            }
+          ]
         },
         {
           "stepNumber": 9,
@@ -548,7 +602,7 @@
           "role": "javana",
           "namePali": "Javana (1–7)",
           "nameVietnamese": "Đổng Tốc (7 sát-na)",
-          "description": "7 sát-na Đổng Tốc — tạo Ý Nghiệp. Là tất cả suy nghĩ, lời nói, hành động có chủ ý.",
+          "description": "7 sát-na Đổng Tốc — tạo Ý Nghiệp. Là tất cả suy nghĩ, lời nói, hành động có chủ ý. Theo quy ước hiện tại của app: Sát-na 1 cho quả trong chính kiếp này (Hiện Báo); sát-na 7 cho quả trong kiếp kế (Sanh Báo); sát-na 2–6 cho quả từ kiếp thứ hai trở đi (Hậu Báo). Ba loại nghiệp được tách riêng trong kammaResults.",
           "allowedCittaIds": [
             "CI_001",
             "CI_002",
@@ -592,7 +646,34 @@
           ],
           "repeatCount": 7,
           "isOptional": false,
-          "doctrinalNote": "Tạo Ý Nghiệp trực tiếp. Khẩu và Thân Nghiệp cũng bắt đầu từ Ý Môn."
+          "doctrinalNote": "Tạo Ý Nghiệp trực tiếp. Khẩu và Thân Nghiệp cũng bắt đầu từ Ý Môn.",
+          "kammaResults": [
+            {
+              "javanaNumbers": [
+                1
+              ],
+              "kammaId": "KM_T_01",
+              "nameShort": "Hiện Báo"
+            },
+            {
+              "javanaNumbers": [
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "kammaId": "KM_T_03",
+              "nameShort": "Hậu Báo"
+            },
+            {
+              "javanaNumbers": [
+                7
+              ],
+              "kammaId": "KM_T_02",
+              "nameShort": "Sanh Báo"
+            }
+          ]
         },
         {
           "stepNumber": 5,
