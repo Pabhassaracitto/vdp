@@ -1,6 +1,7 @@
 // lib/data/models/vithi_model.dart
 // Model cho Lộ Trình Tâm (Citta-vīthi) — 17 sát-na
 
+import 'package:collection/collection.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'vithi_model.freezed.dart';
@@ -71,6 +72,66 @@ enum VithiStepRole {
 }
 
 // ---------------------------------------------------------------------------
+// Sub-model: kết quả nghiệp gắn với một hoặc nhiều Javana
+// ---------------------------------------------------------------------------
+
+/// Một loại nghiệp được dữ liệu gán cho các sát-na Javana.
+///
+/// `javanaNumbers` giữ số sát-na trong cụm Javana (1–7), còn `kammaId` liên
+/// kết tới `assets/data/kammas.json`. Ba loại Hiện Báo, Sanh Báo và Hậu Báo
+/// phải được giữ riêng; không gộp chúng thành một nhãn “hậu báo nghiệp”.
+class VithiKammaResult {
+  const VithiKammaResult({
+    required this.javanaNumbers,
+    required this.kammaId,
+    required this.nameShort,
+  });
+
+  final List<int> javanaNumbers;
+  final String kammaId;
+  final String nameShort;
+
+  factory VithiKammaResult.fromJson(Map<String, dynamic> json) {
+    return VithiKammaResult(
+      javanaNumbers: (json['javanaNumbers'] as List<dynamic>?)
+              ?.map((value) => (value as num).toInt())
+              .toList() ??
+          const [],
+      kammaId: json['kammaId'] as String,
+      nameShort: json['nameShort'] as String,
+    );
+  }
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'javanaNumbers': javanaNumbers,
+        'kammaId': kammaId,
+        'nameShort': nameShort,
+      };
+
+  bool includesJavana(int number) => javanaNumbers.contains(number);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is VithiKammaResult &&
+            const ListEquality<int>().equals(javanaNumbers, other.javanaNumbers) &&
+            kammaId == other.kammaId &&
+            nameShort == other.nameShort);
+  }
+
+  @override
+  int get hashCode => Object.hash(
+        const ListEquality<int>().hash(javanaNumbers),
+        kammaId,
+        nameShort,
+      );
+
+  @override
+  String toString() =>
+      'VithiKammaResult(javanaNumbers: $javanaNumbers, kammaId: $kammaId, nameShort: $nameShort)';
+}
+
+// ---------------------------------------------------------------------------
 // Sub-model: một sát-na cụ thể trong lộ
 // ---------------------------------------------------------------------------
 
@@ -103,6 +164,9 @@ class VithiStep with _$VithiStep {
 
     // Ghi chú
     String? doctrinalNote,
+
+    // Kết quả nghiệp theo từng sát-na Javana; rỗng ở sát-na không tạo nghiệp.
+    @Default([]) List<VithiKammaResult> kammaResults,
   }) = _VithiStep;
 
   factory VithiStep.fromJson(Map<String, dynamic> json) =>

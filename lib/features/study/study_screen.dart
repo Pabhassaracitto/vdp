@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/localization/localized_content.dart';
+import '../../core/localization/ui_locale_text.dart';
 import '../../core/theme/vdp_theme.dart';
 import '../../data/models/lesson_content.dart';
 import '../../data/models/study_module.dart';
@@ -14,6 +15,7 @@ import '../../l10n/l10n.dart';
 import '../../shared/providers/progress_provider.dart';
 import 'module_detail_screen.dart';
 import '../audio/widgets/continue_listening_card.dart';
+import '../settings/settings_screen.dart';
 
 // ══════════════════════════════════════════════════════════════════════════════
 // STUDY SCREEN (AppBar + Bookmark Sheet)
@@ -1521,6 +1523,9 @@ class _ModuleGraphState extends ConsumerState<_ModuleGraph> {
     final isDueForReview = progress.isModuleDueForReview(module);
     final sections = module.lessonContent(context).sections;
     final readSectionIds = moduleProgress?.readSectionIds.toSet() ?? const <String>{};
+    final lockReason = !isUnlocked && !progress.allModulesUnlocked
+        ? _moduleLockReason(context, module, allModules, progress)
+        : null;
 
     return [
       _ModuleNode(
@@ -1533,6 +1538,11 @@ class _ModuleGraphState extends ConsumerState<_ModuleGraph> {
         isDueForReview: isDueForReview,
         expanded: expanded,
         sectionCount: sections.length,
+        lockReason: lockReason,
+        onOpenSettings: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const SettingsScreen()),
+        ),
         onToggle: () => _toggle(nodeId),
         onOpen: isUnlocked
             ? () => _openModule(context, module)
@@ -1585,6 +1595,35 @@ class _ModuleGraphState extends ConsumerState<_ModuleGraph> {
       ),
       const SizedBox(height: 8),
     ];
+  }
+
+  String _moduleLockReason(
+    BuildContext context,
+    StudyModule module,
+    List<StudyModule> allModules,
+    UserProgress progress,
+  ) {
+    final incomplete = progress.incompletePrerequisites(module, allModules);
+    final labels = incomplete.isEmpty
+        ? module.prerequisiteIds.join(', ')
+        : incomplete.map((prerequisite) {
+            final percent = (progress.moduleProgress[prerequisite.id]
+                    ?.completionPercentage ??
+                0)
+                .round();
+            return '${prerequisite.localizedTitle(context)} ($percent%)';
+          }).join(', ');
+
+    return localizedUiText(context, {
+      'vi': 'Đang khóa vì cần hoàn thành các bài trước: $labels '
+          '(tối thiểu 80%). Nếu đã có kiến thức nền, mở Cài đặt để mở khóa '
+          'tất cả bài học.',
+      'en': 'Locked because the previous lessons must reach at least 80%: '
+          '$labels. If you already know this material, open Settings to '
+          'unlock all lessons.',
+      'zh': '仍需完成先前课程并达到至少 80%：$labels。如果您已有基础，'
+          '可打开“设置”解锁全部课程。',
+    });
   }
 
   void _openModule(
@@ -1689,6 +1728,8 @@ class _ModuleNode extends StatelessWidget {
     required this.isDueForReview,
     required this.expanded,
     required this.sectionCount,
+    this.lockReason,
+    required this.onOpenSettings,
     required this.onToggle,
     required this.onOpen,
   });
@@ -1701,6 +1742,8 @@ class _ModuleNode extends StatelessWidget {
   final bool isDueForReview;
   final bool expanded;
   final int sectionCount;
+  final String? lockReason;
+  final VoidCallback onOpenSettings;
   final VoidCallback onToggle;
   final VoidCallback? onOpen;
 
@@ -1847,6 +1890,48 @@ class _ModuleNode extends StatelessWidget {
               ),
             ),
           ),
+          if (lockReason != null) ...[
+            const Divider(height: 1),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(Icons.lock_outline_rounded,
+                          size: 16, color: Colors.grey),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          lockReason!,
+                          style: TextStyle(
+                            fontSize: 12,
+                            height: 1.35,
+                            color: Colors.grey.shade700,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton.icon(
+                      onPressed: onOpenSettings,
+                      icon: const Icon(Icons.settings_outlined, size: 16),
+                      label: Text(context.l10n.navSettings),
+                      style: TextButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        minimumSize: const Size(0, 32),
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ],
       ),
     );

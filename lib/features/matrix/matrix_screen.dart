@@ -18,6 +18,7 @@ import '../../data/models/citta_model.dart';
 import '../../data/repositories/vdp_repository.dart';
 import '../../shared/providers/progress_provider.dart';
 import '../../shared/widgets/association_cell.dart';
+import '../../shared/widgets/association_symbol_guide.dart';
 import '../../shared/widgets/cetasika_header.dart';
 import '../../shared/widgets/citta_row_header.dart';
 import '../../shared/widgets/matrix_corner_header.dart';
@@ -634,7 +635,7 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
               tooltip: context.l10n.highContrast,
             ),
             IconButton(
-              icon: const Icon(Icons.info_outline),
+              icon: const Icon(Icons.info_outline_rounded),
               onPressed: () => _showHelp(context),
               tooltip: context.l10n.help,
             ),
@@ -1084,11 +1085,11 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
               Text(ctx.l10n.matrixHelpRead),
               const SizedBox(height: 12),
               Text(
-                '✦ ${ctx.l10n.symbols}',
+                '${VdpSymbols.always} ${ctx.l10n.symbols}',
                 style: const TextStyle(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
-              Text(ctx.l10n.matrixHelpSymbols),
+              AssociationSymbolGuideContent(),
               const SizedBox(height: 12),
               Text(
                 '💡 ${ctx.l10n.tips}',

@@ -167,7 +167,10 @@ jobs:
       - run: flutter build web --release
       - run: |
           cd build/web
-          zip -r ../../VDP-Web-${{ github.ref_name }}.zip .
+          # ref_name chứa '/' khi dispatch từ nhánh (arena/xxx-vdp) — zip sẽ
+          # trỏ vào thư mục không tồn tại. Thay '/' bằng '-' cho an toàn.
+          safe_name="$(echo '${{ github.ref_name }}' | tr '/' '-')"
+          zip -r "../../VDP-Web-${safe_name}.zip" .
       - uses: actions/upload-artifact@v4
         with:
           name: web-zip

@@ -508,7 +508,7 @@ VITHIS_JA = {
                 "name": "五門転向",
                 "pali": "Pañcadvārāvajjana",
                 "description": "五感覚門を開き、対象に向かう。どの門に対象があるかを確定する。",
-                "doctrinalNote": "CI_028 — 捨倶、11心所。業を造らない。"
+                "doctrinalNote": "CI_028 — 捨倶、10心所（精進なし）。業を造らない。"
             },
             {
                 "stepNumber": 5,
