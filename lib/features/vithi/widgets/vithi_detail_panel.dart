@@ -6,8 +6,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/localization/localized_content.dart';
 import '../../../core/theme/vdp_theme.dart';
 import '../../../data/models/citta_model.dart';
+import '../../../data/models/kamma_model.dart';
 import '../../../data/models/vithi_model.dart';
 import '../../../data/repositories/vdp_repository.dart';
+import '../../../l10n/l10n.dart';
 import '../utils/vithi_color_mapper.dart';
 import '../utils/vithi_label_mapper.dart';
 import '../utils/vithi_moment.dart';
@@ -37,6 +39,10 @@ class VithiDetailPanel extends ConsumerWidget {
     final theme = Theme.of(context);
     final cittaById = <String, CittaModel>{
       for (final citta in ref.watch(vdpRepositoryProvider).cittas) citta.id: citta,
+    };
+    final kammaById = <String, KammaModel>{
+      for (final kamma in ref.watch(vdpRepositoryProvider).kammas)
+        kamma.id: kamma,
     };
 
     return Semantics(
@@ -160,6 +166,14 @@ class VithiDetailPanel extends ConsumerWidget {
                 const SizedBox(height: 12),
                 _DoctrinalNote(text: doctrinalNote, color: roleColor),
               ],
+              if (step.kammaResults.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                _KammaResults(
+                  results: step.kammaResults,
+                  kammaById: kammaById,
+                  color: roleColor,
+                ),
+              ],
               const SizedBox(height: 12),
               _PossibleCittas(
                 ids: step.allowedCittaIds,
@@ -170,6 +184,85 @@ class VithiDetailPanel extends ConsumerWidget {
         ),
       ),
     );
+  }
+}
+
+/// Keeps each kamma result attached to its own Javana range.
+///
+/// The source mapping is data, not a UI rule: in particular, the three time
+/// categories must remain separate rather than being collapsed into one
+/// generic "later result" label.
+class _KammaResults extends StatelessWidget {
+  const _KammaResults({
+    required this.results,
+    required this.kammaById,
+    required this.color,
+  });
+
+  final List<VithiKammaResult> results;
+  final Map<String, KammaModel> kammaById;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: color.withOpacity(context.isHighContrast ? 0.18 : 0.06),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: color.withOpacity(0.25)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.account_tree_outlined, size: 16, color: color, semanticLabel: ''),
+              const SizedBox(width: 6),
+              Text(
+                context.l10n.kammaTitle,
+                style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w800),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          for (final result in results)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    flex: 2,
+                    child: Text(
+                      'Javana ${result.javanaNumbers.join(', ')}',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: color,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    flex: 3,
+                    child: Text(
+                      _resultName(context, result),
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  String _resultName(BuildContext context, VithiKammaResult result) {
+    final kamma = kammaById[result.kammaId];
+    return kamma == null ? result.nameShort : kamma.localizedName(context);
   }
 }
 
