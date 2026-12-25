@@ -16,7 +16,10 @@ import 'package:vdp_app/l10n/l10n.dart';
 late CetasikaModel _cetasika;
 
 Future<void> _pumpStrip(WidgetTester tester, ContentCatalog catalog) async {
-  final set = CetasikaSet(fixedIds: {_cetasika.id});
+  final set = CetasikaSet(
+    fixedIds: {_cetasika.id},
+    optionalIds: {},
+  );
   final container = ProviderContainer(
     overrides: [
       cetasikasProvider.overrideWithValue([_cetasika]),
