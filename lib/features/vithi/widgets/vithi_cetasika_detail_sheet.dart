@@ -1,11 +1,13 @@
 // lib/features/vithi/widgets/vithi_cetasika_detail_sheet.dart
 //
 // Bottom sheet chi tiết một tâm sở khi chạm vào ô trong lưới của
-// VithiCetasikaStrip: tên Pāḷi/VI, nhóm, trạng thái ở sát-na hiện hành
-// (có mặt / vừa khởi + / vừa tắt −) và phần giải thích từ dữ liệu.
+// VithiCetasikaStrip: tên Pāḷi và nội dung theo ngôn ngữ đã chọn, nhóm,
+// trạng thái ở sát-na hiện hành (có mặt / vừa khởi + / vừa tắt −) và phần
+// giải thích từ dữ liệu.
 
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/localized_content.dart';
 import '../../../core/theme/vdp_theme.dart';
 import '../../../data/models/cetasika_model.dart';
 import '../utils/vithi_ui_text.dart';
@@ -33,24 +35,53 @@ Future<void> showVithiCetasikaDetailSheet(
       final accent = sheetContext.isHighContrast
           ? HCColors.primary
           : VdpColors.primary;
+      final localizedShortName = cetasika.localizedShortName(sheetContext);
+      final localizedName = cetasika.localizedName(sheetContext);
+      final localizedDescription = cetasika.localizedDescription(sheetContext);
 
-      final (statusLabel, statusColor, statusIcon) = switch (status) {
+      final (statusLabel, statusColor, statusLeading) = switch (status) {
         VithiCetasikaSheetStatus.present => (
             VithiUiText.cetasikaStatusPresent(sheetContext),
             accent,
-            Icons.check_circle_outline_rounded,
+            Icon(
+              Icons.check_circle_outline_rounded,
+              size: 15,
+              color: accent,
+            ),
           ),
         VithiCetasikaSheetStatus.added => (
             VithiUiText.cetasikaStatusAdded(sheetContext),
             const Color(0xFF2E7D32),
-            Icons.add_circle_outline_rounded,
+            Text(
+              '+',
+              style: TextStyle(
+                color: Color(0xFF2E7D32),
+                fontSize: 15,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
           ),
         VithiCetasikaSheetStatus.removed => (
             VithiUiText.cetasikaStatusRemoved(sheetContext),
             const Color(0xFFC62828),
-            Icons.remove_circle_outline_rounded,
+            Text(
+              '\u2212',
+              style: TextStyle(
+                color: Color(0xFFC62828),
+                fontSize: 15,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
           ),
-        null => (null, accent, Icons.check_circle_outline_rounded),
+        null => (
+            null,
+            accent,
+            Icon(
+              Icons.check_circle_outline_rounded,
+              size: 15,
+              color: accent,
+            ),
+          ),
       };
 
       return SafeArea(
@@ -102,7 +133,7 @@ Future<void> showVithiCetasikaDetailSheet(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          cetasika.nameShort,
+                          localizedShortName,
                           style: theme.textTheme.titleMedium
                               ?.copyWith(fontWeight: FontWeight.w800),
                         ),
@@ -112,7 +143,7 @@ Future<void> showVithiCetasikaDetailSheet(
                               ?.copyWith(fontStyle: FontStyle.italic),
                         ),
                         Text(
-                          cetasika.nameVietnamese,
+                          localizedName,
                           style: theme.textTheme.bodySmall,
                         ),
                       ],
@@ -147,7 +178,7 @@ Future<void> showVithiCetasikaDetailSheet(
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(statusIcon, size: 15, color: statusColor),
+                        statusLeading,
                         const SizedBox(width: 4),
                         Text(
                           statusLabel,
@@ -164,7 +195,7 @@ Future<void> showVithiCetasikaDetailSheet(
 
               // Giải thích từ dữ liệu.
               Text(
-                cetasika.descriptionVi,
+                localizedDescription,
                 style: theme.textTheme.bodyMedium?.copyWith(height: 1.45),
               ),
             ],

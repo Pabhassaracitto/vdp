@@ -2,15 +2,18 @@
 //
 // Thanh "Tâm sở theo sát-na" — lớp phân tích tâm sở (progressive disclosure):
 // lần đầu mặc định mở (tóm tắt + chip 4 nhóm + nút so sánh/thu gọn lưới); khi mở
-// hiện lưới 52 tâm sở theo 4 nhóm màu, tâm sở vắng mặt bị làm mờ, và khi
-// bật chế độ so sánh từng ô mang badge +/− so với sát-na liền trước.
+// hiện lưới 52 tâm sở theo 4 nhóm màu với tên theo ngôn ngữ nội dung đã chọn,
+// tâm sở vắng mặt bị làm mờ, và khi bật chế độ so sánh từng ô mang badge +/−
+// so với sát-na liền trước.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/localization/localized_content.dart';
 import '../../../core/theme/vdp_theme.dart';
 import '../../../data/models/cetasika_model.dart';
 import '../../../data/repositories/vdp_repository.dart';
+import '../../../shared/widgets/association_symbol_guide.dart';
 import '../providers/vithi_providers.dart';
 import '../utils/vithi_cetasika_diff.dart';
 import '../utils/vithi_ui_text.dart';
@@ -95,6 +98,12 @@ class VithiCetasikaStrip extends ConsumerWidget {
                       ?.copyWith(fontWeight: FontWeight.w800),
                 ),
               ),
+              AssociationSymbolGuideButton(
+                includeMomentComparison: true,
+                color: accent,
+              ),
+              // This is a comparison toggle, not a direction switch: +/−
+              // always describe the current moment versus the previous one.
               IconButton(
                 tooltip: VithiUiText.cetasikaCompareTooltip(context),
                 isSelected: compare,
@@ -267,7 +276,7 @@ class VithiCetasikaStrip extends ConsumerWidget {
         ),
         const SizedBox(height: 2),
         Text(
-          cetasika.nameShort,
+          cetasika.localizedShortName(context),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(
@@ -330,7 +339,7 @@ class VithiCetasikaStrip extends ConsumerWidget {
 
     return Semantics(
       button: true,
-      label: '${cetasika.nameVietnamese} (${cetasika.namePali})',
+      label: '${cetasika.localizedName(context)} (${cetasika.namePali})',
       child: InkWell(
         onTap: () => showVithiCetasikaDetailSheet(
           context,
