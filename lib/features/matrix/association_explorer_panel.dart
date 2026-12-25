@@ -518,12 +518,16 @@ class _AssociationExplorerPanelState extends State<AssociationExplorerPanel> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 0, 12, 6),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      pickingCitta ? l10n.cetasikaTab : l10n.cittaTab,
-                      style: const TextStyle(fontSize: 13),
+                    Expanded(
+                      child: Text(
+                        pickingCitta ? l10n.cetasikaTab : l10n.cittaTab,
+                        style: const TextStyle(fontSize: 13),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
+                    const SizedBox(width: 8),
                     Text(
                       key: const Key('association-result-count'),
                       '${visibleIndices.length} / ${baseIndices.length}',
@@ -740,14 +744,14 @@ class _AssociationBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: color.withValues(alpha: 0.75)),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
+      child: Wrap(
+        spacing: 5,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           Text(
             symbol,
             style: TextStyle(fontSize: 16, color: color),
           ),
-          const SizedBox(width: 5),
           Text(
             type.localizedName(context.l10n),
             style: TextStyle(
