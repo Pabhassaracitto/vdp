@@ -220,6 +220,7 @@ class _AssociationExplorerPanelState extends State<AssociationExplorerPanel> {
   }
 
   Future<void> _openDirectionPicker() async {
+    final l10n = context.l10n;
     final selected = await showModalBottomSheet<
         AssociationExplorerDirection>(
       context: context,
