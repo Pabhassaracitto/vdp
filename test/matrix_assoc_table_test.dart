@@ -67,7 +67,7 @@ void main() {
     }
   });
 
-  test('phân bố 3 trạng thái đúng dữ liệu gốc (3.341 ✦ / 78 ◎ / 2.873 ✕)',
+  test('phân bố 3 trạng thái đúng dữ liệu gốc (3.340 ✦ / 78 ◎ / 2.874 ✕)',
       () {
     final table = buildAssociationTable(allCittas, cetasikas);
     var always = 0;
@@ -83,9 +83,9 @@ void main() {
           never++;
       }
     }
-    expect(always, 3341);
+    expect(always, 3340);
     expect(sometimes, 78);
-    expect(never, 2873);
+    expect(never, 2874);
     expect(always + sometimes + never, 121 * 52);
   });
 

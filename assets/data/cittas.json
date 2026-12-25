@@ -1892,7 +1892,7 @@
       "vedana": "unpleasant",
       "moduleId": "M4_AKUSALA",
       "orderIndex": 9,
-      "doctrinalNote": "Tâm Sân đầu tiên. Thọ Ưu (domanassa): cảm giác bực bội, khó chịu. Hợp Phẫn: tương ưng với Sân. Vô Trợ: tự nhiên khởi sanh. Không có Hỷ vì Thọ Ưu. Có 20 Tâm sở: 12 TợTha (13-Hỷ) + 4 Si phần + 4 Sân phần (Sân + Tật + Lận + Hối).",
+      "doctrinalNote": "Tâm Sân đầu tiên. Thọ Ưu (domanassa): cảm giác bực bội, khó chịu. Hợp Phẫn: tương ưng với Sân. Vô Trợ: tự nhiên khởi sanh. Không có Hỷ vì Thọ Ưu. Cách đếm trong app: 17+1 Tâm sở; giáo trình gộp các thành phần Sân phần: 20 Tâm sở. Giữ cả hai cách đếm, chưa chọn một.",
       "examples": [
         "Bực bội tức giận khi bị xúc phạm",
         "Ghét bỏ người khác tự nhiên không cần ai xúi"
@@ -2126,7 +2126,7 @@
       "vedana": "unpleasant",
       "moduleId": "M4_AKUSALA",
       "orderIndex": 10,
-      "doctrinalNote": "Tâm Sân thứ hai (cuối cùng). Thọ Ưu + Hữu Trợ. Có thêm Hôn Trầm và Thụy Miên = 22 Tâm sở.",
+      "doctrinalNote": "Tâm Sân thứ hai (cuối cùng). Thọ Ưu + Hữu Trợ. Cách đếm trong app: 19+1 Tâm sở; giáo trình gộp các thành phần Sân phần: 22 Tâm sở. Giữ cả hai cách đếm, chưa chọn một.",
       "examples": [
         "Tức giận khi bị người khác kích động hoặc tự nhắc nhớ mối thù"
       ],
@@ -6165,7 +6165,7 @@
       "vedana": "neutral",
       "moduleId": "M12_VO_NHAN",
       "orderIndex": 28,
-      "doctrinalNote": "Tâm Vô Nhân Khán Môn. 11 Tâm sở (có Cần).",
+      "doctrinalNote": "Tâm Vô Nhân Khán Môn. 10 Tâm sở: 7 Biến hành + Tầm, Tứ, Thắng giải; không có Cần, Hỷ, Dục.",
       "examples": [],
       "kammaLinks": [],
       "cetasikaAssociations": [
@@ -6219,7 +6219,8 @@
         },
         {
           "cetasikaId": "CS_VIRIYA",
-          "type": "always"
+          "type": "never",
+          "note": "Không có Cần trong Khán ngũ môn (10 tâm sở)."
         },
         {
           "cetasikaId": "CS_LOBHA",
@@ -6388,7 +6389,7 @@
       "vedana": "neutral",
       "moduleId": "M12_VO_NHAN",
       "orderIndex": 29,
-      "doctrinalNote": "Tâm Vô Nhân Khán Môn. 11 Tâm sở (có Cần).",
+      "doctrinalNote": "Tâm Vô Nhân Khán Ý Môn. 11 Tâm sở: 7 Biến hành + Tầm, Tứ, Thắng giải, Cần.",
       "examples": [],
       "kammaLinks": [],
       "cetasikaAssociations": [
@@ -6442,7 +6443,8 @@
         },
         {
           "cetasikaId": "CS_VIRIYA",
-          "type": "always"
+          "type": "always",
+          "note": "Có Cần trong Khán ý môn (11 tâm sở)."
         },
         {
           "cetasikaId": "CS_LOBHA",
