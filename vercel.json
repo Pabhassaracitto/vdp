@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "true",
+  "installCommand": "",
   "buildCommand": "bash tool/build_flutter_web_vercel.sh",
   "outputDirectory": "build/web",
   "rewrites": [
