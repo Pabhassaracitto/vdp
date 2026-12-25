@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 
 import { diffMoments, manoScenario, pancaScenario, vithiFormula } from './vithi'
 import { cittaFactors } from './doctrine'
+import { VITHIS_RAW } from './vithis.generated'
 
 test('lộ ngũ môn cảnh rất lớn có đúng 17 sát-na theo giáo trình', () => {
   const s = pancaScenario('mat', '055')
@@ -93,4 +94,12 @@ test('năm căn môn: mỗi môn có thức riêng và tên Pāli riêng', () =>
 test('bảy Đổng lực trong cùng một lộ là cùng một thứ tâm', () => {
   const cittas = new Set(pancaScenario('tai', '009').moments.filter((m) => m.role === 'javana').map((m) => m.citta.id))
   assert.deepEqual([...cittas], ['009'])
+})
+
+test('thuật ngữ nghiệp theo thời gian thống nhất Hiện – Sanh – Hậu', () => {
+  const javana = VITHIS_RAW.flatMap((vithi) => vithi.steps).find((step) => step.role === 'javana')!
+  assert.ok(javana.desc.includes('Sát-na 1 cho quả trong chính kiếp này (Hiện Báo)'))
+  assert.ok(javana.desc.includes('sát-na 7 cho quả trong kiếp kế (Sanh Báo)'))
+  assert.ok(javana.desc.includes('sát-na 2–6 cho quả từ kiếp thứ hai trở đi (Hậu Báo)'))
+  assert.ok(!javana.desc.includes('Hậu Hậu Báo'))
 })

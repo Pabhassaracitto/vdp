@@ -16,9 +16,9 @@ enum KammaByTime {
   @JsonValue('ditthadhammavedaniya')
   ditthadhammavedaniya, // Hiện báo nghiệp
   @JsonValue('upapajjavedaniya')
-  upapajjavedaniya, // Hậu báo nghiệp
+  upapajjavedaniya, // Sanh báo nghiệp
   @JsonValue('aparapariyavedaniya')
-  aparapariyavedaniya, // Hậu hậu báo nghiệp
+  aparapariyavedaniya, // Hậu báo nghiệp
   @JsonValue('ahosi')
   ahosi, // Vô hiệu nghiệp
 }

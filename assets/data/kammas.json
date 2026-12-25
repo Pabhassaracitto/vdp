@@ -21,8 +21,8 @@
     {
       "id": "KM_T_02",
       "namePali": "Upapajjavedanīya-kamma",
-      "nameVietnamese": "Hậu Báo Nghiệp",
-      "nameShort": "Hậu Báo",
+      "nameVietnamese": "Sanh Báo Nghiệp",
+      "nameShort": "Sanh Báo",
       "byTime": "upapajjavedaniya",
       "byFunction": null,
       "byPriority": null,
@@ -38,8 +38,8 @@
     {
       "id": "KM_T_03",
       "namePali": "Aparāpariyavedanīya-kamma",
-      "nameVietnamese": "Hậu Hậu Báo Nghiệp",
-      "nameShort": "Hậu Hậu Báo",
+      "nameVietnamese": "Hậu Báo Nghiệp",
+      "nameShort": "Hậu Báo",
       "byTime": "aparapariyavedaniya",
       "byFunction": null,
       "byPriority": null,
@@ -62,7 +62,7 @@
       "byPriority": null,
       "byResult": null,
       "orderIndex": 4,
-      "descriptionVi": "Nghiệp đã hết cơ hội cho quả — Hiện Báo không trổ trong kiếp này, Hậu Báo không trổ trong kiếp kế. Khi chứng A-la-hán tất cả nghiệp tương lai đều thành Vô Hiệu.",
+      "descriptionVi": "Nghiệp đã hết cơ hội cho quả — Hiện Báo không trổ trong kiếp này, Sanh Báo không trổ trong kiếp kế. Khi chứng A-la-hán tất cả nghiệp tương lai đều thành Vô Hiệu.",
       "examples": [
         "Bậc A-la-hán: tất cả nghiệp chưa trổ đều thành Ahosi sau Niết Bàn cuối"
       ],

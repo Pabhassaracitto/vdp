@@ -283,7 +283,7 @@ Upādāna,paticcas,Thủ,Clinging,उपादान,取,取,උපාදාන,
 Viññāṇa,paticcas,Thức,Consciousness,विज्ञान,识,識,විඥාන,ဝိညာဏ်,識,วิญญาณ,PD_03 M8_NHAN_DUYEN/M8_S02
 Ahosi-kamma,kammas,Vô Hiệu Nghiệp,Defunct kamma,अहोसि कर्म,既有业,既有業,අහෝසි කර්ම,အဟောသိကံ,既有業,อโหสิกรรม,KM_T_04
 Akusala-kamma,kammas,Bất Thiện Nghiệp,Unwholesome kamma,कामावचर अकुशल कर्म,欲界不善业,欲界不善業,කාමාවචර අකුසල් කර්ම,ကာမာဝစရ အကုသိုလ်ကံ,欲界不善業,กามาวจรอกุศลกรรม,KM_R_01
-Aparāpariyavedanīya-kamma,kammas,Hậu Hậu Báo Nghiệp,Indefinitely effective kamma,अपरापर्यरवेदनीय कर्म,后后便受业,後後便受業,අපරාපරියවේදනීය කර්ම,အပရာပရိယဝေဒနီယကံ,順後後受業,อปราปรเวทนียกรรม,KM_T_03
+Aparāpariyavedanīya-kamma,kammas,Hậu Báo Nghiệp,Indefinitely effective kamma,अपरापर्यरवेदनीय कर्म,后后便受业,後後便受業,අපරාපරියවේදනීය කර්ම,အပရာပရိယဝေဒနီယကံ,順後後受業,อปราปรเวทนียกรรม,KM_T_03
 Diṭṭhadhammavedanīya-kamma,kammas,Hiện Báo Nghiệp,Immediately effective kamma,दृष्टधर्मवेदनीय कर्म,现法受业,現法受業,දිට්ඨධම්මවේදනීය කර්ම,ဒိဋ္ဌဓမ္မဝေဒနီယကံ,順現法受業,ทิฏฐธรรมเวทนียกรรม,KM_T_01
 Garuka-kamma,kammas,Trọng Nghiệp,Weighty kamma,गुरुक कर्म,重业,重業,ගරුක කර්ම,ဂရုကကံ,重業,ครุกรรม,KM_U_01
 Janaka-kamma,kammas,Sanh Nghiệp,Reproductive kamma,जनक कर्म,生产业,生產業,ජනක කර්ම,ဇနကကံ,生産業,ชนกกรรม,KM_P_01
@@ -292,7 +292,7 @@ Kāmāvacara-kusala-kamma,kammas,Dục Giới Thiện Nghiệp,Sense-sphere whol
 Lokuttara-kamma / Magga-kamma,kammas,Siêu Thế Nghiệp (Đạo Nghiệp),Supramundane kamma (Path kamma),,,,,,,,KM_R_04
 Rūpāvacara-kusala-kamma,kammas,Sắc Giới Thiện Nghiệp,Form-sphere wholesome kamma,रूपावचर कुशल कर्म,色界善业,色界善業,රූපාවචර කුසල් කර්ම,ရူပါဝစရ ကုသိုလ်ကံ,色界善業,รูปาวจรกุศลกรรม,KM_R_03
 Upaghātaka-kamma,kammas,Đoạn Đứt Nghiệp,Destructive kamma,उपघातक कर्म,毁坏业,毀壞業,උපඝාතක කර්ම,ဥပဃာတကကံ,破壊業,อุปฆาตกรรม,KM_P_04
-Upapajjavedanīya-kamma,kammas,Hậu Báo Nghiệp,Subsequently effective kamma,उपपद्यवेदनीय कर्म,次生受业,次生受業,උපපජ්ජවේදනීය කර්ම,ဥပပဇ္ဇဝေဒနီယကံ,順次生受業,อุปปัชชเวทนียกรรม,KM_T_02
+Upapajjavedanīya-kamma,kammas,Sanh Báo Nghiệp,Subsequently effective kamma,उपपद्यवेदनीय कर्म,次生受业,次生受業,උපපජ්ජවේදනීය කර්ම,ဥပပဇ္ဇဝေဒနီယကံ,順次生受業,อุปปัชชเวทนียกรรม,KM_T_02
 Upapīḷaka-kamma,kammas,Cản Trở Nghiệp,Obstructive kamma,उपपीड़क कर्म,阻碍业,阻礙業,උපපීළක කර්ම,ဥပပီဠကကံ,妨害業,อุปปีฬกกรรม,KM_P_03
 Upatthambhaka-kamma,kammas,Bổ Trợ Nghiệp,Supportive kamma,उपस्तम्भक कर्म,支持业,支持業,උපත්ථම්භක කර්ම,ဥပတ္ထမ္ဘကကံ,支持業,อุปัตถัมภกกรรม,KM_P_02
 Āciṇṇa-kamma,kammas,Thường Nghiệp,Habitual kamma,आचीर्ण कर्म,惯行业,慣行業,ආචිණ්ණ කර්ම,အာစိဏ္ဏကံ,習行業,อาจิณณกรรม,KM_U_03
