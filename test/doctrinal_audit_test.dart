@@ -9,7 +9,7 @@ Map<String, dynamic> _readJson(String path) =>
 List<Map<String, dynamic>> _items(Map<String, dynamic> json, String key) =>
     (json[key] as List).cast<Map<String, dynamic>>();
 
-Map<String, dynamic> _byId(
+Map<String, Map<String, dynamic>> _byId(
   List<Map<String, dynamic>> items,
 ) =>
     {for (final item in items) item['id'] as String: item};
