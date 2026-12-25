@@ -79,6 +79,15 @@ void main() {
       transition.currentSet.possibleIds,
       alwaysIdsOf(selectedCitta).union(sometimesIdsOf(selectedCitta)),
     );
+    // Keep Beta's fixed/optional distinction visible without changing the
+    // shared possible-set diff used by the existing Flutter tests.
+    expect(
+      transition.diff.addedFixed,
+      alwaysIdsOf(selectedCitta).difference(alwaysIdsOf(previousCitta)),
+    );
+    expect(transition.diff.addedOptional, sometimesIdsOf(selectedCitta));
+    expect(transition.diff.removedFixed, isEmpty);
+    expect(transition.diff.removedOptional, isEmpty);
     expect(
       transition.diff.addedFixed.union(transition.diff.addedOptional),
       transition.currentSet.possibleIds.difference(

@@ -87,26 +87,47 @@ class VithiJavanaTransitionCard extends ConsumerWidget {
             style: theme.textTheme.bodySmall,
           ),
           children: [
-            _DifferenceList(
-              title: VithiUiText.cetasikaStatusAdded(context),
-              symbol: '+',
-              ids: transition.diff.addedFixed.union(
-                transition.diff.addedOptional,
+            if (transition.diff.addedFixed.isNotEmpty) ...[
+              _DifferenceList(
+                title: VithiUiText.cetasikaStatusAdded(context),
+                symbol: '+',
+                ids: transition.diff.addedFixed,
+                cetasikaById: cetasikaById,
+                color: Colors.green.shade700,
               ),
-              cetasikaById: cetasikaById,
-              color: Colors.green.shade700,
-            ),
-            const SizedBox(height: 8),
-            _DifferenceList(
-              title: VithiUiText.cetasikaStatusRemoved(context),
-              symbol: '−',
-              ids: transition.diff.removedFixed.union(
-                transition.diff.removedOptional,
+              const SizedBox(height: 8),
+            ],
+            if (transition.diff.addedOptional.isNotEmpty) ...[
+              _DifferenceList(
+                title: VithiUiText.optional(context),
+                symbol: '◇',
+                ids: transition.diff.addedOptional,
+                cetasikaById: cetasikaById,
+                color: Colors.orange.shade800,
               ),
-              cetasikaById: cetasikaById,
-              color: Colors.red.shade700,
-            ),
-            const SizedBox(height: 12),
+              const SizedBox(height: 8),
+            ],
+            if (transition.diff.removedFixed.isNotEmpty) ...[
+              _DifferenceList(
+                title: VithiUiText.cetasikaStatusRemoved(context),
+                symbol: '−',
+                ids: transition.diff.removedFixed,
+                cetasikaById: cetasikaById,
+                color: Colors.red.shade700,
+              ),
+              const SizedBox(height: 8),
+            ],
+            if (transition.diff.removedOptional.isNotEmpty) ...[
+              _DifferenceList(
+                title: VithiUiText.optional(context),
+                symbol: '◇',
+                ids: transition.diff.removedOptional,
+                cetasikaById: cetasikaById,
+                color: Colors.red.shade700,
+              ),
+              const SizedBox(height: 8),
+            ],
+            const SizedBox(height: 4),
             Wrap(
               spacing: 8,
               runSpacing: 8,
