@@ -7,7 +7,9 @@ import { BoardTab } from '../features/board/BoardTab'
 import { VithiTab } from '../features/vithi/VithiTab'
 import { CompareTab } from '../features/compare/CompareTab'
 import { QuizTab } from '../features/quiz/QuizTab'
+import { AssociationLab } from '../features/lab/AssociationLab'
 import { AboutDialog } from './AboutDialog'
+import { isLabHash } from './labRoute'
 
 function MotionToggle() {
   const { settings, setSettings, reducedMotion } = useStore()
@@ -61,7 +63,14 @@ const TAB_PANELS: Record<TabId, { Component: () => React.JSX.Element; hint: stri
 export function App() {
   const { tab, goTo } = useStore()
   const [about, setAbout] = useState(false)
+  const [labRoute, setLabRoute] = useState(() => isLabHash(window.location.hash))
   const { Component } = TAB_PANELS[tab]
+
+  useEffect(() => {
+    const onHash = () => setLabRoute(isLabHash(window.location.hash))
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
 
   useEffect(() => {
     const titles: Record<TabId, string> = {
@@ -70,8 +79,10 @@ export function App() {
       compare: 'Đối Chiếu',
       quiz: 'Luyện Phản Xạ',
     }
-    document.title = `${titles[tab]} · VDP Beta — Vi Diệu Pháp tương tác`
-  }, [tab])
+    document.title = labRoute
+      ? 'Tương ưng pháp · UX Lab — VDP Beta'
+      : `${titles[tab]} · VDP Beta — Vi Diệu Pháp tương tác`
+  }, [tab, labRoute])
 
   return (
     <div className="min-h-dvh">
@@ -95,7 +106,7 @@ export function App() {
               <span className="block truncate text-xs text-muted">Vi Diệu Pháp tương tác</span>
             </span>
           </a>
-          <span className="ml-1 rounded-full bg-saffron-soft px-2 py-0.5 text-[0.6875rem] font-semibold tracking-wide text-saffron">BẢN THỬ</span>
+          <span className="ml-1 rounded-full bg-saffron-soft px-2 py-0.5 text-[0.6875rem] font-semibold tracking-wide text-saffron">{labRoute ? 'UX LAB' : 'BẢN THỬ'}</span>
           <div className="ml-auto flex items-center gap-2">
             <FontSizeToggle />
             <MotionToggle />
@@ -114,7 +125,7 @@ export function App() {
         <nav aria-label="Các phân hệ" className="mx-auto max-w-6xl px-2">
           <div role="tablist" className="grid grid-cols-4 gap-1">
             {TABS.map((t) => {
-              const active = t.id === tab
+              const active = !labRoute && t.id === tab
               return (
                 <button
                   key={t.id}
@@ -140,8 +151,13 @@ export function App() {
         </nav>
       </header>
 
-      <main id="noi-dung" className="mx-auto max-w-6xl px-3 pb-28 pt-4 sm:px-4 sm:pb-12" role="tabpanel" aria-labelledby={`tab-${tab}`}>
-        <Component />
+      <main
+        id="noi-dung"
+        className="mx-auto max-w-6xl px-3 pb-28 pt-4 sm:px-4 sm:pb-12"
+        role={labRoute ? undefined : 'tabpanel'}
+        aria-labelledby={labRoute ? undefined : `tab-${tab}`}
+      >
+        {labRoute ? <AssociationLab /> : <Component />}
       </main>
 
       <footer className="border-t border-line">
@@ -160,7 +176,7 @@ export function App() {
       <nav aria-label="Chuyển phân hệ nhanh" className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur sm:hidden">
         <div className="grid grid-cols-4">
           {TABS.map((t) => {
-            const active = t.id === tab
+            const active = !labRoute && t.id === tab
             return (
               <button
                 key={t.id}

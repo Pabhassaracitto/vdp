@@ -5,6 +5,7 @@
 import { useEffect, useMemo, useState } from 'react'
 
 import { useStore, readHashParams } from '../../app/store'
+import { LAB_HASH } from '../../app/labRoute'
 import { Card, Chip, Pali, Pill, SectionTitle, cx } from '../../components/ui'
 import { CetasikaMap, MapLegend } from '../../components/CetasikaMap'
 import type { CellMark } from '../../components/CetasikaCell'
@@ -105,6 +106,15 @@ export function BoardTab() {
 
   return (
     <div className="space-y-4">
+      <div className="flex justify-end">
+        <button
+          type="button"
+          onClick={() => { window.location.hash = LAB_HASH }}
+          className="inline-flex min-h-11 items-center rounded-xl border border-teal/40 bg-teal-soft px-3 text-sm font-medium text-teal hover:bg-teal-soft/70"
+        >
+          Thử prototype liên kết 2 chiều →
+        </button>
+      </div>
       <div role="group" aria-label="Chiều tra cứu" className="inline-grid w-full grid-cols-2 gap-1 rounded-2xl border border-line bg-sunken p-1 sm:w-auto">
         <button
           type="button"
