@@ -180,9 +180,9 @@ class _DifferenceList extends StatelessWidget {
     final preview = names.take(8).join(', ');
     final remainder = names.length > 8 ? ' … +${names.length - 8}' : '';
     return Semantics(
-      label: '$title ${names.join(', ')}',
+      label: '$title ${ids.length}: ${names.join(', ')}',
       child: Text(
-        '$title $symbol $preview$remainder',
+        '$title $symbol ${ids.length}: $preview$remainder',
         maxLines: 4,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(color: color, fontSize: 12, height: 1.35),
