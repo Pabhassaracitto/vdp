@@ -1,24 +1,42 @@
 // lib/features/vithi/providers/vithi_providers.dart
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../data/models/citta_model.dart';
 import '../../../data/models/vithi_model.dart';
 import '../../../data/repositories/vdp_repository.dart';
+import '../../../core/navigation/app_deep_link.dart';
 import '../../../data/repositories/vithi_repository.dart';
 import '../utils/vithi_cetasika_diff.dart';
+import '../utils/vithi_javana_transition.dart';
 import '../utils/vithi_moment.dart';
+
+/// Hash route shared by the web preview, for example
+/// `#/vithi?vithi=VT_Y_MON&moment=9`. Empty on native and ordinary test runs.
+final requestedVithiDeepLinkProvider = StateProvider<AppDeepLink?>(
+  (ref) => kIsWeb ? AppDeepLink.parse(Uri.base.fragment) : null,
+);
 
 /// ID of the cognitive process currently shown by the player.
 ///
 /// Selection must use the model ID, rather than just [VithiDvara], because the
 /// bundled data includes multiple five-door processes (for different object
 /// strengths).
-final selectedVithiIdProvider = StateProvider<String?>((ref) => null);
+final selectedVithiIdProvider = StateProvider<String?>(
+  (ref) => ref.read(requestedVithiDeepLinkProvider)?.vithiId,
+);
 
 /// Zero-based index in the expanded, visual sequence of moments.
-final activeStepIndexProvider = StateProvider<int>((ref) => 0);
+final activeStepIndexProvider = StateProvider<int>((ref) {
+  final moment = ref.read(requestedVithiDeepLinkProvider)?.moment;
+  return moment == null ? 0 : moment - 1;
+});
+
+/// Exact citta chosen for a Javana moment. The resolver validates it against
+/// the current step's allowed IDs before using it.
+final selectedJavanaCittaIdProvider = StateProvider<String?>((ref) => null);
 
 /// State exposed to the playback controls.
 enum PlaybackState { idle, playing, paused }
@@ -91,9 +109,20 @@ final vithiCittaByIdProvider = Provider<Map<String, CittaModel>>((ref) {
 final activeMomentCetasikaSetProvider = Provider<CetasikaSet>((ref) {
   final moment = ref.watch(activeVithiMomentProvider);
   if (moment == null) return CetasikaSet.empty;
-  return cetasikaSetForStep(
-    moment.step.allowedCittaIds,
+  return cetasikaSetForMoment(
+    moment,
     ref.watch(vithiCittaByIdProvider),
+    selectedJavanaCittaId: ref.watch(selectedJavanaCittaIdProvider),
+  );
+});
+
+/// Comparison card data for Voṭṭhapana/Xác Định → Javana #1, independent of
+/// which moment the learner is currently inspecting.
+final javanaTransitionProvider = Provider<VithiJavanaTransition?>((ref) {
+  return javanaTransitionForMoments(
+    ref.watch(currentVithiMomentsProvider),
+    ref.watch(vithiCittaByIdProvider),
+    selectedJavanaCittaId: ref.watch(selectedJavanaCittaIdProvider),
   );
 });
 
@@ -109,9 +138,10 @@ final cetasikaDiffProvider = Provider<CetasikaMomentDiff>((ref) {
   if (index <= 0) {
     return diffCetasikaSets(current: current, previous: null);
   }
-  final previous = cetasikaSetForStep(
-    moments[index - 1].step.allowedCittaIds,
+  final previous = cetasikaSetForMoment(
+    moments[index - 1],
     ref.watch(vithiCittaByIdProvider),
+    selectedJavanaCittaId: ref.watch(selectedJavanaCittaIdProvider),
   );
   return diffCetasikaSets(current: current, previous: previous);
 });
