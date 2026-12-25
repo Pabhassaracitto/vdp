@@ -39,6 +39,9 @@ PY
 fi
 
 export PATH="$SDK_DIR/bin:$PATH"
+# The archive can be extracted with a different uid on Vercel's build
+# container. Trust only this temporary SDK path, not the whole filesystem.
+git config --global --add safe.directory "$SDK_DIR"
 flutter config --no-analytics
 mkdir -p assets/animations assets/audio assets/data
 flutter pub get
