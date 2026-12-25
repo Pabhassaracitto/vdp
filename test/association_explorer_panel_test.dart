@@ -75,6 +75,26 @@ void main() {
       .widget<Text>(find.byKey(const Key('association-result-count')))
       .data!;
 
+  AssociationExplorerDirection directionValue(WidgetTester tester) => tester
+      .widget<DropdownButtonFormField<AssociationExplorerDirection>>(
+        find.byKey(const Key('association-direction-selector')),
+      )
+      .value!;
+
+  Future<void> chooseDirection(
+    WidgetTester tester,
+    AssociationExplorerDirection direction,
+  ) async {
+    await tester.tap(
+      find.byKey(const Key('association-direction-selector')),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.byKey(Key('association-direction-${direction.name}')),
+    );
+    await tester.pumpAndSettle();
+  }
+
   testWidgets('compact default becomes 52/52 only after explicit request',
       (tester) async {
     await pumpPanel(tester);
@@ -94,12 +114,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final reverse = tester.widget<FilterChip>(
-      find.byKey(
-        const Key('association-direction-cetasikaToCitta'),
-      ),
+    expect(
+      directionValue(tester),
+      AssociationExplorerDirection.cetasikaToCitta,
     );
-    expect(reverse.selected, isTrue);
     expect(
       find.byKey(const Key('association-result-CI_001')),
       findsOneWidget,
@@ -109,12 +127,10 @@ void main() {
       find.byKey(const Key('association-result-CI_001')),
     );
     await tester.pumpAndSettle();
-    final forward = tester.widget<FilterChip>(
-      find.byKey(
-        const Key('association-direction-cittaToCetasika'),
-      ),
+    expect(
+      directionValue(tester),
+      AssociationExplorerDirection.cittaToCetasika,
     );
-    expect(forward.selected, isTrue);
     expect(resultCount(tester), '19 / 19');
     expect(tester.takeException(), isNull);
   });
@@ -122,12 +138,10 @@ void main() {
   testWidgets('picker search selects SAMMAVACA and reverse shows 48 Citta',
       (tester) async {
     await pumpPanel(tester);
-    await tester.tap(
-      find.byKey(
-        const Key('association-direction-cetasikaToCitta'),
-      ),
+    await chooseDirection(
+      tester,
+      AssociationExplorerDirection.cetasikaToCitta,
     );
-    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('association-selector')));
     await tester.pumpAndSettle();
     await tester.enterText(
