@@ -34,9 +34,9 @@ jobs:
   build-and-deploy:
     name: Build Flutter Web + Deploy Vercel
     runs-on: ubuntu-latest
-    environment:
-      name: ${{ github.ref == 'refs/heads/main' && 'Production' || 'Preview' }}
-      url: ${{ steps.deploy.outputs.url }}
+    # Không dùng block `environment:` — môi trường Production/Preview chưa được
+    # tạo trong repo settings và job sẽ fail đỏ khi tham chiếu môi trường thiếu.
+    # URL deployment hiển thị qua comment trên PR và trong log của step deploy.
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -91,7 +91,8 @@ jobs:
         id: deploy
         if: steps.vercel_secrets.outputs.configured == 'true'
         run: |
-          url=$(vercel deploy --prebuilt ${{ github.ref == 'refs/heads/main' && '--prod' || '' }} --token=${{ secrets.VERCEL_TOKEN }})
+          # --yes: không bao giờ prompt tương tác trong CI
+          url=$(vercel deploy --prebuilt --yes ${{ github.ref == 'refs/heads/main' && '--prod' || '' }} --token=${{ secrets.VERCEL_TOKEN }})
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "Deployed: $url"
         env:
