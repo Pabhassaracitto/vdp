@@ -76,7 +76,7 @@ void main() {
       .data!;
 
   AssociationExplorerDirection directionValue(WidgetTester tester) => tester
-      .widget<DropdownButtonFormField<AssociationExplorerDirection>>(
+      .widget<DropdownButton<AssociationExplorerDirection>>(
         find.byKey(const Key('association-direction-selector')),
       )
       .value!;
