@@ -217,11 +217,16 @@ void main() {
 
   group('vithi kamma-result mapping', () {
     test('each javana step returns three distinct result types for moments 1–7', () {
-      final expectedNames = {'Hiện Báo', 'Hậu Báo', 'Hậu Hậu Báo'};
+      final expectedNames = {'Hiện Báo', 'Sanh Báo', 'Hậu Báo'};
       final expectedIds = <String, String>{
         'Hiện Báo': 'KM_T_01',
-        'Hậu Báo': 'KM_T_02',
-        'Hậu Hậu Báo': 'KM_T_03',
+        'Sanh Báo': 'KM_T_02',
+        'Hậu Báo': 'KM_T_03',
+      };
+      final expectedRanges = <String, List<int>>{
+        'Hiện Báo': [1],
+        'Hậu Báo': [2, 3, 4, 5, 6],
+        'Sanh Báo': [7],
       };
       var javanaSteps = 0;
 
