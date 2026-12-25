@@ -9,6 +9,32 @@ Tài liệu này hướng dẫn 2 mức: **thử nhanh 5 phút** và **tích h�
 
 ---
 
+## 0. Trạng thái cài đặt (cập nhật 0.2 — 2026-12-25)
+
+Project Vercel **đã được tạo sẵn** qua API (không cần import repo thủ công nữa):
+
+| Thông tin | Giá trị |
+|---|---|
+| Project | `vdp` — ID `prj_nozPHj8t14fUvQAqmfDAYe7N0NpL` |
+| Org / Team ID | `team_giaw8O1UigQf8xxMYYghBnxe` |
+| Framework | Other (null), Build/Install Command: trống |
+| Output Directory | `build/web` |
+| Dashboard | vercel.com → project **vdp** |
+
+**Còn lại đúng 1 việc tự làm** (token chỉ tạo được bằng tay trên dashboard):
+
+1. Tạo token: [vercel.com/account/settings/tokens](https://vercel.com/account/settings/tokens) → **Add Token** (scope: Full Account, hết hạn dài).
+2. Thêm **3 secret** vào GitHub repo `Pabhassaracitto/vdp` → Settings → Secrets and variables → Actions → New repository secret:
+   - `VERCEL_TOKEN` = token vừa tạo
+   - `VERCEL_ORG_ID` = `team_giaw8O1UigQf8xxMYYghBnxe`
+   - `VERCEL_PROJECT_ID` = `prj_nozPHj8t14fUvQAqmfDAYe7N0NpL`
+3. Xong: chạy tay workflow **Deploy Web to Vercel (Beta / Preview)** (tab Actions → Run workflow) — hoặc cứ mở PR / push `main`, workflow tự chạy và trả Preview/Production URL.
+
+> Nhánh Git trên Vercel (tự deploy khi push) **không bắt buộc** — luồng hiện tại là
+> GitHub Actions build sẵn rồi đẩy lên bằng Vercel CLI, không cần cài Vercel GitHub App.
+
+---
+
 ## 1. Vercel miễn phí (Hobby) cho bạn những gì?
 
 | Tính năng | Gói Hobby (miễn phí) | Phù hợp với VDP? |
@@ -69,8 +95,11 @@ Xong bạn sẽ có URL kiểu `https://vdp-xxx.vercel.app` — mở trên Chrom
 
 ### Cài đặt 1 lần (khoảng 10 phút)
 
+> ⚠️ Mục 1–2 bên dưới **đã làm xong** qua API (xem mục 0 ở đầu tài liệu) —
+> chỉ còn tạo token và thêm secret.
+
 1. Vào [vercel.com](https://vercel.com) → **Add New → Project** → Import repo
-   `Pabhassaracitto/vdp`.
+   `Pabhassaracitto/vdp`. *(Đã xong — project `vdp` tồn tại với settings đúng bên dưới.)*
 2. Cấu hình Project:
    - **Framework Preset:** Other
    - **Root Directory:** `./` (thư mục gốc repo)
