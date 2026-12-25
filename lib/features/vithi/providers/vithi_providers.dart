@@ -34,9 +34,12 @@ final activeStepIndexProvider = StateProvider<int>((ref) {
   return moment == null ? 0 : moment - 1;
 });
 
-/// Exact citta chosen for a Javana moment. The resolver validates it against
-/// the current step's allowed IDs before using it.
-final selectedJavanaCittaIdProvider = StateProvider<String?>((ref) => null);
+/// Exact citta chosen for a Javana moment. Beta links such as
+/// `#/vithi?javana=009` are normalized to the shared data's `CI_009` ID. The
+/// resolver still validates the selection against the current step.
+final selectedJavanaCittaIdProvider = StateProvider<String?>(
+  (ref) => ref.read(requestedVithiDeepLinkProvider)?.javanaId,
+);
 
 /// State exposed to the playback controls.
 enum PlaybackState { idle, playing, paused }
