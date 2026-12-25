@@ -53,9 +53,6 @@ class _AssociationExplorerPanelState extends State<AssociationExplorerPanel> {
   late String _cetasikaId;
   AssociationExplorerFilter _filter = AssociationExplorerFilter.all;
   bool _showAllCetasikas = false;
-  final TextEditingController _resultSearchController =
-      TextEditingController();
-  String _resultQuery = '';
 
   @override
   void initState() {
@@ -83,12 +80,6 @@ class _AssociationExplorerPanelState extends State<AssociationExplorerPanel> {
       _cittaId = _validCittaId(_cittaId);
       _cetasikaId = _validCetasikaId(_cetasikaId);
     }
-  }
-
-  @override
-  void dispose() {
-    _resultSearchController.dispose();
-    super.dispose();
   }
 
   String _validCittaId(String? id) {
@@ -158,41 +149,7 @@ class _AssociationExplorerPanelState extends State<AssociationExplorerPanel> {
     );
   }
 
-  List<int> get _visibleIndices {
-    final indices = _baseIndices;
-    final query = _resultQuery.trim().toLowerCase();
-    if (query.isEmpty) return indices;
-    return indices.where((index) {
-      if (_direction == AssociationExplorerDirection.cittaToCetasika) {
-        final item = _index.Cetasikas[index];
-        return _matchesQuery(
-          <String>[
-            item.localizedName(context),
-            item.nameVietnamese,
-            item.namePali,
-            item.id,
-            item.group.name,
-          ],
-          query,
-        );
-      }
-      final item = _index.Cittas[index];
-      return _matchesQuery(
-        <String>[
-          item.localizedName(context),
-          item.nameVietnamese,
-          item.namePali,
-          item.id,
-          item.bhumiGroup.name,
-        ],
-        query,
-      );
-    }).toList();
-  }
-
-  bool _matchesQuery(List<String> values, String query) {
-    return values.any((value) => value.toLowerCase().contains(query));
-  }
+  List<int> get _visibleIndices => _baseIndices;
 
   void _setDirection(AssociationExplorerDirection direction) {
     if (_direction == direction) return;
@@ -200,16 +157,12 @@ class _AssociationExplorerPanelState extends State<AssociationExplorerPanel> {
       _direction = direction;
       _filter = AssociationExplorerFilter.all;
       _showAllCetasikas = false;
-      _resultQuery = '';
-      _resultSearchController.clear();
     });
   }
 
   void _setFilter(AssociationExplorerFilter filter) {
     setState(() {
       _filter = filter;
-      _resultQuery = '';
-      _resultSearchController.clear();
     });
   }
 
@@ -217,16 +170,12 @@ class _AssociationExplorerPanelState extends State<AssociationExplorerPanel> {
     setState(() {
       _showAllCetasikas = selected;
       _filter = AssociationExplorerFilter.all;
-      _resultQuery = '';
-      _resultSearchController.clear();
     });
   }
 
   void _selectCitta(String id) {
     setState(() {
       _cittaId = id;
-      _resultQuery = '';
-      _resultSearchController.clear();
     });
     widget.onCittaSelected?.call(id);
   }
@@ -234,8 +183,6 @@ class _AssociationExplorerPanelState extends State<AssociationExplorerPanel> {
   void _selectCetasika(String id) {
     setState(() {
       _cetasikaId = id;
-      _resultQuery = '';
-      _resultSearchController.clear();
     });
     widget.onCetasikaSelected?.call(id);
   }
@@ -247,8 +194,6 @@ class _AssociationExplorerPanelState extends State<AssociationExplorerPanel> {
         _direction = AssociationExplorerDirection.cetasikaToCitta;
         _filter = AssociationExplorerFilter.all;
         _showAllCetasikas = false;
-        _resultQuery = '';
-        _resultSearchController.clear();
       });
       widget.onCetasikaSelected?.call(cetasika.id);
     } else {
@@ -257,8 +202,6 @@ class _AssociationExplorerPanelState extends State<AssociationExplorerPanel> {
         _direction = AssociationExplorerDirection.cittaToCetasika;
         _filter = AssociationExplorerFilter.all;
         _showAllCetasikas = false;
-        _resultQuery = '';
-        _resultSearchController.clear();
       });
       widget.onCittaSelected?.call(citta.id);
     }
@@ -271,8 +214,6 @@ class _AssociationExplorerPanelState extends State<AssociationExplorerPanel> {
       _cetasikaId = _validCetasikaId(widget.initialCetasikaId);
       _filter = AssociationExplorerFilter.all;
       _showAllCetasikas = false;
-      _resultQuery = '';
-      _resultSearchController.clear();
     });
     widget.onCittaSelected?.call(_cittaId);
     widget.onCetasikaSelected?.call(_cetasikaId);
@@ -375,24 +316,28 @@ class _AssociationExplorerPanelState extends State<AssociationExplorerPanel> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    _directionChip(
-                      direction: AssociationExplorerDirection.cittaToCetasika,
-                      label: '${l10n.citta} → ${l10n.cetasika}',
-                    ),
-                    _directionChip(
-                      direction: AssociationExplorerDirection.cetasikaToCitta,
-                      label: '${l10n.cetasika} → ${l10n.citta}',
-                    ),
-                  ],
+                padding: const EdgeInsets.fromLTRB(12, 6, 12, 2),
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      _directionChip(
+                        direction:
+                            AssociationExplorerDirection.cittaToCetasika,
+                        label: '${l10n.citta} → ${l10n.cetasika}',
+                      ),
+                      const SizedBox(width: 8),
+                      _directionChip(
+                        direction:
+                            AssociationExplorerDirection.cetasikaToCitta,
+                        label: '${l10n.cetasika} → ${l10n.citta}',
+                      ),
+                    ],
+                  ),
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
+                padding: const EdgeInsets.fromLTRB(12, 2, 12, 6),
                 child: Card(
                   margin: EdgeInsets.zero,
                   clipBehavior: Clip.antiAlias,
@@ -402,7 +347,7 @@ class _AssociationExplorerPanelState extends State<AssociationExplorerPanel> {
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
                         horizontal: 14,
-                        vertical: 12,
+                        vertical: 8,
                       ),
                       child: Row(
                         children: [
@@ -422,14 +367,18 @@ class _AssociationExplorerPanelState extends State<AssociationExplorerPanel> {
                                 Text(
                                   selectedName,
                                   style: const TextStyle(
-                                    fontSize: 18,
+                                    fontSize: 17,
                                     fontWeight: FontWeight.w700,
                                   ),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
                                 ),
                                 const SizedBox(height: 3),
                                 Text(
                                   '$selectedPali · $selectedMeta',
-                                  style: const TextStyle(fontSize: 14),
+                                  style: const TextStyle(fontSize: 13),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                 ),
                               ],
                             ),
@@ -447,15 +396,16 @@ class _AssociationExplorerPanelState extends State<AssociationExplorerPanel> {
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  crossAxisAlignment: WrapCrossAlignment.center,
+                child: Row(
                   children: [
-                    Text(
-                      '${l10n.associationAlways} $fixedCount · '
-                      '${l10n.associationSometimes} $optionalCount',
-                      style: const TextStyle(fontSize: 14),
+                    Expanded(
+                      child: Text(
+                        '${l10n.associationAlways} $fixedCount · '
+                        '${l10n.associationSometimes} $optionalCount',
+                        style: const TextStyle(fontSize: 13),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                     IconButton(
                       key: const Key('association-reset'),
@@ -471,71 +421,62 @@ class _AssociationExplorerPanelState extends State<AssociationExplorerPanel> {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    _filterChip(
-                      key: const Key('association-filter-all'),
-                      label: l10n.all,
-                      selected: _filter == AssociationExplorerFilter.all,
-                      onSelected: () =>
-                          _setFilter(AssociationExplorerFilter.all),
-                    ),
-                    _filterChip(
-                      key: const Key('association-filter-always'),
-                      label: l10n.associationAlways,
-                      selected:
-                          _filter == AssociationExplorerFilter.always,
-                      onSelected: () =>
-                          _setFilter(AssociationExplorerFilter.always),
-                    ),
-                    _filterChip(
-                      key: const Key('association-filter-sometimes'),
-                      label: l10n.associationSometimes,
-                      selected:
-                          _filter == AssociationExplorerFilter.sometimes,
-                      onSelected: () =>
-                          _setFilter(AssociationExplorerFilter.sometimes),
-                    ),
-                    if (pickingCitta)
-                      FilterChip(
-                        key: const Key('association-show-all'),
-                        label: Text(
-                          '${l10n.cetasikaTab} '
-                          '${_showAllCetasikas ? '52/52' : '$presentCount/52'}',
+                padding: const EdgeInsets.fromLTRB(12, 2, 12, 4),
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      if (pickingCitta) ...[
+                        FilterChip(
+                          key: const Key('association-show-all'),
+                          label: Text(
+                            '${l10n.cetasikaTab} '
+                            '${_showAllCetasikas ? '52/52' : '$presentCount/52'}',
+                          ),
+                          selected: _showAllCetasikas,
+                          showCheckmark: false,
+                          onSelected: _toggleShowAll,
                         ),
-                        selected: _showAllCetasikas,
-                        showCheckmark: false,
-                        onSelected: _toggleShowAll,
+                        const SizedBox(width: 8),
+                      ],
+                      _filterChip(
+                        key: const Key('association-filter-all'),
+                        label: l10n.all,
+                        selected: _filter == AssociationExplorerFilter.all,
+                        onSelected: () =>
+                            _setFilter(AssociationExplorerFilter.all),
                       ),
-                  ],
+                      const SizedBox(width: 8),
+                      _filterChip(
+                        key: const Key('association-filter-always'),
+                        label: l10n.associationAlways,
+                        selected:
+                            _filter == AssociationExplorerFilter.always,
+                        onSelected: () =>
+                            _setFilter(AssociationExplorerFilter.always),
+                      ),
+                      const SizedBox(width: 8),
+                      _filterChip(
+                        key: const Key('association-filter-sometimes'),
+                        label: l10n.associationSometimes,
+                        selected:
+                            _filter == AssociationExplorerFilter.sometimes,
+                        onSelected: () =>
+                            _setFilter(AssociationExplorerFilter.sometimes),
+                      ),
+                    ],
+                  ),
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                padding: const EdgeInsets.fromLTRB(12, 0, 12, 6),
                 child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Expanded(
-                      child: TextField(
-                        key: const Key('association-result-search'),
-                        controller: _resultSearchController,
-                        onChanged: (value) =>
-                            setState(() => _resultQuery = value),
-                        decoration: InputDecoration(
-                          hintText: l10n.searchCittaCetasika,
-                          prefixIcon: const Icon(Icons.search_rounded),
-                          isDense: true,
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 12,
-                          ),
-                          border: const OutlineInputBorder(),
-                        ),
-                      ),
+                    Text(
+                      pickingCitta ? l10n.cetasikaTab : l10n.cittaTab,
+                      style: const TextStyle(fontSize: 13),
                     ),
-                    const SizedBox(width: 8),
                     Text(
                       key: const Key('association-result-count'),
                       '${visibleIndices.length} / ${baseIndices.length}',
