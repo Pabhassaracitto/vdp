@@ -37,6 +37,7 @@ void main() {
     ThemeData? theme,
     double textScale = 1,
     bool reducedMotion = false,
+    ValueNotifier<String>? cittaSelection,
   }) async {
     await tester.binding.setSurfaceSize(const Size(360, 640));
     addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -58,12 +59,22 @@ void main() {
             ),
           ),
           home: Scaffold(
-            body: AssociationExplorerPanel(
-              Cittas: Cittas,
-              Cetasikas: Cetasikas,
-              initialCittaId: 'CI_055',
-              initialCetasikaId: 'CS_SAMMAVACA',
-            ),
+            body: cittaSelection == null
+                ? AssociationExplorerPanel(
+                    Cittas: Cittas,
+                    Cetasikas: Cetasikas,
+                    initialCittaId: 'CI_055',
+                    initialCetasikaId: 'CS_SAMMAVACA',
+                  )
+                : ValueListenableBuilder<String>(
+                    valueListenable: cittaSelection,
+                    builder: (context, value, _) => AssociationExplorerPanel(
+                      Cittas: Cittas,
+                      Cetasikas: Cetasikas,
+                      initialCittaId: value,
+                      initialCetasikaId: 'CS_SAMMAVACA',
+                    ),
+                  ),
           ),
         ),
       ),
@@ -167,6 +178,20 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(resultCount(tester), '48 / 48');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a new shared citta selection updates an open explorer',
+      (tester) async {
+    final selection = ValueNotifier<String>('CI_055');
+    addTearDown(selection.dispose);
+    await pumpPanel(tester, cittaSelection: selection);
+    expect(resultCount(tester), '38 / 38');
+
+    selection.value = 'CI_001';
+    await tester.pumpAndSettle();
+
+    expect(resultCount(tester), '19 / 19');
     expect(tester.takeException(), isNull);
   });
 

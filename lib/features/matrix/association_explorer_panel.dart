@@ -80,6 +80,16 @@ class _AssociationExplorerPanelState extends State<AssociationExplorerPanel> {
       _cittaId = _validCittaId(_cittaId);
       _cetasikaId = _validCetasikaId(_cetasikaId);
     }
+
+    // A Vithi -> matrix link can arrive while the explorer is already open.
+    // Apply the new shared selection instead of leaving the old citta visible.
+    if (oldWidget.initialDirection != widget.initialDirection ||
+        oldWidget.initialCittaId != widget.initialCittaId ||
+        oldWidget.initialCetasikaId != widget.initialCetasikaId) {
+      _direction = widget.initialDirection;
+      _cittaId = _validCittaId(widget.initialCittaId);
+      _cetasikaId = _validCetasikaId(widget.initialCetasikaId);
+    }
   }
 
   String _validCittaId(String? id) {
