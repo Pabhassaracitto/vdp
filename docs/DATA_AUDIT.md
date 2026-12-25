@@ -110,14 +110,20 @@ trong 18 Tâm vô nhân và 2 Tâm Si. Có mặt trong tất cả tâm còn lạ
 
 ### 2.4. `vithis.json` — thuật ngữ về bảy sát-na Đổng Tốc
 
-Mô tả chặng Đổng Tốc từng bị sửa thành “sát-na 2–6 … (hậu báo nghiệp); sát-na 7 …
-(hậu báo nghiệp)” — **gán cùng một tên cho hai loại nghiệp khác nhau**. Đã trả về
-đúng quy ước mà chính ứng dụng đang dùng trong `kammas.json` và `kamma_model.dart`
-(`ditthadhammavedaniya` = Hiện báo, `upapajjavedaniya` = Hậu báo,
-`aparapariyavedaniya` = Hậu hậu báo), đồng thời nói rõ thời điểm trổ quả:
+Mô tả chặng Đổng Tốc từng bị gán nhầm cùng một tên cho hai loại nghiệp khác nhau.
+Quy ước đã được người dùng chốt và áp dụng thống nhất trong `kammas.json`,
+`kamma_model.dart`, `vithis.json` và từ điển dịch:
+
+| Pāḷi | Tên hiển thị |
+|---|---|
+| *diṭṭhadhammavedanīya* | **Hiện Báo** |
+| *upapajjavedanīya* | **Sanh Báo** |
+| *aparāpariyavedanīya* | **Hậu Báo** |
+
+Mô tả hiện tại nêu rõ thời điểm trổ quả:
 
 > Sát-na 1 cho quả trong chính kiếp này (Hiện Báo); sát-na 7 cho quả trong kiếp kế
-> (Hậu Báo); sát-na 2–6 cho quả từ kiếp thứ hai trở đi (Hậu Hậu Báo).
+> (Sanh Báo); sát-na 2–6 cho quả từ kiếp thứ hai trở đi (Hậu Báo).
 
 ### 2.5. Số tâm sở của hai tâm Sân
 
@@ -212,19 +218,18 @@ giáo trình cũng phân biệt như vậy. Đã sửa cách viết thành “Th
 
 ### 4.4. Phân loại nghiệp
 
-`kammas.json` dùng quy ước **Hiện Báo / Hậu Báo / Hậu Hậu Báo** cho
-*diṭṭhadhammavedanīya / upapajjavedanīya / aparāpariyavedanīya*, nhất quán với
-`kamma_model.dart`. Giáo trình (`VDP-SoDoNghiep.pdf`) gọi ba loại này là **Hiện
-Báo / Sanh Báo / Hậu Báo**. Hai cách gọi đều lưu hành trong tiếng Việt; ứng dụng
-giữ nguyên một quy ước và dùng thống nhất ở mọi nơi. Đây là **quy ước cần giảng sư
-xác nhận**, không phải lỗi sai.
+Ứng dụng dùng quy ước **Hiện Báo / Sanh Báo / Hậu Báo** cho
+*diṭṭhadhammavedanīya / upapajjavedanīya / aparāpariyavedanīya*, theo giáo trình
+(`VDP-SoDoNghiep.pdf`) và quyết định của người dùng. Quy ước này được áp dụng ở
+`kammas.json`, `kamma_model.dart`, `vithis.json`, dữ liệu Beta đã sinh và từ điển
+dịch; các mã Pāḷi và ID vẫn giữ nguyên để dữ liệu liên kết không đổi.
 
 ---
 
 ## 5. Việc cần làm tiếp
 
-1. Xin ý kiến giảng sư về **Bi/Tuỳ Hỷ 24 hay 28** (mục 3) và về quy ước gọi tên
-   ba loại nghiệp (mục 4.4).
+1. Xin ý kiến giảng sư về **Bi/Tuỳ Hỷ 24 hay 28** (mục 3). Quy ước gọi tên ba loại
+   nghiệp đã được chốt ở mục 4.4.
 2. Bản dịch ở các ngôn ngữ ngoài `vi` mới chỉ được sửa ở những câu có cùng lỗi
    (M15 §4); các bản `hi`, `my`, `th`, `zh_TW` chưa có nội dung bài học nên chưa
    phải sửa.
