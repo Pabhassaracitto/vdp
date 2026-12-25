@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/localization/localized_content.dart';
 import '../../../core/theme/vdp_theme.dart';
 import '../../../data/models/vithi_model.dart';
-import '../../../data/repositories/vdp_repository.dart';
 import '../providers/vithi_providers.dart';
 import '../utils/vithi_javana_transition.dart';
 
@@ -45,11 +44,12 @@ class VithiJavanaPicker extends ConsumerWidget {
           Icon(Icons.psychology_alt_outlined, color: accent, size: 20),
           const SizedBox(width: 8),
           Expanded(
-            child: DropdownButtonHideUnderline(
-              child: DropdownButton<String>(
-                isExpanded: true,
-                value: selected,
-                semanticsLabel: 'Javana citta',
+            child: Semantics(
+              label: 'Javana citta',
+              child: DropdownButtonHideUnderline(
+                child: DropdownButton<String>(
+                  isExpanded: true,
+                  value: selected,
                 items: [
                   for (final id in allowed)
                     DropdownMenuItem<String>(
@@ -60,10 +60,11 @@ class VithiJavanaPicker extends ConsumerWidget {
                       ),
                     ),
                 ],
-                onChanged: (value) {
-                  if (value == null) return;
-                  ref.read(selectedJavanaCittaIdProvider.notifier).state = value;
-                },
+                  onChanged: (value) {
+                    if (value == null) return;
+                    ref.read(selectedJavanaCittaIdProvider.notifier).state = value;
+                  },
+                ),
               ),
             ),
           ),
