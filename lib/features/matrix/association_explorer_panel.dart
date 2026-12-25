@@ -317,23 +317,39 @@ class _AssociationExplorerPanelState extends State<AssociationExplorerPanel> {
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 6, 12, 2),
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: [
-                      _directionChip(
-                        direction:
-                            AssociationExplorerDirection.cittaToCetasika,
-                        label: '${l10n.citta} → ${l10n.cetasika}',
-                      ),
-                      const SizedBox(width: 8),
-                      _directionChip(
-                        direction:
-                            AssociationExplorerDirection.cetasikaToCitta,
-                        label: '${l10n.cetasika} → ${l10n.citta}',
-                      ),
-                    ],
+                child: DropdownButtonFormField<AssociationExplorerDirection>(
+                  key: const Key('association-direction-selector'),
+                  value: _direction,
+                  isExpanded: true,
+                  decoration: InputDecoration(
+                    labelText: '${l10n.citta} ↔ ${l10n.cetasika}',
+                    border: const OutlineInputBorder(),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
                   ),
+                  onChanged: (value) {
+                    if (value != null) _setDirection(value);
+                  },
+                  items: [
+                    DropdownMenuItem(
+                      key: const Key(
+                        'association-direction-cittaToCetasika',
+                      ),
+                      value:
+                          AssociationExplorerDirection.cittaToCetasika,
+                      child: Text('${l10n.citta} → ${l10n.cetasika}'),
+                    ),
+                    DropdownMenuItem(
+                      key: const Key(
+                        'association-direction-cetasikaToCitta',
+                      ),
+                      value:
+                          AssociationExplorerDirection.cetasikaToCitta,
+                      child: Text('${l10n.cetasika} → ${l10n.citta}'),
+                    ),
+                  ],
                 ),
               ),
               Padding(
@@ -543,19 +559,6 @@ class _AssociationExplorerPanelState extends State<AssociationExplorerPanel> {
           ),
         );
       },
-    );
-  }
-
-  Widget _directionChip({
-    required AssociationExplorerDirection direction,
-    required String label,
-  }) {
-    return FilterChip(
-      key: Key('association-direction-${direction.name}'),
-      label: Text(label),
-      selected: _direction == direction,
-      showCheckmark: false,
-      onSelected: (_) => _setDirection(direction),
     );
   }
 
