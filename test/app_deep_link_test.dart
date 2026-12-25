@@ -35,6 +35,13 @@ void main() {
       expect(beta?.isMatrix, isTrue);
       expect(beta?.wantsAssociationExplorer, isTrue);
       expect(beta?.cittaId, 'CI_055');
+
+      final shortBeta = AppDeepLink.parse('#/compare?a=009');
+      expect(shortBeta?.cittaId, 'CI_009');
+
+      final javana = AppDeepLink.parse('#/vithi?javana=009');
+      expect(javana?.isVithi, isTrue);
+      expect(javana?.javanaId, 'CI_009');
     });
   });
 }

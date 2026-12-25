@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:vdp_app/core/navigation/app_deep_link.dart';
 import 'package:vdp_app/data/models/cetasika_model.dart';
 import 'package:vdp_app/data/models/citta_model.dart';
 import 'package:vdp_app/data/models/vithi_model.dart';
@@ -48,6 +49,18 @@ void main() {
         .firstWhere((item) => item['id'] == 'VT_NGU_MON_RATLON');
     vithi = VithiModel.fromJson(source);
     moments = VithiMomentSequence.fromVithi(vithi);
+  });
+
+  test('Beta javana deep link initializes the shared citta selection', () {
+    final link = AppDeepLink.parse('#/vithi?javana=009');
+    final container = ProviderContainer(
+      overrides: [
+        requestedVithiDeepLinkProvider.overrideWithValue(link),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    expect(container.read(selectedJavanaCittaIdProvider), 'CI_009');
   });
 
   MaterialApp app(Widget child) => MaterialApp(
