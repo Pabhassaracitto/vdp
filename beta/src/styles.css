@@ -1,0 +1,151 @@
+@import 'tailwindcss';
+
+/*
+ * Bảng màu tĩnh lặng: nền giấy ấm, mực than, nhấn lam ngọc; hai trục màu giáo lý
+ * tách bạch — bất thiện (son) và tịnh hảo (ngọc). Mọi màu chữ/nền đạt tương phản
+ * ≥ 4.5:1 ở cỡ chữ thường.
+ */
+@theme {
+  --font-sans: 'Be Vietnam Pro', 'Noto Sans', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Noto Serif', 'Times New Roman', Georgia, serif;
+
+  --color-paper: #f6f3ec;
+  --color-surface: #fffdf8;
+  --color-sunken: #efebe1;
+  --color-line: #e0d9cb;
+  --color-line-strong: #c9bfab;
+  --color-ink: #1e2429;
+  --color-muted: #566069;
+  --color-faint: #7a838b;
+  --color-teal: #0f5c6e;
+  --color-teal-soft: #e2eff1;
+  --color-saffron: #b06a12;
+  --color-saffron-soft: #f7ecd9;
+
+  /* Bốn nhóm tâm sở */
+  --color-g-sabba: #2c4f7c;
+  --color-g-sabba-bg: #e6edf6;
+  --color-g-pakin: #6a4b93;
+  --color-g-pakin-bg: #efe9f7;
+  --color-g-akusala: #a5352a;
+  --color-g-akusala-bg: #faeae6;
+  --color-g-sobhana: #1c7048;
+  --color-g-sobhana-bg: #e3f2ea;
+
+  --color-good: #1c7048;
+  --color-good-bg: #e3f2ea;
+  --color-bad: #a5352a;
+  --color-bad-bg: #faeae6;
+  --color-warn: #8a5a0a;
+  --color-warn-bg: #f8eed6;
+
+  --shadow-card: 0 1px 2px rgb(30 36 41 / 0.05), 0 4px 16px rgb(30 36 41 / 0.05);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  /* Pāli luôn hiển thị nghiêng, font có dấu đầy đủ */
+  .pali {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/*
+ * Chế độ giảm chuyển động: bật theo hệ điều hành hoặc bằng công tắc trong app
+ * (html[data-reduced-motion='true']).
+ */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-reduced-motion='false']) *,
+  html:not([data-reduced-motion='false']) *::before,
+  html:not([data-reduced-motion='false']) *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html[data-reduced-motion='true'] *,
+html[data-reduced-motion='true'] *::before,
+html[data-reduced-motion='true'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Chế độ thu gọn của ngăn kéo lộ trình: bản đồ 52 ô vẫn giữ nguyên vị trí, chỉ gọn lại. */
+.vithi-compact section {
+  padding: 0.5rem;
+}
+.vithi-compact h3 {
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+}
+.vithi-compact h4 {
+  margin-bottom: 0.125rem;
+  font-size: 0.6875rem;
+}
+.vithi-compact li > div {
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
+  padding-left: 0.375rem;
+  padding-right: 0.375rem;
+}
+.vithi-compact li > div > span > span:first-child {
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+}

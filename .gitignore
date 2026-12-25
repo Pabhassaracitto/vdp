@@ -48,6 +48,9 @@ app.*.map.json
 .backups/
 Note.txt
 .gitignore
+# Ngoại lệ: .gitignore của bản xem trước web phải được commit,
+# nếu không node_modules/dist của beta/ sẽ bị đưa vào kho.
+!beta/.gitignore
 /assets/audio/
 gitignore
 .ai_handoff/
