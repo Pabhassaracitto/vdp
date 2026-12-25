@@ -219,6 +219,35 @@ class _AssociationExplorerPanelState extends State<AssociationExplorerPanel> {
     widget.onCetasikaSelected?.call(_cetasikaId);
   }
 
+  Future<void> _openDirectionPicker() async {
+    final selected = await showModalBottomSheet<
+        AssociationExplorerDirection>(
+      context: context,
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              key: const Key('association-direction-cittaToCetasika'),
+              title: Text('${l10n.citta} → ${l10n.cetasika}'),
+              onTap: () => Navigator.of(sheetContext).pop(
+                AssociationExplorerDirection.cittaToCetasika,
+              ),
+            ),
+            ListTile(
+              key: const Key('association-direction-cetasikaToCitta'),
+              title: Text('${l10n.cetasika} → ${l10n.citta}'),
+              onTap: () => Navigator.of(sheetContext).pop(
+                AssociationExplorerDirection.cetasikaToCitta,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (selected != null && mounted) _setDirection(selected);
+  }
+
   Future<void> _openPicker() async {
     final pickingCitta =
         _direction == AssociationExplorerDirection.cittaToCetasika;
@@ -317,41 +346,38 @@ class _AssociationExplorerPanelState extends State<AssociationExplorerPanel> {
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 6, 12, 2),
-                child: InputDecorator(
-                  decoration: InputDecoration(
-                    labelText: '${l10n.citta} ↔ ${l10n.cetasika}',
-                    border: const OutlineInputBorder(),
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 8,
-                    ),
-                  ),
-                  child: DropdownButtonHideUnderline(
-                    child: DropdownButton<AssociationExplorerDirection>(
-                      key: const Key('association-direction-selector'),
-                      value: _direction,
-                      isExpanded: true,
-                      onChanged: (value) {
-                        if (value != null) _setDirection(value);
-                      },
-                      items: [
-                        DropdownMenuItem(
-                          key: const Key(
-                            'association-direction-cittaToCetasika',
+                child: Card(
+                  margin: EdgeInsets.zero,
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    key: const Key('association-direction-selector'),
+                    onTap: _openDirectionPicker,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 10,
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              _direction ==
+                                      AssociationExplorerDirection.cittaToCetasika
+                                  ? '${l10n.citta} → ${l10n.cetasika}'
+                                  : '${l10n.cetasika} → ${l10n.citta}',
+                              key: Key(
+                                'association-direction-value-${_direction.name}',
+                              ),
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
                           ),
-                          value:
-                              AssociationExplorerDirection.cittaToCetasika,
-                          child: Text('${l10n.citta} → ${l10n.cetasika}'),
-                        ),
-                        DropdownMenuItem(
-                          key: const Key(
-                            'association-direction-cetasikaToCitta',
-                          ),
-                          value:
-                              AssociationExplorerDirection.cetasikaToCitta,
-                          child: Text('${l10n.cetasika} → ${l10n.citta}'),
-                        ),
-                      ],
+                          const SizedBox(width: 8),
+                          const Icon(Icons.swap_horiz_rounded),
+                        ],
+                      ),
                     ),
                   ),
                 ),
