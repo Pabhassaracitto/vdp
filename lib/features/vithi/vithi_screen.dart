@@ -11,12 +11,15 @@ import '../../core/theme/vdp_theme.dart';
 import '../../data/models/vithi_model.dart';
 import '../../l10n/l10n.dart';
 import '../home/home_tab_index.dart';
+import '../matrix/association_explorer_navigation.dart';
 import 'providers/vithi_providers.dart';
 import 'utils/vithi_moment.dart';
 import 'utils/vithi_ui_text.dart';
 import 'widgets/vithi_cetasika_strip.dart';
 import 'widgets/vithi_detail_panel.dart';
 import 'widgets/vithi_header.dart';
+import 'widgets/vithi_javana_picker.dart';
+import 'widgets/vithi_javana_transition_card.dart';
 import 'widgets/vithi_playback_controls.dart';
 import 'widgets/vithi_timeline.dart';
 
@@ -92,6 +95,12 @@ class _VithiScreenState extends ConsumerState<VithiScreen>
   void _reset() {
     _stopPlayback();
     ref.read(activeStepIndexProvider.notifier).state = 0;
+  }
+
+  void _compareJavanaCitta(String cittaId) {
+    ref.read(associationExplorerRequestProvider.notifier).state =
+        AssociationExplorerRequest(cittaId: cittaId);
+    ref.read(homeTabIndexProvider.notifier).state = kHomeTabMatrix;
   }
 
   void _toggleAutoPlay(int totalMoments) {
@@ -191,6 +200,10 @@ class _VithiScreenState extends ConsumerState<VithiScreen>
                 onAutoPlay: () => _toggleAutoPlay(moments.length),
                 onReset: _reset,
               ),
+              if (activeMoment?.step.role == VithiStepRole.javana) ...[
+                const SizedBox(height: 12),
+                const VithiJavanaPicker(),
+              ],
               if (activeMoment != null) ...[
                 const SizedBox(height: 12),
                 VithiDetailPanel(
@@ -199,6 +212,16 @@ class _VithiScreenState extends ConsumerState<VithiScreen>
                   totalMoments: moments.length,
                 ),
               ],
+              const SizedBox(height: 12),
+              VithiJavanaTransitionCard(
+                vithi: vithi,
+                totalMoments: moments.length,
+                onOpenJavana: () {
+                  final index = ref.read(javanaTransitionProvider)?.javanaIndex;
+                  if (index != null) _selectMoment(index, moments.length);
+                },
+                onCompareCitta: _compareJavanaCitta,
+              ),
               const SizedBox(height: 12),
               const VithiCetasikaStrip(),
               const SizedBox(height: 12),

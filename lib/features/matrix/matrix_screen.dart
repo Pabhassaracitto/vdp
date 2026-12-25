@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/localization/content_catalog.dart';
 import '../../core/localization/localized_content.dart';
+import '../../core/navigation/app_deep_link.dart';
 import '../../core/localization/locale_controller.dart';
 import '../../core/theme/vdp_theme.dart';
 import '../../l10n/l10n.dart';
@@ -28,6 +29,7 @@ import '../audio/widgets/playlist_sheet.dart';
 import '../detail/cetasika_detail_sheet.dart';
 import '../detail/citta_detail_sheet.dart';
 import '../settings/settings_screen.dart';
+import 'association_explorer_navigation.dart';
 import 'association_explorer_panel.dart';
 import 'matrix_assoc_table.dart';
 import 'matrix_audio_session.dart';
@@ -204,21 +206,37 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
   @override
   void initState() {
     super.initState();
-    // Web preview/deep link: ?view=associations opens the hybrid panel without
-    // changing the normal matrix entry point. Optional direction/citta/cetasika
-    // params make it possible to share an exact example.
+    // Web preview/deep link: both the original query form and Beta's hash
+    // routes (`#/compare?a=…`) open the same hybrid panel and shared data.
     if (kIsWeb) {
-      final params = Uri.base.queryParameters;
-      if (params['view'] == 'associations') {
+      final link = AppDeepLink.parse(Uri.base.toString());
+      if (link?.wantsAssociationExplorer == true) {
         _explorerMode = true;
-        if (params['direction'] == 'cetasika') {
+        if (link!.direction == 'cetasika') {
           _explorerInitialDirection =
               AssociationExplorerDirection.cetasikaToCitta;
         }
-        _explorerInitialCittaId = params['citta'];
-        _explorerInitialCetasikaId = params['cetasika'];
+        _explorerInitialCittaId = link.cittaId;
+        _explorerInitialCetasikaId = link.cetasikaId;
       }
     }
+
+    // Vithi can hand the exact Javana citta to this explorer without creating
+    // another association data source. Clear the transient request afterwards.
+    ref.listen<AssociationExplorerRequest?>(
+      associationExplorerRequestProvider,
+      (previous, next) {
+        if (next == null || !mounted) return;
+        setState(() {
+          _explorerMode = true;
+          _explorerInitialDirection = next.direction;
+          _explorerInitialCittaId = next.cittaId;
+          _explorerInitialCetasikaId = next.cetasikaId;
+        });
+        ref.read(associationExplorerRequestProvider.notifier).state = null;
+      },
+    );
+
     _verticalController1.addListener(_onLeftScroll);
     _verticalController2.addListener(_onRightScroll);
     _verticalController1.addListener(_updateScrollToTopVisibility);
