@@ -18,6 +18,12 @@ void main() {
             association.cetasikaId,
       };
 
+  Set<String> sometimesIdsOf(CittaModel citta) => {
+        for (final association in citta.cetasikaAssociations)
+          if (association.type == AssociationType.sometimes)
+            association.cetasikaId,
+      };
+
   setUpAll(() {
     final cittaJson = jsonDecode(
       File('assets/data/cittas.json').readAsStringSync(),
@@ -68,7 +74,11 @@ void main() {
     expect(transition.previousSet.fixedIds, alwaysIdsOf(previousCitta));
     expect(transition.previousSet.optionalIds, isEmpty);
     expect(transition.currentSet.fixedIds, alwaysIdsOf(selectedCitta));
-    expect(transition.currentSet.optionalIds, isEmpty);
+    expect(transition.currentSet.optionalIds, sometimesIdsOf(selectedCitta));
+    expect(
+      transition.currentSet.possibleIds,
+      alwaysIdsOf(selectedCitta).union(sometimesIdsOf(selectedCitta)),
+    );
     expect(
       transition.diff.addedFixed.union(transition.diff.addedOptional),
       transition.currentSet.possibleIds.difference(
