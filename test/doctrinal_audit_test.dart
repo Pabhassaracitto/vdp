@@ -94,11 +94,25 @@ void main() {
         expect(description, contains('28'), reason: id);
         expect(description, contains('tr.19'), reason: id);
         expect(description, contains('tr.85'), reason: id);
+        expect(description, contains('VDP-TamSo.pdf'), reason: id);
+        expect(description, contains('VDP-TamSoPhoiHop.pdf'), reason: id);
       }
+      expect(
+        cetasikas['CS_DOSA']!['descriptionVi'],
+        contains('VDP-TamSoPhoiHop.pdf'),
+      );
       expect(cittas['CI_009']!['doctrinalNote'], contains('17+1'));
       expect(cittas['CI_009']!['doctrinalNote'], contains('20 Tâm sở'));
       expect(cittas['CI_010']!['doctrinalNote'], contains('19+1'));
       expect(cittas['CI_010']!['doctrinalNote'], contains('22 Tâm sở'));
+      for (final id in ['CI_009', 'CI_010']) {
+        expect(
+          cittas[id]!['doctrinalNote'],
+          contains('VDP-TamSoPhoiHop.pdf'),
+          reason: id,
+        );
+        expect(cittas[id]!['doctrinalNote'], contains('tr.12'), reason: id);
+      }
     });
 
     test('CI_005 does not retain the rejected desire exclusion', () {
