@@ -108,13 +108,13 @@ M15_VI = {
         {
             "id": "M15_S05",
             "title": "Tâm Vô nhân phối hợp (18 tâm)",
-            "summary": "Ngũ song thức 7; Tiếp thâu 10; Quan sát 10–11; Khán ngũ môn – Khán ý môn 11; Ưng cúng vi tiếu 12.",
+            "summary": "Ngũ song thức 7; Tiếp thâu 10; Quan sát 10–11; Khán ngũ môn 10; Khán ý môn 11; Ưng cúng vi tiếu 12.",
             "body": [
                 "Tâm Vô nhân là tâm không có 6 nhân, có 18 gồm: 7 Tâm Quả Bất thiện, 8 Tâm Quả Thiện, 3 Tâm Duy tác.",
                 "5 đôi Ngũ song thức (Nhãn, Nhĩ, Tỷ, Thiệt, Thân thức — thiện và bất thiện): chỉ có 7 tâm sở Biến hành, vì đây là QUY LUẬT CỦA PHÁP CHÂN ĐẾ — tối thiểu phải có 8 thành tố phối hợp chung (8 danh bất ly) mới tạo thành một pháp sanh; Sắc pháp cũng có 8 sắc bất ly. Không có Tâm sở Biệt cảnh đi theo vì ngũ song thức làm phận sự đơn giản theo chức năng của nó, không cần sự hỗ trợ nào khác.",
                 "2 tâm Tiếp thâu: 10 tâm sở — 7 Biến hành + Tầm, Tứ, Thắng giải.",
                 "2 tâm Quan sát thọ xả (quả thiện, quả bất thiện): 10 tâm sở — 7 Biến hành + Tầm, Tứ, Thắng giải (trừ Cần, Hỷ, Dục); chỉ quan sát cảnh đơn thuần. Tâm Quan sát thọ hỷ (quả thiện): 11 tâm sở, thêm Hỷ — vì đối tượng đẹp và sáng chói hơn.",
-                "Khán ngũ môn và Khán ý môn: 11 tâm sở — 7 Biến hành + Tầm, Tứ, Thắng giải, Cần (vì làm phận sự đoán cảnh, xác định cảnh trong lộ tâm).",
+                "Khán ngũ môn: 10 tâm sở — 7 Biến hành + Tầm, Tứ, Thắng giải (không có Cần, Hỷ, Dục). Khán ý môn: 11 tâm sở — 7 Biến hành + Tầm, Tứ, Thắng giải, Cần.",
                 "Tâm Ưng cúng vi tiếu (Duy tác, thọ hỷ): 12 tâm sở — 13 Tợ tha trừ Dục, vì tâm sinh tiếu của bậc A la hán không phát sanh do thích dục.",
             ],
             "keyTerms": [
