@@ -75,11 +75,23 @@ void main() {
       .widget<Text>(find.byKey(const Key('association-result-count')))
       .data!;
 
-  AssociationExplorerDirection directionValue(WidgetTester tester) => tester
-      .widget<DropdownButton<AssociationExplorerDirection>>(
-        find.byKey(const Key('association-direction-selector')),
-      )
-      .value!;
+  AssociationExplorerDirection directionValue(WidgetTester tester) {
+    final text = tester.widget<Text>(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is Text &&
+            widget.key is ValueKey<String> &&
+            (widget.key as ValueKey<String>).value.startsWith(
+              'association-direction-value-',
+            ),
+      ),
+    );
+    return (text.key! as ValueKey<String>).value.endsWith(
+          'cittaToCetasika',
+        )
+        ? AssociationExplorerDirection.cittaToCetasika
+        : AssociationExplorerDirection.cetasikaToCitta;
+  }
 
   Future<void> chooseDirection(
     WidgetTester tester,
