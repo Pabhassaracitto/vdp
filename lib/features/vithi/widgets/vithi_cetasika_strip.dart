@@ -1,7 +1,7 @@
 // lib/features/vithi/widgets/vithi_cetasika_strip.dart
 //
 // Thanh "Tâm sở theo sát-na" — lớp phân tích tâm sở (progressive disclosure):
-// mặc định thu gọn (tóm tắt + chip 4 nhóm + nút so sánh/mở lưới); khi mở
+// lần đầu mặc định mở (tóm tắt + chip 4 nhóm + nút so sánh/thu gọn lưới); khi mở
 // hiện lưới 52 tâm sở theo 4 nhóm màu, tâm sở vắng mặt bị làm mờ, và khi
 // bật chế độ so sánh từng ô mang badge +/− so với sát-na liền trước.
 
@@ -117,7 +117,7 @@ class VithiCetasikaStrip extends ConsumerWidget {
                 ),
                 onPressed: () => ref
                     .read(cetasikaStripExpandedProvider.notifier)
-                    .state = !expanded,
+                    .setExpanded(!expanded),
               ),
             ],
           ),
