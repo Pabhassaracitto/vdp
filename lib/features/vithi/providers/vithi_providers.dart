@@ -1,6 +1,7 @@
 // lib/features/vithi/providers/vithi_providers.dart
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../data/models/citta_model.dart';
 import '../../../data/models/vithi_model.dart';
@@ -119,5 +120,45 @@ final cetasikaDiffProvider = Provider<CetasikaMomentDiff>((ref) {
 /// ban đầu gọn).
 final cetasikaCompareModeProvider = StateProvider<bool>((ref) => false);
 
-/// Mở rộng/thu gọn lưới 52 tâm sở (mặc định thu gọn thành thanh tóm tắt).
-final cetasikaStripExpandedProvider = StateProvider<bool>((ref) => false);
+/// Preference của thanh tâm sở. Khóa riêng để không trộn với các setting khác.
+const kCetasikaStripExpandedPreferenceKey = 'vdp_cetasika_strip_expanded';
+
+/// Mở rộng/thu gọn lưới 52 tâm sở.
+///
+/// Lần đầu chưa có preference thì MỞ để người dùng thấy tính năng. Sau đó mọi
+/// lựa chọn của người dùng được lưu và khôi phục; đặc biệt, thu gọn không bị
+/// buộc mở lại ở lần mở app kế tiếp.
+class CetasikaStripExpandedNotifier extends StateNotifier<bool> {
+  CetasikaStripExpandedNotifier() : super(true);
+
+  bool _userChanged = false;
+
+  /// Đọc preference đã lưu. Provider gọi một lần khi tạo notifier; test có thể
+  /// gọi trực tiếp để chờ thao tác SharedPreferences hoàn tất.
+  Future<void> load() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (!_userChanged) {
+        state = prefs.getBool(kCetasikaStripExpandedPreferenceKey) ?? true;
+      }
+    } catch (_) {
+      // Không có bộ nhớ (ví dụ môi trường test thuần Dart): giữ mặc định MỞ.
+    }
+  }
+
+  Future<void> setExpanded(bool value) async {
+    _userChanged = true;
+    state = value;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(kCetasikaStripExpandedPreferenceKey, value);
+    } catch (_) {
+      // Lưu là best-effort; không làm tính năng xem tâm sở bị crash.
+    }
+  }
+}
+
+final cetasikaStripExpandedProvider =
+    StateNotifierProvider<CetasikaStripExpandedNotifier, bool>((ref) {
+  return CetasikaStripExpandedNotifier()..load();
+});
