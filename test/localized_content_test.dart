@@ -148,8 +148,8 @@ void main() {
     );
     expect(
       hindi.text('paticcas', 'PD_01', 'characteristic', 'Vietnamese fallback'),
-      english.text('paticcas', 'PD_01', 'characteristic', ''),
-      reason: 'an untranslated four-aspect field uses English, not Vietnamese',
+      contains('न जानना'),
+      reason: 'translated Hindi four-aspect fields must not fall back to English',
     );
     expect(
       hindi.optionalText(
@@ -158,21 +158,27 @@ void main() {
         'doctrinalNote',
         'Vietnamese fallback',
       ),
-      english.optionalText('paticcas', 'PD_01', 'doctrinalNote', null),
+      isNotNull,
     );
     expect(
       hindi.text('paccayas', 'PC_01', 'paccayaDhamma', 'Vietnamese fallback'),
-      english.text('paccayas', 'PC_01', 'paccayaDhamma', ''),
+      contains('छह हेतु'),
     );
     expect(
       hindi.textList('cittas', 'CI_001', 'examples', const ['Vietnamese']),
-      english.textList('cittas', 'CI_001', 'examples', const []),
+      hasLength(2),
     );
     expect(hindi.moduleLesson('M1_BASICS').isNotEmpty, isTrue,
-        reason: 'English lessons remain available until Hindi translation');
+        reason: 'Hindi draft lessons remain available');
     expect(
       hindi.moduleLesson('M1_BASICS').sections.first.title,
-      english.moduleLesson('M1_BASICS').sections.first.title,
+      contains('अञ्ञसमान'),
+    );
+    // PC_02.paccayuppanna is an intentional gap; English fallback must remain.
+    expect(
+      hindi.text('paccayas', 'PC_02', 'paccayuppanna', 'Vietnamese fallback'),
+      english.text('paccayas', 'PC_02', 'paccayuppanna', ''),
+      reason: 'an intentionally untranslated field uses English, not Vietnamese',
     );
 
     final zh = await container.read(contentCatalogProvider('zh').future);
@@ -242,11 +248,11 @@ void main() {
         // Japanese (ja) has complete translations for paticcas, paccayas, rupas
         // as of PR #52, so skip this test for Japanese.
         if (language.tag == 'ja') continue;
-        // Chinese (zh/zh_TW) và Sinhala (si) đã dịch paticcas Tứ Nghĩa —
-        // cùng lý do với ja: không còn "translation gap" để assert fallback
-        // English. hi/my/th vẫn dùng English cho các field này → giữ assert.
+        // Chinese (zh/zh_TW), Sinhala (si) và Hindi (hi) đã có bản dịch
+        // cho các field này. Khoảng trống có chủ đích của Hindi được kiểm
+        // tra riêng ở test trước; my/th vẫn giữ assertion fallback English.
         if (language.tag == 'zh' || language.tag == 'zh_TW') continue;
-        if (language.tag == 'si') continue;
+        if (language.tag == 'si' || language.tag == 'hi') continue;
         final catalog =
             await container.read(contentCatalogProvider(language.tag).future);
         expect(
