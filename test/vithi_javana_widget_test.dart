@@ -12,6 +12,7 @@ import 'package:vdp_app/data/repositories/vdp_repository.dart';
 import 'package:vdp_app/features/vithi/providers/vithi_providers.dart';
 import 'package:vdp_app/features/vithi/utils/vithi_javana_transition.dart';
 import 'package:vdp_app/features/vithi/utils/vithi_moment.dart';
+import 'package:vdp_app/features/vithi/utils/vithi_ui_text.dart';
 import 'package:vdp_app/features/vithi/widgets/vithi_javana_picker.dart';
 import 'package:vdp_app/features/vithi/widgets/vithi_javana_transition_card.dart';
 import 'package:vdp_app/l10n/l10n.dart';
@@ -138,6 +139,7 @@ void main() {
     expect(dropdown.value, 'CI_055');
     expect(dropdown.items, hasLength(moment.step.allowedCittaIds.length));
     expect(find.textContaining('Tâm có thể sanh'), findsOneWidget);
+    expect(find.textContaining('Tâm sở theo sát-na'), findsOneWidget);
     expect(find.textContaining('cố định'), findsOneWidget);
     expect(
       find.textContaining('So sánh với sát-na trước'),
@@ -155,6 +157,53 @@ void main() {
       ).value,
       alternative,
     );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Javana picker text resources cover every supported UI locale',
+      (tester) async {
+    final rendered = <String, List<String>>{};
+
+    for (final locale in AppLocalizations.supportedLocales) {
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: locale,
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: Builder(
+            key: ValueKey(locale.toString()),
+            builder: (context) {
+              rendered[locale.toString()] = [
+                VithiUiText.possibleCittas(context, 39),
+                VithiUiText.cetasikaTitle(context),
+                VithiUiText.cetasikaSummary(context, 1, 2),
+                VithiUiText.cetasikaCompareTooltip(context),
+              ];
+              return const SizedBox.shrink();
+            },
+          ),
+        ),
+      );
+    }
+
+    expect(rendered, hasLength(AppLocalizations.supportedLocales.length));
+    final english = rendered['en']!;
+    for (final locale in AppLocalizations.supportedLocales) {
+      final values = rendered[locale.toString()]!;
+      for (var i = 0; i < values.length; i++) {
+        expect(
+          values[i].trim().isNotEmpty,
+          isTrue,
+          reason: 'Empty picker text for ${locale.toString()} ($i)',
+        );
+        if (locale.languageCode == 'en') continue;
+        expect(
+          values[i],
+          isNot(equals(english[i])),
+          reason: 'English fallback for ${locale.toString()} ($i)',
+        );
+      }
+    }
     expect(tester.takeException(), isNull);
   });
 }

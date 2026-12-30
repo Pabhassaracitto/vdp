@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/localization/localized_content.dart';
 import '../../../core/theme/vdp_theme.dart';
 import '../../../data/models/vithi_model.dart';
-import '../../../l10n/l10n.dart';
 import '../providers/vithi_providers.dart';
 import '../utils/vithi_javana_transition.dart';
 import '../utils/vithi_ui_text.dart';
@@ -39,6 +38,8 @@ class VithiJavanaPicker extends ConsumerWidget {
       cittaById,
       selectedJavanaCittaId: selected,
     );
+    // Keep picker labels on the feature-local maps: they cover all 26 UI
+    // locales, including locales whose generated ARB values are still English.
     final possibleLabel = VithiUiText.possibleCittas(context, allowed.length);
 
     return Container(
@@ -94,7 +95,7 @@ class VithiJavanaPicker extends ConsumerWidget {
           if (selectedCitta != null) ...[
             Text(
               '${selectedCitta.localizedName(context)} · '
-              '${context.l10n.cetasikaTab} '
+              '${VithiUiText.cetasikaTitle(context)} '
               '${VithiUiText.cetasikaSummary(
                 context,
                 selectedSet.fixedIds.length,
