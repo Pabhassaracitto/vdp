@@ -1,6 +1,6 @@
 // lib/core/constants/app_version.dart
 //
-// VDP 0.10.6 — nguồn sự thật DUY NHẤT cho phiên bản hiển thị trong app.
+// VDP 0.11.0 — nguồn sự thật DUY NHẤT cho phiên bản hiển thị trong app.
 // Trước đây màn Cài đặt hardcode '0.2.0' trong khi pubspec là một số khác
 // và tag release lại là số khác nữa (v0.10.1) — ba chỗ, ba con số.
 //
