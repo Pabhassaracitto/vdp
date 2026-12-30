@@ -12,4 +12,4 @@
 // bản sao được QA đối chiếu bằng test (test/app_version_test.dart).
 
 /// Version name hiển thị trong Cài đặt — PHẢI khớp `version:` ở pubspec.yaml.
-const String appVersionName = '0.10.6';
+const String appVersionName = '0.11.0';
