@@ -137,6 +137,24 @@ void main() {
     );
     expect(dropdown.value, 'CI_055');
     expect(dropdown.items, hasLength(moment.step.allowedCittaIds.length));
+    expect(find.textContaining('Tâm có thể sanh'), findsOneWidget);
+    expect(find.textContaining('cố định'), findsOneWidget);
+    expect(
+      find.textContaining('So sánh với sát-na trước'),
+      findsOneWidget,
+    );
+
+    final alternative = moment.step.allowedCittaIds.firstWhere(
+      (id) => id != 'CI_055',
+    );
+    dropdown.onChanged!(alternative);
+    await tester.pump();
+    expect(
+      tester.widget<DropdownButton<String>>(
+        find.byType(DropdownButton<String>),
+      ).value,
+      alternative,
+    );
     expect(tester.takeException(), isNull);
   });
 }
