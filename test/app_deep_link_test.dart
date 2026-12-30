@@ -43,5 +43,25 @@ void main() {
       expect(javana?.isVithi, isTrue);
       expect(javana?.javanaId, 'CI_009');
     });
+
+    test('opens the Beta UX lab route with shared Flutter IDs', () {
+      final link = AppDeepLink.parse(
+        'https://vdp-flutter-preview.vercel.app/'
+        '#/lab/tuong-ung?cetasika=SAMMAVACA&citta=055&view=citta',
+      );
+
+      expect(link?.isAssociationLab, isTrue);
+      expect(link?.isMatrix, isTrue);
+      expect(link?.wantsAssociationExplorer, isTrue);
+      expect(link?.cittaId, 'CI_055');
+      expect(link?.cetasikaId, 'CS_SAMMAVACA');
+      expect(link?.direction, 'citta');
+
+      final defaultDirection = AppDeepLink.parse(
+        '#/lab/tuong-ung?cetasika=SAMMAVACA',
+      );
+      expect(defaultDirection?.direction, 'cetasika');
+      expect(defaultDirection?.cetasikaId, 'CS_SAMMAVACA');
+    });
   });
 }
