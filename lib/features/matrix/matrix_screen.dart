@@ -120,7 +120,7 @@ class _MatrixScreenState extends ConsumerState<MatrixScreen> {
   bool _isSyncingScroll = false;
 
   Timer? _searchDebounceTimer;
-  BhumiGroup? _filterBhumi = BhumiGroup.akusala;
+  BhumiGroup? _filterBhumi = null;
   // High contrast/dark mode is app-wide and owned by settingsProvider.
   // Matrix widgets derive it from the active theme instead of maintaining a
   // second, screen-local mode that can get out of sync with Settings.
