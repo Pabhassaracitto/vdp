@@ -252,7 +252,9 @@ class PiperTtsTrackPlayer implements TrackPlayer, VolumeControllable {
     if (!_usePiper) {
       final fallback = _fallback;
       if (fallback != null && fallback is VolumeControllable) {
-        await fallback.setVolume(volume);
+        // Cast tường minh như SherpaTtsTrackPlayer: promotion qua `is`
+        // không đủ để analyzer thấy setVolume trên TrackPlayer.
+        await (fallback as VolumeControllable).setVolume(volume);
       }
       return;
     }

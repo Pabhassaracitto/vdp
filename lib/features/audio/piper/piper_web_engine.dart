@@ -56,10 +56,12 @@ class WebPiperEngine implements PiperEngine {
 
   bool _shimReachable() {
     try {
-      // Truy cập thuộc tính khi shim vắng mặt sẽ ném ở tầng interop —
-      // coi như không khả dụng thay vì crash (precedent: mọi lỗi engine
-      // trong app đều fallback im lặng, xem SherpaTtsTrackPlayer).
-      return _vdpPiper.isAvailable() is JSPromise<JSBoolean>;
+      // Shim vắng mặt (script không nạp được) → coi như không khả dụng
+      // thay vì crash (precedent: mọi lỗi engine trong app đều fallback
+      // im lặng, xem SherpaTtsTrackPlayer).
+      return globalContext
+          .getProperty('VdpPiper'.toJS)
+          .isDefinedAndNotNull;
     } catch (_) {
       return false;
     }
