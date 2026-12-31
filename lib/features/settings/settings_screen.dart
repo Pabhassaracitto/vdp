@@ -10,6 +10,7 @@ import '../../data/models/study_module.dart';
 import '../../l10n/l10n.dart';
 import '../../shared/providers/progress_provider.dart';
 import '../audio/providers/karaoke_settings_provider.dart';
+import '../audio/widgets/piper_voice_settings_section.dart';
 import '../audio/widgets/web_tts_voice_settings_section.dart';
 
 class AppSettings {
@@ -82,6 +83,7 @@ class SettingsScreen extends ConsumerWidget {
           ),
           _SectionDivider('🎧 ${context.l10n.karaokeSettingsTitle}'),
           if (kIsWeb) const WebTtsVoiceSettingsSection(),
+          const PiperVoiceSettingsSection(),
           const _KaraokeSettingsSection(),
           _SectionDivider('🔤 ${context.l10n.textSize}'),
           Padding(
