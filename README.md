@@ -12,7 +12,7 @@ VDP là ứng dụng Flutter học Abhidhamma tương tác theo giáo trình Kin
 - **Lộ Trình Tâm**: chọn và trình diễn từng sát-na của các lộ, bao gồm lộ ngũ môn 17 sát-na, với điều khiển bước và tự động phát.
 - **Cài đặt**: ngôn ngữ giao diện và nội dung, khả năng tiếp cận, tiến độ và thiết lập nghe.
 
-Chức năng nghe dùng TTS, có danh sách phát, tốc độ, lặp, tô sáng và thanh nghe nổi. Web dùng giọng của trình duyệt; bản native mặc định dùng TTS hệ thống qua `flutter_tts` (chưa đóng gói model Sherpa). Giọng, chất lượng, khả năng chạy nền và hoạt động offline phụ thuộc thiết bị, hệ điều hành và trình duyệt. Xem [hướng dẫn Web TTS](docs/audio-web-tts.md).
+Chức năng nghe dùng TTS, có danh sách phát, tốc độ, lặp, tô sáng và thanh nghe nổi. Web dùng giọng của trình duyệt; bản native mặc định dùng TTS hệ thống qua `flutter_tts` (chưa đóng gói model Sherpa). Ngoài ra, web có Piper TTS opt-in trong Cài đặt (mặc định tắt): giọng neural chạy tại thiết bị bằng ONNX Runtime Web, model tải lần đầu vào Cache API — xem [Piper TTS](docs/piper-tts.md); Piper native chưa khả dụng (BLOCKED). Giọng, chất lượng, khả năng chạy nền và hoạt động offline phụ thuộc thiết bị, hệ điều hành và trình duyệt. Xem [hướng dẫn Web TTS](docs/audio-web-tts.md).
 
 ## Dữ liệu và ngôn ngữ
 

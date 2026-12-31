@@ -4,6 +4,8 @@
 
 Web hiện dùng **`flutter_tts` → Web Speech API (`window.speechSynthesis`)** cho cùng các phiên nghe bài học / Nhân Duyên / Bảng Tương Ưng đang có trên mobile. Không cần API key, server TTS hay tải file audio để nghe bằng trình duyệt.
 
+Nâng cấp opt-in (VDP-PIPER-001): Cài đặt → **Giọng Piper** cho phép dùng giọng neural Piper chạy tại thiết bị (ONNX Runtime Web, model qua Cache API, mặc định tắt). Kiến trúc, catalog giọng và trạng thái xác minh nằm ở [piper-tts.md](piper-tts.md).
+
 Trong **Cài đặt → Nghe & Tô sáng → Browser voice / Giọng đọc trình duyệt**:
 
 - Chọn giọng riêng cho từng ngôn ngữ nội dung; lựa chọn được lưu trong `SharedPreferences` (local storage của web).
