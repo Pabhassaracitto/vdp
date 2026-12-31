@@ -26,7 +26,7 @@
 - **Rủi ro/câu hỏi đã thấy ngay khi nhận:** (1) mặc định của
   `@mintplex-labs/piper-tts-web` lưu model bằng OPFS — xung đột yêu cầu
   Cache API của thư; (2) 12 giọng laonama chưa có URL/license đã xác minh;
-  (3) `vi_VN-ngocngan3701` là ứng viên nhãn “Ngược Ngạn” nhưng thư cấm chốt
+  (3) `vi_VN-ngocngan3701` là ứng viên nhãn “Ngọc Ngạn” nhưng thư cấm chốt
   nhãn khi chưa đối chiếu model card + nghe thử; (4) native sherpa-onnx
   chưa có binding/model đã xác minh (đã ghi BLOCKED từ trước ở
   `doc/audio_p2_model.md`); (5) sandbox không có Flutter/Dart SDK và
@@ -102,7 +102,7 @@ trong thư: `vi_VN-adam1`, `vi_VN-calmwoman3688`, `vi_VN-kinhphat`,
 `vi_VN-ngochuyen`, `vi_VN-ngochuyennew`, `vi_VN-ngocngan3701`,
 `vi_VN-vunga`, `vi_VN-yannew`.
 
-Riêng `vi_VN-ngocngan3701`: catalog **không** gán nhãn “Ngược Ngạn” — nhãn
+Riêng `vi_VN-ngocngan3701`: catalog **không** gán nhãn “Ngọc Ngạn” — nhãn
 này chờ đối chiếu model card/nguồn + nghe thử trực tiếp như thư yêu cầu.
 
 ## 4. Ma trận nền tảng
@@ -156,7 +156,7 @@ Network ở lần phát thứ hai/offline.
    rộng (catalog đã ghi md5 để đối chiếu) và nghe thử 3 giọng Việt được bật.
 3. Nguồn chính thức (URL file + license + model card) cho 12 giọng laonama;
    riêng hồ sơ `vi_VN-ngocngan3701` cần đối chiếu + nghe thử trước khi gán
-   nhãn “Ngược Ngạn”.
+   nhãn “Ngọc Ngạn”.
 4. Chấp nhận single-thread WASM (không COOP/COEP) cho bản đầu, hay HUB muốn
    cấu hình hosting đặt COOP/COEP để bật multithread kèm benchmark?
 5. Đầu tư binding sherpa-onnx native (Android/iOS/Windows/Linux/macOS) —

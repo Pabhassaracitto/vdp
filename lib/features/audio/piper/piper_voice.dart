@@ -13,7 +13,7 @@
 //   nhưng `webEnabled = false`: chưa đối chiếu URL model/license/model
 //   card và chưa nghe thử nên không cho phát và không tự suy ra tên hiển
 //   thị. Khi HUB xác minh xong, chỉ cần bổ sung URL + bật cờ.
-// * `vi_VN-ngocngan3701` là ứng viên cho nhãn "Ngược Ngạn" theo thư —
+// * `vi_VN-ngocngan3701` là ứng viên cho nhãn "Ngọc Ngạn" theo thư —
 //   nhãn này CHƯA xác minh; catalog cố ý không gán tên riêng cho giọng này.
 
 /// Trạng thái xác minh của một giọng Piper trong catalog.
@@ -291,7 +291,7 @@ abstract final class PiperVoiceCatalog {
       sourceLabel: 'laonama/viet-pipertts (chưa xác minh)',
       verification: PiperVoiceVerification.communityUnverified,
       verificationNote:
-          'Ứng viên cho nhãn "Ngược Ngạn" theo thư VDP-PIPER-001 — nhãn '
+          'Ứng viên cho nhãn "Ngọc Ngạn" theo thư VDP-PIPER-001 — nhãn '
           'này CHƯA được xác minh. Phải đối chiếu model card/nguồn và '
           'nghe thử trực tiếp trước khi gán bất kỳ tên hiển thị nào.',
     ),

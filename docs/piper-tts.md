@@ -105,7 +105,7 @@ license/model card và chưa nghe thử, nên không phát và không tự suy r
 hiển thị/giới tính từ token speaker.
 
 Riêng `vi_VN-ngocngan3701` (speaker `ngocngan3701`) là ứng viên cho nhãn
-“Ngược Ngạn” theo thư: nhãn này **chưa xác minh**. Phải đối chiếu model
+“Ngọc Ngạn” theo thư: nhãn này **chưa xác minh**. Phải đối chiếu model
 card/nguồn và nghe thử trực tiếp trước khi gán tên hiển thị; catalog hiện chỉ
 hiện mã kỹ thuật.
 

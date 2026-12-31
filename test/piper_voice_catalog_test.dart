@@ -2,7 +2,7 @@
 //
 // VDP-PIPER-001: catalog Piper phải chứa đủ các ứng viên thư yêu cầu,
 // chỉ bật web cho giọng upstream chính thức có URL, và không gán nhãn
-// "Ngược Ngạn"/tên người cho vi_VN-ngocngan3701 khi chưa xác minh.
+// "Ngọc Ngạn"/tên người cho vi_VN-ngocngan3701 khi chưa xác minh.
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vdp_app/features/audio/piper/piper_voice.dart';
@@ -66,7 +66,7 @@ void main() {
       expect(voice.webEnabled, isFalse);
       expect(voice.verificationNote, contains('CHƯA'));
       // displayLabel chỉ là mã kỹ thuật, không chứa nhãn tên ứng viên.
-      expect(voice.displayLabel, isNot(contains('Ngược Ngạn')));
+      expect(voice.displayLabel, isNot(contains('Ngọc Ngạn')));
     });
 
     test('voiceId không trùng và speaker khớp token trong voiceId', () {
