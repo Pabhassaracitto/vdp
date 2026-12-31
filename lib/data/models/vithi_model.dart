@@ -78,8 +78,8 @@ enum VithiStepRole {
 /// Một loại nghiệp được dữ liệu gán cho các sát-na Javana.
 ///
 /// `javanaNumbers` giữ số sát-na trong cụm Javana (1–7), còn `kammaId` liên
-/// kết tới `assets/data/kammas.json`. Ba loại Hiện Báo, Hậu Báo và Hậu Hậu
-/// Báo phải được giữ riêng; không gộp chúng thành một nhãn “hậu báo nghiệp”.
+/// kết tới `assets/data/kammas.json`. Ba loại Hiện Báo, Sanh Báo và Hậu Báo
+/// phải được giữ riêng; không gộp chúng thành một nhãn “hậu báo nghiệp”.
 class VithiKammaResult {
   const VithiKammaResult({
     required this.javanaNumbers,

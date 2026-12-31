@@ -99,7 +99,7 @@ void main() {
     );
     expect(
       javana.kammaResults.map((result) => result.nameShort).toSet(),
-      {'Hiện Báo', 'Hậu Báo', 'Hậu Hậu Báo'},
+      {'Hiện Báo', 'Sanh Báo', 'Hậu Báo'},
     );
 
     final roundTrip = VithiStep.fromJson(javana.toJson());

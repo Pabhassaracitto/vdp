@@ -51,7 +51,8 @@ void main() {
     expect(find.text('Javana 2, 3, 4, 5, 6'), findsOneWidget);
     expect(find.text('Javana 7'), findsOneWidget);
     expect(find.text('Hiện Báo'), findsOneWidget);
-    expect(find.text('Hậu Hậu Báo'), findsOneWidget);
+    expect(find.text('Sanh Báo'), findsOneWidget);
     expect(find.text('Hậu Báo'), findsOneWidget);
+    expect(find.text('Hậu Hậu Báo'), findsNothing);
   });
 }
