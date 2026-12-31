@@ -35,13 +35,15 @@
   thêm việc khác, không sửa Notion/repository/nhánh MicroGems hay In4Up,
   không đổi nội dung dịch hay trạng thái reviewed/draft.
 
-## 2. Đã triển khai trong phiên này (local, chưa commit/push)
+## 2. Đã triển khai trong phiên này (đã commit/push theo phương án A)
 
 HUB đã chọn **phương án A** (2026-12-31, mục 8) và giao quyền
 commit/push. Phần này đã được commit và push lên branch phiên
-`arena/a9c11aeb-vdp` (3 commit: `34855ca` tính năng, `dce4d1e` + `67340fa`
-sửa lỗi analyzer theo CI) và mở PR #72 về `arena/770cab8b-vdp` để HUB
-merge/rebase sang `origin/main`. Agent không tự merge/release:
+`arena/a9c11aeb-vdp` (`34855ca` tính năng; `dce4d1e` + `67340fa` sửa lỗi
+analyzer theo CI; `9bf9958` cập nhật biên bản; `a0f05aa` sửa chính tả
+Ngọc Ngạn; `a57f90d` sửa các blocker HUB nêu ở mục 9) và mở PR #72 về
+`arena/770cab8b-vdp` để HUB merge/rebase sang `origin/main`. Agent
+không tự merge/release:
 
 **Mới:**
 
@@ -128,14 +130,16 @@ này chờ đối chiếu model card/nguồn + nghe thử trực tiếp như th�
 | CI `pr_analysis.yml` trên commit code `67340fa` — run `53016777967` | ✅ **PASS** — analyze exit `0` (error=0, warning=0, info=287 như baseline repo), test exit `0` trên toàn suite gồm 3 file test Piper mới, Verdict pass |
 | CI `analyze_test.yml` trên commit `67340fa` — run `53016777978` | ✅ **PASS** |
 | CI các lượt trước trên `34855ca` (runs `53015973553`, `53015973539`) và `dce4d1e` (runs `53016514015`, `53016514065`) | ❌ failure do lỗi analyzer trong code mới — đã sửa ở `dce4d1e`/`67340fa` và được chứng minh bằng lượt PASS ở trên |
-| `flutter build web --release --base-href /vdp/` | **NOT RUN** — không có Flutter SDK trong sandbox; HUB chạy khi nghiệm thu tay |
+| CI `pr_analysis.yml` + `analyze_test.yml` trên commit sửa blocker `a57f90d` — runs `53034766323`, `53034766332` | ✅ **PASS** cả hai (analyze + full test suite gồm test chọn giọng theo textLang/hàng rào ký tự và test chọn giọng theo từng cue) |
+| `flutter build web --release` trên CI — run `53035016458` (`final_build.yml` dispatch chỉ build web, head `a57f90d`) | ✅ **PASS** — bước build + zip + upload artifact đều thành công. Ghi chú trung thực: run `53034797546` (`full_build.yml`) trước đó có bước Build Web ✅ nhưng bước zip lỗi vì tên nhánh chứa `/` chưa được sanitize trong workflow đó; `final_build.yml` đã xử lý và là run dùng làm bằng chứng |
+| `flutter build web --release --base-href /vdp/` đúng mẫu GitHub Pages | **NOT RUN** ở sandbox (không Flutter SDK); run CI ở trên dùng mặc định của workflow. HUB chạy lại với `--base-href` khi nghiệm thu hosting |
 | Nghe thử từng nền tảng + DevTools Cache API/Network (lần 1 tải, lần 2/offline không tải lại model) | **NOT RUN / BLOCKED** — không có trình duyệt/thiết bị nghe trong sandbox; chưa chốt nhãn bất kỳ giọng nào |
 
 ## 6. Commit / PR / CI
 
-- Commit: `34855ca47a5f9d703fe35813653e31bfe87f1b6a` (feat), `dce4d1ed31cb2facfffe833d6020939cae9401fa` (fix analyzer), `67340fa162ea164918157868c87950d5dbea6cf3` (fix analyzer) trên `arena/a9c11aeb-vdp`, đã push `origin`.
+- Commit trên `arena/a9c11aeb-vdp` (đã push `origin`): `34855ca47a5f9d703fe35813653e31bfe87f1b6a` (feat), `dce4d1ed31cb2facfffe833d6020939cae9401fa` + `67340fa162ea164918157868c87950d5dbea6cf3` (fix analyzer), `9bf99582b5dff28f08d114f0cdb4749b533f2b16` (cập nhật biên bản), `a0f05aae02bd0af7624eb536b864cda5243a7b7b` (sửa chính tả Ngọc Ngạn), `a57f90d3f9e112c5ed123be039ce2ffb13169ba2` (sửa blocker HUB); commit docs ghi số run của lượt sửa này là commit tiếp theo trên cùng branch.
 - PR: **#72** — https://github.com/Pabhassaracitto/vdp/pull/72 (head `arena/a9c11aeb-vdp` → base `arena/770cab8b-vdp`), trạng thái OPEN do agent mở theo phương án A; HUB tự quyết merge/rebase sang `origin/main`.
-- CI run ID (lượt PASS cuối trên commit code `67340fa`): `53016777967` (Flutter Analysis — analyze + test, pass 55s) và `53016777978` (Analyze & Test, pass). Các lượt failure trước đó do lỗi analyzer của chính code mới, đã sửa — không che giấu.
+- CI run ID: trên commit code `67340fa` — `53016777967` + `53016777978` PASS. Trên commit sửa blocker `a57f90d` — `53034766323` (Flutter Analysis) + `53034766332` (Analyze & Test) PASS; build web `53035016458` (`final_build.yml`, chỉ web) PASS. Run `53034797546` (`full_build.yml`) failure ở bước zip sau build thành công vì tên nhánh chứa `/` — ghi ở mục 5, không dùng run đó làm bằng chứng.
 
 Lệnh HUB chạy để nghiệm thu khi đã giao quyền:
 
@@ -222,7 +226,7 @@ HUB đã đối chiếu PR #72 ở head `9bf99582…` và kết luận **BỊ CH
 | Chỉ cache `.onnx`/`.onnx.json`; ORT/phonemize tải CDN chưa chứng minh offline | Đúng: module ORT/phonemize import trực tiếp từ jsDelivr, file wasm/data tải CDN | Đã sửa về thiết kế: runtime (module ORT + `ort-wasm.wasm` non-SIMD/single-thread, glue phonemize + wasm + data) lấy qua Cache API `vdp-piper-runtime-v1`, import từ Blob URL. **Chưa chạy trình duyệt thật — vẫn cần HUB kiểm chứng DevTools/offline** |
 | 12 giọng Việt laonama chưa bật; `vi_VN-ngocngan3701` chưa có bằng chứng model card/nghe thử | Đúng và giữ nguyên chủ ý: chưa có URL/license/model card đã đối chiếu + nghe thử nên không bật, không gán nhãn “Ngọc Ngạn” | Chưa sửa — vẫn **BLOCKED** như mục 3/7 |
 | Native `BLOCKED` (`UnavailablePiperEngine`) | Đúng: repo chưa có binding sherpa-onnx/model/license/SHA/ABI native đã xác minh | Chưa sửa — vẫn **BLOCKED** như mục 4/7 |
-| Chưa có bằng chứng build web/nghe thử/offline/hosting; CI mới analyze/test | Đúng ở thời điểm HUB xem: chỉ có analyze/test PASS (`53017068345`, `53017068394`), biên bản cũng đã ghi NOT RUN | Lượt sửa này bổ sung bằng chứng CI mới sau push (mục 5/6); build/nghe/offline trên trình duyệt thật vẫn **NOT RUN** trong sandbox |
+| Chưa có bằng chứng build web/nghe thử/offline/hosting; CI mới analyze/test | Đúng ở thời điểm HUB xem: chỉ có analyze/test PASS (`53017068345`, `53017068394`), biên bản cũng đã ghi NOT RUN | Lượt sửa này: analyze/test trên `a57f90d` PASS (`53034766323`, `53034766332`); build web PASS (`53035016458`). Nghe thử/offline/hosting trên trình duyệt thật vẫn **NOT RUN** trong sandbox |
 
 Kết luận của agent sau đối chiếu: đồng ý với quyết định **BỊ CHẶN** của
 HUB tại head `9bf9958`. PR #72 giữ OPEN, không merge/release; phần sửa ở
@@ -231,9 +235,12 @@ mục trên là để HUB nghiệm thu lại, không phải agent tự đánh d�
 ## 10. Kết luận gửi HUB
 
 Phần code theo thư đã được commit/push lên `arena/a9c11aeb-vdp` (base
-`65073b15…`) và mở PR #72 theo phương án A; CI analyze+test đã **pass**
-trên commit code `67340fa` (runs `53016777967`, `53016777978`). Tuy vậy
-**agent không tự đánh dấu PASS cho toàn nhiệm vụ**: build web, nghe thử
-trên trình duyệt/thiết bị (gồm hồ sơ `vi_VN-ngocngan3701`) và nghiệm thu
-native vẫn **BLOCKED/NOT RUN** như mục 4–5. Kính gửi HUB nghiệm thu và
-quyết định merge/rebase PR #72 sang `origin/main`.
+`65073b15…`) và mở PR #72 theo phương án A. Sau phản hồi **BỊ CHẶN** của
+HUB tại head `9bf9958`, các lỗi code đã được sửa ở `a57f90d` và có bằng
+chứng CI mới: analyze+test PASS (`53034766323`, `53034766332`), build
+web PASS (`53035016458`). Tuy vậy **agent không tự đánh dấu PASS cho
+toàn nhiệm vụ**: nghe thử trên trình duyệt/thiết bị (gồm hồ sơ
+`vi_VN-ngocngan3701`, Cache API/Network offline, hosting) vẫn **NOT
+RUN**, 12 giọng laonama chưa bật và nghiệm thu native vẫn **BLOCKED**
+như mục 4–5. Kính gửi HUB nghiệm thu lại và quyết định merge/rebase PR
+#72 sang `origin/main`.
