@@ -207,7 +207,28 @@ Câu hỏi mở cho HUB trước quyết định (lưu lại để đối chiế
   `65073b1` của `arena/770cab8b-vdp`) nên không tự chuyển worktree/branch
   được và không tự xóa dirty work.
 
-## 9. Kết luận gửi HUB
+## 9. Đối chiếu phản hồi nghiệm thu của HUB — BỊ CHẶN ở head `9bf9958`
+
+HUB đã đối chiếu PR #72 ở head `9bf99582…` và kết luận **BỊ CHẶN — chưa đủ
+điều kiện nghiệm thu PASS** (biên bản đối chiếu local của HUB:
+`docs/project/VDP_PIPER_001_NGHIEM_THU.md`, không nằm trong PR này). Agent
+đã kiểm chứng lại từng điểm trên code ở head hiện tại:
+
+| Điểm HUB nêu | Kiểm chứng của agent | Xử lý lượt này |
+|---|---|---|
+| Runtime trỏ `@diffusion-studio/piper-wasm` (sai scope) | Đúng: `npm view @diffusion-studio/piper-wasm` → 404; package thật là `@diffusionstudio/piper-wasm@1.0.0` (tarball có `build/piper_phonemize.wasm` + `.data`) | Đã sửa URL trong `web/piper/vdp_piper.js` sang `@diffusionstudio/...` |
+| Chọn giọng: phát hiện ký tự chạy trước textLang | Đúng ở code cũ: `resolvePiperVoice` kiểm `detected` trước `fromTextLang` dù comment/docs ghi ngược thứ tự | Đã sửa: ứng viên textLang xét trước; phát hiện ký tự là hàng rào khi hệ chữ rõ ràng xung đột (không đọc nhầm ngôn ngữ). Thêm test xung đột |
+| Player chọn giọng một lần cho cả track (3 cue đầu) | Đúng ở code cũ: `_voice` chốt ở `load()` từ mẫu 3 cue đầu rồi dùng cho mọi cue | Đã sửa: chọn giọng theo từng cue trong `_runLoop`; cue không có giọng Piper an toàn thì fallback hệ thống từ đúng cue đó. Thêm test cue đổi hệ chữ |
+| Chỉ cache `.onnx`/`.onnx.json`; ORT/phonemize tải CDN chưa chứng minh offline | Đúng: module ORT/phonemize import trực tiếp từ jsDelivr, file wasm/data tải CDN | Đã sửa về thiết kế: runtime (module ORT + `ort-wasm.wasm` non-SIMD/single-thread, glue phonemize + wasm + data) lấy qua Cache API `vdp-piper-runtime-v1`, import từ Blob URL. **Chưa chạy trình duyệt thật — vẫn cần HUB kiểm chứng DevTools/offline** |
+| 12 giọng Việt laonama chưa bật; `vi_VN-ngocngan3701` chưa có bằng chứng model card/nghe thử | Đúng và giữ nguyên chủ ý: chưa có URL/license/model card đã đối chiếu + nghe thử nên không bật, không gán nhãn “Ngọc Ngạn” | Chưa sửa — vẫn **BLOCKED** như mục 3/7 |
+| Native `BLOCKED` (`UnavailablePiperEngine`) | Đúng: repo chưa có binding sherpa-onnx/model/license/SHA/ABI native đã xác minh | Chưa sửa — vẫn **BLOCKED** như mục 4/7 |
+| Chưa có bằng chứng build web/nghe thử/offline/hosting; CI mới analyze/test | Đúng ở thời điểm HUB xem: chỉ có analyze/test PASS (`53017068345`, `53017068394`), biên bản cũng đã ghi NOT RUN | Lượt sửa này bổ sung bằng chứng CI mới sau push (mục 5/6); build/nghe/offline trên trình duyệt thật vẫn **NOT RUN** trong sandbox |
+
+Kết luận của agent sau đối chiếu: đồng ý với quyết định **BỊ CHẶN** của
+HUB tại head `9bf9958`. PR #72 giữ OPEN, không merge/release; phần sửa ở
+mục trên là để HUB nghiệm thu lại, không phải agent tự đánh dấu PASS.
+
+## 10. Kết luận gửi HUB
 
 Phần code theo thư đã được commit/push lên `arena/a9c11aeb-vdp` (base
 `65073b15…`) và mở PR #72 theo phương án A; CI analyze+test đã **pass**

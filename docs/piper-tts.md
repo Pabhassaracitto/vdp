@@ -34,17 +34,24 @@ Engine thật nằm ở `web/piper/vdp_piper.js`, nạp qua thẻ module trong
 tải khi mở app.
 
 1. **Chỉ tải khi bấm nghe lần đầu**: `fetchThroughCache()` kiểm tra Cache API
-   (`vdp-piper-models-v1`) trước; miss mới fetch `.onnx`/`.onnx.json`, ghi
-   `cache.put()` rồi mới suy luận. Lần sau/offline lấy từ cache — tab Network
-   không còn request model. Kiểm chứng bằng DevTools → Application → Cache
-   Storage (xem checklist trong biên bản nghiệm thu; sandbox phát triển chưa
-   có trình duyệt nên mục DevTools này là **NOT RUN** ở đây).
-2. **Suy luận tại máy**: ONNX Runtime Web `1.18.0` (`dist/esm/ort.wasm.min.js`)
-   + piper-phonemize WASM của `@mintplex-labs/piper-tts-web@1.0.5`
-   (chunk glue ghim đúng phiên bản). Thuật toán phonemize → `input_ids` →
+   trước; miss mới fetch rồi ghi `cache.put()` trước khi suy luận. Model
+   (`.onnx`/`.onnx.json`) nằm ở `vdp-piper-models-v1`; runtime Piper đã ghim
+   phiên bản (module ORT, file wasm ORT, glue + wasm + data của phonemize)
+   nằm ở `vdp-piper-runtime-v1` và được import/phát từ Blob URL dựng từ
+   cache. Lần sau/offline lấy từ cache — tab Network không còn request
+   model/runtime. Kiểm chứng bằng DevTools → Application → Cache Storage
+   (xem checklist trong biên bản nghiệm thu; sandbox phát triển chưa có
+   trình duyệt nên mục DevTools này là **NOT RUN** ở đây).
+2. **Suy luận tại máy**: ONNX Runtime Web `1.18.0` (`dist/esm/ort.wasm.min.js`,
+   ghim single-thread + non-SIMD nên chỉ dùng một file `ort-wasm.wasm` xác
+   định) + piper-phonemize WASM của `@mintplex-labs/piper-tts-web@1.0.5`
+   (chunk glue ghim đúng phiên bản) với file `piper_phonemize.wasm`/`.data`
+   của `@diffusionstudio/piper-wasm@1.0.0` (scope npm đúng là
+   `@diffusionstudio`, không có dấu `-`). Thuật toán phonemize → `input_ids` →
    `scales` (+`sid` khi model đa speaker) → PCM → WAV theo định dạng Piper.
-   CDN chỉ phân phối file thư viện tĩnh đã ghim — **âm thanh sinh tại trình
-   duyệt**, không có backend/API bên thứ ba sinh giọng.
+   CDN chỉ phân phối file thư viện tĩnh đã ghim ở lần tải đầu (sau đó nằm
+   trong Cache API runtime) — **âm thanh sinh tại trình duyệt**, không có
+   backend/API bên thứ ba sinh giọng.
    - Lưu ý khác biệt có chủ đích: `@mintplex-labs/piper-tts-web` mặc định lưu
      model vào OPFS; thư VDP-PIPER-001 yêu cầu **Cache API** nên VDP tự giữ
      tầng lưu này và chỉ dùng lại phần phonemize/WASM của hệ sinh thái đó.
@@ -55,11 +62,13 @@ tải khi mở app.
    xong/dừng/lỗi. Dart `PiperTtsTrackPlayer` giữ token thế hệ — câu mới làm
    câu cũ vô hiệu; Phát/Tạm dừng/Dừng nối xuống engine; tạm dừng không phát
    lại câu.
-4. **COOP/COEP**: shim đặt `env.wasm.numThreads = 1` (single-thread) chủ động
-   vì GitHub Pages không đặt được header COOP/COEP. Đánh đổi: chậm hơn
-   multithread nhưng chạy được đồng đều trên GitHub Pages, Cloudflare Pages và
-   `localhost`. Nếu sau này hosting đặt được COOP/COEP thì mới cân nhắc tăng
-   số luồng kèm benchmark.
+4. **COOP/COEP**: shim đặt `env.wasm.numThreads = 1` (single-thread) và
+   `env.wasm.simd = false` chủ động vì GitHub Pages không đặt được header
+   COOP/COEP và để chỉ dùng một file wasm xác định lấy từ Cache API. Đánh
+   đổi: chậm hơn multithread/SIMD nhưng chạy được đồng đều trên GitHub
+   Pages, Cloudflare Pages và `localhost`. Nếu sau này hosting đặt được
+   COOP/COEP thì mới cân nhắc tăng số luồng kèm benchmark (và phải cache
+   thêm biến thể wasm tương ứng).
 5. **Secure context**: Cache API + WASM cần HTTPS hoặc `localhost` — đúng các
    môi trường thư nêu tên.
 6. Load model báo tiến độ qua `PiperProgress` (loading-model/synthesizing/
@@ -70,6 +79,8 @@ tải khi mở app.
 
 `resolvePiperVoice()` theo đúng chuỗi thư: **textLang → phát hiện ký tự →
 navigator.languages/language (web) hoặc locale native → fallback tương thích**.
+Ứng viên theo textLang được xét trước; phát hiện ký tự là hàng rào ngay sau
+đó khi hệ chữ rõ ràng xung đột với textLang.
 
 Điểm bảo vệ cốt lõi: khi phát hiện hệ chữ rõ ràng (Hán/Kana/Hangul/Ả Rập/
 Devanagari/Myanmar/Thái/dấu tiếng Việt đặc trưng) thì *chỉ* giọng Piper cùng
@@ -78,6 +89,12 @@ TTS hệ thống đọc đúng ngôn ngữ (vd. nội dung `zh` không bao giờ
 giọng Việt). Chữ Latinh không dấu là mơ hồ nên phát hiện ký tự trả null và
 textLang/locale quyết định. Lựa chọn đã lưu của người dùng chỉ được tôn trọng
 khi giọng đó còn trong catalog và đang bật được.
+
+Giọng được chọn **theo từng cue** trong `PiperTtsTrackPlayer`: cue đầu chỉ
+quyết định track bắt đầu bằng Piper hay hệ thống; mỗi cue sau được xét lại
+với văn bản của chính cue đó. Cue đổi sang hệ chữ không có giọng Piper an
+toàn sẽ rơi xuống TTS hệ thống từ đúng cue đó, không bị đọc tiếp bằng giọng
+của cue trước.
 
 Lưu ý phạm vi: giọng Piper đọc cả cue theo giọng nội dung, gồm span Pāli viết
 Latinh trong cùng cue. Muốn Pāli bằng giọng Pāli riêng (như TTS hệ thống
@@ -144,8 +161,9 @@ node --check web/piper/vdp_piper.js   # cú pháp JS (bản sao .mjs nếu cần
 ```
 
 Kiểm thủ công bắt buộc trước khi HUB nghiệm thu PASS: bật Piper ở lần đầu
-(kiểm tra Network có request `.onnx` + Cache Storage có dữ liệu), phát lần hai/
-offline (Network không có request model), nghe thử từng voiceId và xử lý riêng
+(kiểm tra Network có request `.onnx` + Cache Storage có cả
+`vdp-piper-models-v1` và `vdp-piper-runtime-v1`), phát lần hai/offline
+(Network không có request model/runtime), nghe thử từng voiceId và xử lý riêng
 hồ sơ `vi_VN-ngocngan3701`. Kết quả các bước này trong phiên triển khai được ghi
 trung thực ở biên bản — mục nào chưa chạy ghi BLOCKED/NOT RUN kèm lệnh và exit
 code, không suy diễn thành đạt.

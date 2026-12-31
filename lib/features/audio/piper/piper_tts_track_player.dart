@@ -58,6 +58,7 @@ class PiperTtsTrackPlayer implements TrackPlayer, VolumeControllable {
 
   List<AudioCue> _cues = const [];
   String _locale = 'vi';
+  Map<String, String> _preferredVoiceIds = const {};
   PiperVoice? _voice;
   bool _usePiper = false;
   bool _paused = false;
@@ -106,10 +107,12 @@ class PiperTtsTrackPlayer implements TrackPlayer, VolumeControllable {
     _cue = 0;
     _paused = false;
     _voice = null;
+    _preferredVoiceIds = const {};
     _usePiper = false;
 
     var usePiper = false;
     if (await _preferences.loadEnabled()) {
+      _preferredVoiceIds = await _preferences.loadVoiceIds();
       try {
         usePiper = await _engine.isAvailable();
       } catch (_) {
@@ -117,18 +120,23 @@ class PiperTtsTrackPlayer implements TrackPlayer, VolumeControllable {
       }
     }
     if (usePiper) {
-      // Mẫu văn bản đầu track để hàng rào chống đọc nhầm áp dụng ngay từ
-      // load (hệ chữ chi phối cách đọc), không chờ tới từng câu.
-      final sample = cues
-          .take(3)
-          .map((cue) => cue.plainText)
-          .join(' ')
-          .trim();
+      // Chỉ dùng cue không rỗng đầu tiên để quyết định track có bắt đầu
+      // bằng Piper hay ủy quyền hệ thống ngay từ load. Giọng cho từng
+      // cue được chọn lại trong _runLoop — không giữ một giọng duy nhất
+      // cho cả track khi cue đổi ngôn ngữ/hệ chữ.
+      String? firstText;
+      for (final cue in cues) {
+        final plain = cue.plainText.trim();
+        if (plain.isNotEmpty) {
+          firstText = plain;
+          break;
+        }
+      }
       final resolved = resolvePiperVoice(
         contentLocaleTag: contentLocaleTag,
-        text: sample.isEmpty ? null : sample,
+        text: firstText,
         deviceLocales: _deviceLocales(),
-        preferredVoiceIdByLanguage: await _preferences.loadVoiceIds(),
+        preferredVoiceIdByLanguage: _preferredVoiceIds,
       );
       if (resolved != null) {
         _voice = resolved;
@@ -164,8 +172,6 @@ class PiperTtsTrackPlayer implements TrackPlayer, VolumeControllable {
   }
 
   Future<void> _runLoop(int token) async {
-    final voice = _voice;
-    if (voice == null) return;
     for (var i = _cue; i < _cues.length; i++) {
       if (token != _run) return;
       _cue = i;
@@ -174,6 +180,23 @@ class PiperTtsTrackPlayer implements TrackPlayer, VolumeControllable {
       );
       final text = _cues[i].plainText.trim();
       if (text.isEmpty) continue;
+
+      // Chọn giọng theo TỪNG cue: cue sau đổi hệ chữ/ngôn ngữ thì dùng
+      // giọng phù hợp với cue đó, không giữ giọng của cue đầu cả track.
+      // Không có giọng Piper an toàn cho cue này → hệ thống đọc tiếp từ
+      // đúng cue này thay vì ép giọng cũ.
+      final voice = resolvePiperVoice(
+        contentLocaleTag: _locale,
+        text: text,
+        deviceLocales: _deviceLocales(),
+        preferredVoiceIdByLanguage: _preferredVoiceIds,
+      );
+      if (voice == null) {
+        await _fallbackFromCue(i);
+        return;
+      }
+      _voice = voice;
+
       Future<void>? speaking;
       try {
         speaking = _engine.speak(text, voice, speed: _speed);
@@ -184,14 +207,7 @@ class PiperTtsTrackPlayer implements TrackPlayer, VolumeControllable {
       } catch (_) {
         if (token != _run) return;
         // Engine Piper lỗi giữa chừng: hệ thống đọc tiếp từ cue này.
-        _usePiper = false;
-        _speaking = null;
-        await _fallbackPlayer.load(
-          cues: _cues,
-          contentLocaleTag: _locale,
-        );
-        await _fallbackPlayer.seekCue(i);
-        await _fallbackPlayer.play();
+        await _fallbackFromCue(i);
         return;
       } finally {
         if (identical(_speaking, speaking)) _speaking = null;
@@ -206,6 +222,18 @@ class PiperTtsTrackPlayer implements TrackPlayer, VolumeControllable {
         ),
       );
     }
+  }
+
+  /// Rơi xuống player hệ thống và đọc tiếp từ đúng cue [cueIndex].
+  Future<void> _fallbackFromCue(int cueIndex) async {
+    _usePiper = false;
+    _speaking = null;
+    await _fallbackPlayer.load(
+      cues: _cues,
+      contentLocaleTag: _locale,
+    );
+    await _fallbackPlayer.seekCue(cueIndex);
+    await _fallbackPlayer.play();
   }
 
   @override

@@ -4,7 +4,14 @@
 //   textLang → phát hiện ký tự → navigator.languages/language (web)
 //   hoặc locale native → fallback tương thích ngôn ngữ.
 //
-// Nguyên tắc chống đọc nhầm ngôn ngữ:
+// Thứ tự được giữ đúng nghĩa đen ở bước chọn ứng viên đầu tiên: ứng viên
+// theo textLang được xét trước. Phát hiện ký tự là hàng rào ngay sau đó:
+// nếu hệ chữ rõ ràng xung đột với textLang (ví dụ textLang=en nhưng văn
+// bản toàn chữ Hán/dấu tiếng Việt đặc trưng) thì không đọc bằng giọng
+// textLang — chỉ giọng Piper cùng hệ chữ đó mới được chọn, hoặc null để
+// TTS hệ thống đọc đúng ngôn ngữ. Nhờ vậy vừa đúng thứ tự thư vừa không
+// đọc nhầm ngôn ngữ khi textLang lệch với văn bản thật.
+//
 // * Nếu phát hiện được hệ chữ rõ ràng (Hán, Kana, Hangul, Ả Rập,
 //   Devanagari, Myanmar, Thái, hoặc dấu tiếng Việt đặc trưng) thì CHỈ
 //   giọng Piper cùng ngôn ngữ đó mới được chọn. Không có giọng Piper cho
@@ -112,22 +119,32 @@ PiperVoice? resolvePiperVoice({
     return enabled.first;
   }
 
-  // Hàng rào chống đọc nhầm: hệ chữ phát hiện được thắng mọi nguồn khác.
+  // 1) textLang của nội dung — xét trước theo đúng chuỗi thư.
+  final textLangCode = normalizePiperLanguage(contentLocaleTag);
+  final fromTextLang = pickForLanguage(textLangCode);
+
+  // 2) Phát hiện ký tự. Nếu hệ chữ rõ ràng KHÁC textLang thì đó là xung
+  // đột thật giữa nhãn nội dung và văn bản: không đọc bằng giọng
+  // textLang (sẽ đọc nhầm ngôn ngữ). Chỉ giọng cùng ngôn ngữ phát hiện
+  // được mới được dùng; không có thì trả null ngay — không rơi xuống
+  // locale thiết bị, vì locale thiết bị cũng sẽ đọc sai ngôn ngữ.
   final detected = text == null ? null : detectPiperTextLanguage(text);
-  if (detected != null) {
+  if (detected != null && detected != textLangCode) {
     return pickForLanguage(detected);
   }
-
-  // 1) textLang của nội dung.
-  final fromTextLang = pickForLanguage(normalizePiperLanguage(contentLocaleTag));
+  if (detected != null && fromTextLang == null) {
+    // Cùng ngôn ngữ với textLang nhưng textLang chưa có giọng bật được:
+    // pickForLanguage(detected) chính là cùng tập đó; giữ rõ ý đồ.
+    return pickForLanguage(detected);
+  }
   if (fromTextLang != null) return fromTextLang;
 
-  // 2) Locale thiết bị theo thứ tự ưu tiên.
+  // 3) Locale thiết bị theo thứ tự ưu tiên.
   for (final locale in deviceLocales) {
     final picked = pickForLanguage(normalizePiperLanguage(locale));
     if (picked != null) return picked;
   }
 
-  // 3) Không fallback sang ngôn ngữ khác — null để dùng TTS hệ thống.
+  // 4) Không fallback sang ngôn ngữ khác — null để dùng TTS hệ thống.
   return null;
 }

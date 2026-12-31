@@ -41,10 +41,32 @@ void main() {
       expect(voice?.voiceId, 'vi_VN-vais1000-medium');
     });
 
-    test('hệ chữ phát hiện được thắng textLang lệch', () {
+    test('textLang xét trước; hệ chữ rõ xung đột là hàng rào không đọc nhầm',
+        () {
+      // textLang=en có giọng Piper, nhưng văn bản toàn dấu tiếng Việt:
+      // hàng rào ký tự ngăn đọc tiếng Việt bằng giọng Anh.
       final voice = resolvePiperVoice(
         contentLocaleTag: 'en',
         text: 'Đây là tiếng Việt',
+        deviceLocales: const ['en-US'],
+      );
+      expect(voice?.languageCode, 'vi');
+    });
+
+    test('textLang lệch với chữ Hán: không ép giọng textLang, trả null', () {
+      final voice = resolvePiperVoice(
+        contentLocaleTag: 'vi',
+        text: '這是中文內容',
+        deviceLocales: const ['vi-VN'],
+      );
+      expect(voice, isNull);
+    });
+
+    test('textLang chưa có giọng: phát hiện ký tự xét trước locale thiết bị',
+        () {
+      final voice = resolvePiperVoice(
+        contentLocaleTag: 'my',
+        text: 'Đây là tiếng Việt có dấu',
         deviceLocales: const ['en-US'],
       );
       expect(voice?.languageCode, 'vi');

@@ -5,13 +5,15 @@
 //
 // Thiết kế theo thư nhiệm vụ:
 // * Model `.onnx` + `.onnx.json` chỉ tải khi BẤM NGHE LẦN ĐẦU, ghi vào
-//   Cache API (`vdp-piper-models-v1`). Lần sau/offline đọc cache —
-//   không phát request mạng cho model nữa (bằng chứng DevTools:
-//   Application → Cache Storage, và tab Network).
-// * Suy luận: ONNX Runtime Web (WASM, single-thread — không cần
-//   COOP/COEP vốn không đặt được trên GitHub Pages) + piper-phonemize
-//   WASM. Các thư viện được ghim phiên bản qua jsDelivr; âm thanh sinh
-//   ra tại thiết bị, CDN chỉ phân phối file thư viện tĩnh.
+//   Cache API (`vdp-piper-models-v1`); runtime Piper (ORT/phonemize)
+//   ghi vào Cache API riêng (`vdp-piper-runtime-v1`). Lần sau/offline
+//   đọc cache — không phát request mạng lại cho model/runtime nữa
+//   (bằng chứng DevTools: Application → Cache Storage, và tab Network).
+// * Suy luận: ONNX Runtime Web (WASM, single-thread, non-SIMD để dùng
+//   đúng một file wasm xác định — không cần COOP/COEP vốn không đặt
+//   được trên GitHub Pages) + piper-phonemize WASM. File thư viện được
+//   ghim phiên bản qua jsDelivr ở lần tải đầu rồi lưu Cache API; âm
+//   thanh sinh ra tại thiết bị, CDN không sinh giọng thay.
 // * Một `<audio>` duy nhất: câu mới dừng câu cũ; `URL.revokeObjectURL`
 //   sau khi phát xong/dừng/lỗi.
 // * Thuật toán suy luận (phonemize → input_ids → scales/sid → PCM → WAV)
@@ -23,26 +25,38 @@
 // piper_web_engine.dart).
 
 const CACHE_NAME = 'vdp-piper-models-v1';
+const RUNTIME_CACHE_NAME = 'vdp-piper-runtime-v1';
 
 // Thư viện ghim phiên bản (không dùng "latest" để hành vi ổn định).
 const ORT_ENTRY =
   'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/esm/ort.wasm.min.js';
 const ORT_WASM_BASE =
   'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/';
+// Ghim non-SIMD + single-thread (xem loadOrt) nên ORT chỉ cần đúng file
+// wasm không-SIMD này; các biến thể còn lại giữ làm fallback trên CDN.
+const ORT_WASM_FILE = 'ort-wasm.wasm';
+const ORT_WASM = ORT_WASM_BASE + ORT_WASM_FILE;
 // Glue ESM của piper-phonemize do @mintplex-labs/piper-tts-web đóng gói
 // (file chunk theo đúng phiên bản 1.0.5 đã kiểm tra; khi nâng phiên bản
 // thư viện phải đối chiếu lại tên chunk này).
 const PHONEMIZE_GLUE =
   'https://cdn.jsdelivr.net/npm/@mintplex-labs/piper-tts-web@1.0.5/dist/piper-o91UDS6e.js';
+// Package thật trên npm là @diffusionstudio/piper-wasm (KHÔNG có dấu '-'
+// giữa diffusion và studio): scope @diffusion-studio/... trả 404.
 const PHONEMIZE_WASM =
-  'https://cdn.jsdelivr.net/npm/@diffusion-studio/piper-wasm@1.0.0/build/piper_phonemize.wasm';
+  'https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize.wasm';
 const PHONEMIZE_DATA =
-  'https://cdn.jsdelivr.net/npm/@diffusion-studio/piper-wasm@1.0.0/build/piper_phonemize.data';
+  'https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize.data';
 
 const MAX_CHUNK_LENGTH = 400;
 
 let ortModulePromise = null;
 let phonemizeModulePromise = null;
+// Blob URL tạo từ file runtime đã lấy qua Cache API (giữ cả đời trang:
+// ORT/phonemize còn tham chiếu khi suy luận; không revoke giữa chừng).
+const runtimeObjectUrls = new Set();
+let phonemizeWasmUrl = null;
+let phonemizeDataUrl = null;
 const sessions = new Map(); // key: voiceId|modelUrl -> {session, config}
 
 // ─── Một audio stream ──────────────────────────────────────────────────────
@@ -113,8 +127,12 @@ function playBlob(blob, generation) {
 }
 
 // ─── Cache API: tải model lần đầu, offline từ cache ────────────────────────
-async function fetchThroughCache(url, onProgress) {
-  const cache = await caches.open(CACHE_NAME);
+async function fetchThroughCache(
+  url,
+  onProgress,
+  cacheName = CACHE_NAME,
+) {
+  const cache = await caches.open(cacheName);
   const hit = await cache.match(url);
   if (hit) {
     const buffer = await hit.arrayBuffer();
@@ -125,7 +143,7 @@ async function fetchThroughCache(url, onProgress) {
   const response = await fetch(url);
   if (!response.ok) {
     throw new Error(
-      `Tải model Piper thất bại: HTTP ${response.status} cho ${url}`,
+      `Tải tài nguyên Piper thất bại: HTTP ${response.status} cho ${url}`,
     );
   }
   const total = Number(response.headers.get('Content-Length') ?? 0);
@@ -151,10 +169,35 @@ async function fetchThroughCache(url, onProgress) {
   return { buffer, source: 'network' };
 }
 
-// ─── Nạp thư viện (lazy, chỉ khi bấm nghe) ─────────────────────────────────
+// ─── Nạp thư viện qua Cache API (lazy, chỉ khi bấm nghe) ──────────────────
+// Lần đầu: fetch file thư viện ghim phiên bản từ jsDelivr rồi ghi vào
+// Cache API runtime. Lần sau/offline: dựng Blob URL từ cache và import
+// từ Blob — Network không còn request runtime. Blob URL được giữ trong
+// runtimeObjectUrls cả đời trang vì engine còn tham chiếu khi chạy.
+function objectUrlForBuffer(buffer, type) {
+  const url = URL.createObjectURL(new Blob([buffer], { type }));
+  runtimeObjectUrls.add(url);
+  return url;
+}
+
+async function importModuleThroughCache(url) {
+  const result = await fetchThroughCache(url, () => {}, RUNTIME_CACHE_NAME);
+  const moduleUrl = objectUrlForBuffer(result.buffer, 'text/javascript');
+  return import(/* @vite-ignore */ moduleUrl);
+}
+
+async function fetchAsObjectUrl(url, type) {
+  const result = await fetchThroughCache(url, () => {}, RUNTIME_CACHE_NAME);
+  return objectUrlForBuffer(result.buffer, type);
+}
+
 function loadOrt() {
   if (!ortModulePromise) {
-    ortModulePromise = import(/* @vite-ignore */ ORT_ENTRY).then((mod) => {
+    ortModulePromise = (async () => {
+      const [mod, wasmResult] = await Promise.all([
+        importModuleThroughCache(ORT_ENTRY),
+        fetchThroughCache(ORT_WASM, () => {}, RUNTIME_CACHE_NAME),
+      ]);
       const ort = mod.default || mod;
       if (ort.env) {
         if ('allowLocalModels' in ort.env) ort.env.allowLocalModels = false;
@@ -162,20 +205,43 @@ function loadOrt() {
           // Single-thread chủ động: GitHub Pages/Cloudflare Pages không
           // đặt được COOP/COEP nên đa luồng không dùng được ở mọi host.
           ort.env.wasm.numThreads = 1;
-          ort.env.wasm.wasmPaths = ORT_WASM_BASE;
+          // Non-SIMD chủ động: chỉ cần đúng một file wasm lấy từ cache
+          // (xem ORT_WASM_FILE), không phụ thuộc máy có SIMD hay không.
+          ort.env.wasm.simd = false;
+          const wasmUrl = objectUrlForBuffer(
+            wasmResult.buffer,
+            'application/wasm',
+          );
+          ort.env.wasm.wasmPaths = {
+            [ORT_WASM_FILE]: wasmUrl,
+            // Biến thể khác vẫn trỏ CDN làm fallback phòng khi ORT đổi
+            // cách chọn file; đường đi chính không cần mạng sau lần đầu.
+            'ort-wasm-simd.wasm': ORT_WASM_BASE + 'ort-wasm-simd.wasm',
+            'ort-wasm-threaded.wasm':
+              ORT_WASM_BASE + 'ort-wasm-threaded.wasm',
+            'ort-wasm-simd-threaded.wasm':
+              ORT_WASM_BASE + 'ort-wasm-simd-threaded.wasm',
+          };
         }
       }
       return ort;
-    });
+    })();
   }
   return ortModulePromise;
 }
 
 function loadPhonemizeFactory() {
   if (!phonemizeModulePromise) {
-    phonemizeModulePromise = import(/* @vite-ignore */ PHONEMIZE_GLUE).then(
-      (mod) => mod.createPiperPhonemize,
-    );
+    phonemizeModulePromise = (async () => {
+      const [mod, wasmUrl, dataUrl] = await Promise.all([
+        importModuleThroughCache(PHONEMIZE_GLUE),
+        fetchAsObjectUrl(PHONEMIZE_WASM, 'application/wasm'),
+        fetchAsObjectUrl(PHONEMIZE_DATA, 'application/octet-stream'),
+      ]);
+      phonemizeWasmUrl = wasmUrl;
+      phonemizeDataUrl = dataUrl;
+      return mod.createPiperPhonemize;
+    })();
   }
   return phonemizeModulePromise;
 }
@@ -259,8 +325,8 @@ async function phonemize(text, voice, entry) {
         },
         printErr: fail,
         locateFile: (url) => {
-          if (url.endsWith('.wasm')) return PHONEMIZE_WASM;
-          if (url.endsWith('.data')) return PHONEMIZE_DATA;
+          if (url.endsWith('.wasm')) return phonemizeWasmUrl || PHONEMIZE_WASM;
+          if (url.endsWith('.data')) return phonemizeDataUrl || PHONEMIZE_DATA;
           return url;
         },
       })
@@ -397,6 +463,8 @@ if (typeof window !== 'undefined') {
     },
 
     // Xóa toàn bộ cache model của VDP (dùng khi đổi nguồn model).
+    // Cache runtime tách riêng (RUNTIME_CACHE_NAME) được giữ lại;
+    // session suy luận đang mở bị hủy để lần nghe sau nạp model mới.
     clearModelCache: async () => {
       playGeneration++;
       stopAudioInternal();

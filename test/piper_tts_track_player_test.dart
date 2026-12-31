@@ -200,6 +200,40 @@ void main() {
     await player.dispose();
   });
 
+  test('cue sau đổi hệ chữ không có giọng Piper: fallback từ đúng cue đó',
+      () async {
+    final engine = _FakePiperEngine();
+    final fallback = _FakeTrackPlayer();
+    SharedPreferences.setMockInitialValues({
+      PiperVoicePreferences.enabledKey: true,
+    });
+    final player = PiperTtsTrackPlayer(
+      engine: engine,
+      fallback: fallback,
+      preferences: PiperVoicePreferences(),
+      deviceLocales: () => const ['vi-VN'],
+    );
+    await player.load(
+      cues: const [
+        AudioCue(spans: [CueSpan('Câu đầu bằng tiếng Việt có dấu.')]),
+        AudioCue(spans: [CueSpan('這是中文內容')]),
+        AudioCue(spans: [CueSpan('Câu này không được Piper đọc tiếp.')]),
+      ],
+      contentLocaleTag: 'vi',
+    );
+
+    await player.play();
+    await pumpEventQueue();
+
+    // Cue 1 đọc bằng Piper; cue 2 (chữ Hán, không có giọng Piper) phải
+    // rơi xuống hệ thống từ cue 2 — không bị đọc bằng giọng cue 1.
+    expect(engine.spoken, hasLength(1));
+    expect(engine.spoken.single, contains('vi_VN-vais1000-medium'));
+    expect(player.usingPiper, isFalse);
+    expect(fallback.log, ['load:3:vi', 'seek:1', 'play']);
+    await player.dispose();
+  });
+
   test('stop cắt lượt đang phát; pause/resume giữ lượt speak', () async {
     final engine = _FakePiperEngine()..gate = Completer<void>();
     final fallback = _FakeTrackPlayer();
