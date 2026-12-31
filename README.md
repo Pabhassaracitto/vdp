@@ -41,7 +41,7 @@ Tài liệu PDF nguồn nằm ở [`reference/`](reference/); dấu vết nguồ
 ### Yêu cầu
 
 - Flutter SDK kênh stable và toolchain cho nền tảng muốn chạy; kiểm tra bằng `flutter doctor`.
-- `pubspec.yaml` khai báo Dart `>=3.2.0 <4.0.0`, nhưng `pubspec.lock` hiện yêu cầu **Dart >=3.11.0 và Flutter >=3.38.4** cho bộ dependency đã khóa. CI dùng Flutter stable. Chạy `flutter pub get` cần truy cập các package registry.
+- `pubspec.yaml` khai báo Dart `>=3.6.0 <4.0.0`, nhưng `pubspec.lock` hiện yêu cầu **Dart >=3.11.0 và Flutter >=3.38.4** cho bộ dependency đã khóa. CI dùng Flutter stable. Chạy `flutter pub get` cần truy cập các package registry.
 - Repository có thư mục dự án Android, iOS, Web, Windows, Linux và macOS. Việc build/chạy từng nền tảng cần SDK, công cụ và cấu hình tương ứng; sự hiện diện của thư mục không bảo đảm mọi tính năng hoạt động trên mọi nền tảng.
 
 ```bash

@@ -211,7 +211,8 @@ void main() {
 
     await player.pause();
     expect(engine.pauseCount, 1);
-    await player.resume();
+    // TrackPlayer không có resume() riêng: phát tiếp sau pause đi qua play().
+    await player.play();
     expect(engine.resumeCount, 1);
     // Vẫn cùng một lượt speak — pause không phát lại câu.
     expect(engine.spoken, hasLength(1));
