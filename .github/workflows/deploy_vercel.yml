@@ -18,8 +18,8 @@ name: Deploy Web to Vercel (Beta / Preview)
 on:
   pull_request:
     branches: [main]
-  push:
-    branches: [main]
+  # Main được build/deploy bằng GitHub Actions (GitHub Pages), không deploy
+  # Vercel production khi merge. Vercel chỉ dùng cho preview PR/manual.
   workflow_dispatch: {}
 
 permissions:

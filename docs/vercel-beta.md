@@ -9,29 +9,25 @@ Tài liệu này hướng dẫn 2 mức: **thử nhanh 5 phút** và **tích h�
 
 ---
 
-## 0. Trạng thái cài đặt (cập nhật 0.2 — 2026-12-25)
+## 0. Các kênh Vercel đang dùng
 
-Project Vercel **đã được tạo sẵn** qua API (không cần import repo thủ công nữa):
+Các project Vercel được tách riêng để preview không ghi đè production:
 
-| Thông tin | Giá trị |
-|---|---|
-| Project | `vdp` — ID `prj_nozPHj8t14fUvQAqmfDAYe7N0NpL` |
-| Org / Team ID | `team_giaw8O1UigQf8xxMYYghBnxe` |
-| Framework | Other (null), Build/Install Command: trống |
-| Output Directory | `build/web` |
-| Dashboard | vercel.com → project **vdp** |
+| Kênh | Project | Vai trò |
+|---|---|---|
+| Production hiện có | `vdp` — ID `prj_nozPHj8t14fUvQAqmfDAYe7N0NpL` | Giữ nguyên, không do lab preview cập nhật |
+| Flutter lab | `vdp-flutter-preview` — ID `prj_DHk8PR4jbfxNkOv8HrXsfhtVWatB` | Preview Flutter web của nhánh làm việc |
+| Beta UX | `vdp-ux-lab` — ID `prj_HqcvWHRPPnVp0JNT4Md82684Dv14` | Prototype React riêng, không thay thế app Flutter |
 
-**Còn lại đúng 1 việc tự làm** (token chỉ tạo được bằng tay trên dashboard):
+Lab Flutter dùng [`vercel.json`](../vercel.json) và
+`tool/build_flutter_web_vercel.sh`; output là `build/web`, `installCommand`
+rỗng để build Flutter trực tiếp trên Vercel. Preview công khai của lab:
+`https://vdp-flutter-preview.vercel.app/`.
 
-1. Tạo token: [vercel.com/account/settings/tokens](https://vercel.com/account/settings/tokens) → **Add Token** (scope: Full Account, hết hạn dài).
-2. Thêm **3 secret** vào GitHub repo `Pabhassaracitto/vdp` → Settings → Secrets and variables → Actions → New repository secret:
-   - `VERCEL_TOKEN` = token vừa tạo
-   - `VERCEL_ORG_ID` = `team_giaw8O1UigQf8xxMYYghBnxe`
-   - `VERCEL_PROJECT_ID` = `prj_nozPHj8t14fUvQAqmfDAYe7N0NpL`
-3. Xong: chạy tay workflow **Deploy Web to Vercel (Beta / Preview)** (tab Actions → Run workflow) — hoặc cứ mở PR / push `main`, workflow tự chạy và trả Preview/Production URL.
-
-> Nhánh Git trên Vercel (tự deploy khi push) **không bắt buộc** — luồng hiện tại là
-> GitHub Actions build sẵn rồi đẩy lên bằng Vercel CLI, không cần cài Vercel GitHub App.
+Workflow `.github/workflows/deploy_vercel.yml` là **kênh prebuilt riêng** cho
+project `vdp`. Nếu đã cấu hình Vercel secrets, push lên `main` có thể deploy
+production; vì vậy không được xem việc merge PR là quyền cập nhật production
+mặc định và không dùng workflow này để ghi đè lab hoặc production hiện có.
 
 ---
 
@@ -86,43 +82,39 @@ Xong bạn sẽ có URL kiểu `https://vdp-xxx.vercel.app` — mở trên Chrom
 
 Đã có sẵn trong repo:
 
-- [`vercel.json`](../vercel.json) — khai báo Output `build/web`, Framework Other,
-  rewrite SPA về `index.html`.
+- [`vercel.json`](../vercel.json) — cấu hình build Flutter trực tiếp cho lab,
+  Output `build/web`, rewrite SPA về `index.html`.
 - [`.github/workflows/deploy_vercel.yml`](../.github/workflows/deploy_vercel.yml) —
-  GitHub Actions build Flutter web rồi deploy prebuilt lên Vercel:
+  kênh prebuilt riêng cho project `vdp`:
   - **Pull Request** → Preview URL, tự động comment link vào PR.
-  - **Push lên `main`** → Production URL.
+  - **Push lên `main`** → có thể Production URL nếu đã cấu hình secrets;
+    cần phê duyệt riêng trước khi cập nhật production.
 
-### Cài đặt 1 lần (khoảng 10 phút)
+### Cài đặt kênh prebuilt (chỉ cho project `vdp`)
 
-> ⚠️ Mục 1–2 bên dưới **đã làm xong** qua API (xem mục 0 ở đầu tài liệu) —
-> chỉ còn tạo token và thêm secret.
+Lab Flutter đã có cấu hình ở mục 0; không cần lặp lại các bước này cho lab.
 
-1. Vào [vercel.com](https://vercel.com) → **Add New → Project** → Import repo
-   `Pabhassaracitto/vdp`. *(Đã xong — project `vdp` tồn tại với settings đúng bên dưới.)*
-2. Cấu hình Project:
-   - **Framework Preset:** Other
-   - **Root Directory:** `./` (thư mục gốc repo)
-   - **Build Command:** *(để trống — CI đã build)*
-   - **Install Command:** *(để trống)*
-   - **Output Directory:** `build/web`
-3. Deploy lần đầu (có thể báo 404 vì chưa có build — bỏ qua, CI sẽ deploy sau).
-4. Lấy 3 thông tin ở Vercel Dashboard → Project Settings:
-   - **Project ID** + **Org ID** (Settings → General)
-   - **Token:** Account Settings → Tokens → tạo token mới
-5. Thêm vào GitHub repo: **Settings → Secrets and variables → Actions → New repository secret**
-   - `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`
-6. Mở 1 PR hoặc push lên `main` → workflow chạy → nhận Preview/Production URL.
+1. Chọn project `vdp` trên Vercel và cấu hình **Framework Preset: Other**,
+   **Root Directory: `./`**, **Output Directory: `build/web`**.
+2. Để **Build Command** và **Install Command** trống vì GitHub Actions đã
+   build Flutter trước khi deploy prebuilt.
+3. Thêm `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` vào GitHub Actions
+   secrets nếu muốn bật kênh này.
+4. Chạy workflow bằng tay để thử preview. Push lên `main` chỉ được dùng để
+   cập nhật production sau khi đã được phê duyệt riêng.
 
-> Nếu chưa thêm secrets, workflow vẫn build Flutter web để kiểm tra nhưng
-> bỏ qua bước deploy (không làm hỏng PR).
+> Nếu chưa thêm secrets, workflow vẫn build Flutter web để kiểm tra nhưng bỏ
+> qua bước deploy.
 
-### Vì sao không build trực tiếp trên Vercel?
+### Hai cách build, hai project đích
 
-Vercel không có sẵn Flutter SDK. Muốn build trên Vercel phải tự cài Flutter
-trong Build Command (tải SDK, verify checksum, `flutter build web`) — chậm,
-khó cache, dễ lỗi phiên bản. Cách dùng GitHub Actions (giống workflow
-GitHub Pages hiện có) ổn định hơn và tái dùng được cache Flutter.
+- **Lab Flutter:** Vercel tự tải SDK trong `tool/build_flutter_web_vercel.sh`
+  rồi build `build/web`; đây là kênh preview hiện tại.
+- **CI prebuilt:** GitHub Actions build Flutter trước rồi deploy qua Vercel CLI;
+  đây là kênh riêng cho project `vdp`.
+
+Hai cách build không ghi đè nhau. Chọn đúng project đích và chỉ deploy
+production sau khi đã được phê duyệt.
 
 ---
 

@@ -248,6 +248,11 @@ void main() {
               expectedIds[result['nameShort']],
               reason: vithi['id'],
             );
+            expect(
+              result['javanaNumbers'],
+              expectedRanges[result['nameShort']],
+              reason: '${vithi['id']} ${result['nameShort']}',
+            );
           }
           final moments = results
               .expand((item) => (item['javanaNumbers'] as List).cast<int>())
