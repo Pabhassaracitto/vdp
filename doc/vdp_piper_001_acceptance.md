@@ -37,9 +37,11 @@
 
 ## 2. Đã triển khai trong phiên này (local, chưa commit/push)
 
-Theo ràng buộc thư (“không commit/push/merge/tag/release khi chưa được HUB
-giao quyền”), mọi thay đổi đang nằm ở working tree local của branch
-`arena/a9c11aeb-vdp` để HUB xem xét trước:
+HUB đã chọn **phương án A** (2026-12-31, mục 8) và giao quyền
+commit/push. Phần này đã được commit và push lên branch phiên
+`arena/a9c11aeb-vdp` (3 commit: `34855ca` tính năng, `dce4d1e` + `67340fa`
+sửa lỗi analyzer theo CI) và mở PR #72 về `arena/770cab8b-vdp` để HUB
+merge/rebase sang `origin/main`. Agent không tự merge/release:
 
 **Mới:**
 
@@ -122,17 +124,18 @@ này chờ đối chiếu model card/nguồn + nghe thử trực tiếp như th�
 | Kiểm tra catalog bằng python (15 voiceId tiếng Việt của thư có trong `piper_voice.dart`) | `letter_vi_ids=15 missing=[]`; 17 mục catalog |
 | `git diff --check` | exit `0` — không lỗi whitespace |
 | `npm view @mintplex-labs/piper-tts-web` + đọc tarball 1.0.5 | xác minh 3 giọng Việt chính thức + đường dẫn model + md5/kích thước ở mục 3 (web chỉ dùng để đối chiếu metadata phát triển; runtime không gọi npm) |
-| `flutter analyze --no-fatal-infos --no-fatal-warnings` | **NOT RUN** — exit `127`, `flutter: command not found` (sandbox không có Flutter SDK) |
-| `flutter test test/piper_voice_catalog_test.dart test/piper_voice_selection_test.dart test/piper_tts_track_player_test.dart` | **NOT RUN** — exit `127`, `flutter: command not found` |
-| `flutter build web --release --base-href /vdp/` | **NOT RUN** — không có Flutter SDK |
+| `flutter analyze/test` tại sandbox phát triển | **NOT RUN** — exit `127`, `flutter: command not found` (sandbox không có Flutter SDK) |
+| CI `pr_analysis.yml` trên commit code `67340fa` — run `53016777967` | ✅ **PASS** — analyze exit `0` (error=0, warning=0, info=287 như baseline repo), test exit `0` trên toàn suite gồm 3 file test Piper mới, Verdict pass |
+| CI `analyze_test.yml` trên commit `67340fa` — run `53016777978` | ✅ **PASS** |
+| CI các lượt trước trên `34855ca` (runs `53015973553`, `53015973539`) và `dce4d1e` (runs `53016514015`, `53016514065`) | ❌ failure do lỗi analyzer trong code mới — đã sửa ở `dce4d1e`/`67340fa` và được chứng minh bằng lượt PASS ở trên |
+| `flutter build web --release --base-href /vdp/` | **NOT RUN** — không có Flutter SDK trong sandbox; HUB chạy khi nghiệm thu tay |
 | Nghe thử từng nền tảng + DevTools Cache API/Network (lần 1 tải, lần 2/offline không tải lại model) | **NOT RUN / BLOCKED** — không có trình duyệt/thiết bị nghe trong sandbox; chưa chốt nhãn bất kỳ giọng nào |
 
 ## 6. Commit / PR / CI
 
-- Commit: **chưa** (giữ local theo ràng buộc thư tới khi HUB giao quyền).
-- PR: **chưa mở**.
-- CI run ID: **NOT RUN** (không có lượt chạy CI vì chưa push; không suy
-  diễn kết quả CI).
+- Commit: `34855ca47a5f9d703fe35813653e31bfe87f1b6a` (feat), `dce4d1ed31cb2facfffe833d6020939cae9401fa` (fix analyzer), `67340fa162ea164918157868c87950d5dbea6cf3` (fix analyzer) trên `arena/a9c11aeb-vdp`, đã push `origin`.
+- PR: **#72** — https://github.com/Pabhassaracitto/vdp/pull/72 (head `arena/a9c11aeb-vdp` → base `arena/770cab8b-vdp`), trạng thái OPEN do agent mở theo phương án A; HUB tự quyết merge/rebase sang `origin/main`.
+- CI run ID (lượt PASS cuối trên commit code `67340fa`): `53016777967` (Flutter Analysis — analyze + test, pass 55s) và `53016777978` (Analyze & Test, pass). Các lượt failure trước đó do lỗi analyzer của chính code mới, đã sửa — không che giấu.
 
 Lệnh HUB chạy để nghiệm thu khi đã giao quyền:
 
@@ -206,9 +209,10 @@ Câu hỏi mở cho HUB trước quyết định (lưu lại để đối chiế
 
 ## 9. Kết luận gửi HUB
 
-Phần code theo thư đã nằm ở working tree local của
-`arena/a9c11aeb-vdp` (base `65073b15…` đã xác nhận, không commit/push/PR/CI).
-**Agent không tự đánh dấu PASS.** Kính gửi HUB nghiệm thu; các mục
-BLOCKED/NOT RUN ở trên là danh sách việc còn phải chạy bằng bằng chứng
-thật (Flutter SDK, trình duyệt/thiết bị nghe, quyền push/CI) trước khi
-đóng VDP-PIPER-001.
+Phần code theo thư đã được commit/push lên `arena/a9c11aeb-vdp` (base
+`65073b15…`) và mở PR #72 theo phương án A; CI analyze+test đã **pass**
+trên commit code `67340fa` (runs `53016777967`, `53016777978`). Tuy vậy
+**agent không tự đánh dấu PASS cho toàn nhiệm vụ**: build web, nghe thử
+trên trình duyệt/thiết bị (gồm hồ sơ `vi_VN-ngocngan3701`) và nghiệm thu
+native vẫn **BLOCKED/NOT RUN** như mục 4–5. Kính gửi HUB nghiệm thu và
+quyết định merge/rebase PR #72 sang `origin/main`.
